@@ -1704,5 +1704,49 @@
         html body main #desk label { font-size: 9px !important; white-space: nowrap; gap: 2px !important; }`;
       document.head.append(st);
     })();
+  </script><script>
+    // Kompaktes Drum im Studio (Claude, 16.12.2026) – Stück 2 "stückweise minimalisieren".
+    // Gilt nur im Studio; Drum.html allein geöffnet bleibt unverändert.
+    // - Großer Titel, Untertitel und Fußzeile ausgeblendet (keine Funktionen).
+    // - Step-Grid steht ganz oben, wie in MINIMAL: beim Aufklappen springt nichts.
+    // - Bereichsnamen (PATTERN BROWSER, EVOLVE …) klein statt großer Kästen.
+    // - Tasten und Auswahllisten 30 px hoch, nur so breit wie nötig, eng nebeneinander.
+    // Alle Tasten, Regler und Klänge bleiben erhalten.
+    (() => {
+      const css = `
+        html body:not(.minimal) main > h1, html body:not(.minimal) main > p,
+        html body:not(.minimal) footer { display: none !important; }
+        html body:not(.minimal) main { display: flex !important; flex-direction: column; gap: 2px; }
+        html body:not(.minimal) main > .scroll { order: -1; }
+        html body:not(.minimal) main > section { display: flex !important; flex-wrap: wrap; align-items: center;
+          gap: 4px !important; margin: 0 !important; padding: 4px 0 !important;
+          border: 0 !important; border-top: 1px solid rgba(255,255,255,.08) !important; }
+        html body:not(.minimal) main > section .screen { border: 0 !important; background: none !important;
+          box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important;
+          width: auto !important; font-size: 10px !important; letter-spacing: 1px; color: #ffa52d;
+          display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px; }
+        html body:not(.minimal) main > section #status.screen { font-size: 11px !important; color: #ddd; }
+        html body:not(.minimal) main > section button, html body:not(.minimal) main > section select {
+          height: 30px !important; font-size: 11px !important; padding: 0 8px !important; margin: 0 !important;
+          width: auto !important; min-width: 30px; flex: 0 0 auto !important; }
+        html body:not(.minimal) main > section > label:not(.range-label) { font-size: 10px !important; display: inline-flex; align-items: center; gap: 2px; }
+        html body:not(.minimal) main > section small { font-size: 9px !important; flex-basis: 100%; }
+        html body:not(.minimal) main > section .range-label { margin: 0 !important; }`;
+      function inject(c) {
+        try {
+          const doc = c.frame.contentDocument;
+          if (!doc?.head || !/Drum\.html/i.test(c.frame.src)) return;
+          if (doc.getElementById("nxt-drum-compact")) return;
+          const st = doc.createElement("style");
+          st.id = "nxt-drum-compact";
+          st.textContent = css;
+          doc.head.append(st);
+        } catch (e) {}
+      }
+      channels.forEach((c) => {
+        c.frame.addEventListener("load", () => inject(c));
+        inject(c);
+      });
+    })();
   </script></html
 >
