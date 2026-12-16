@@ -1464,7 +1464,9 @@
     (() => {
       const css = `
         .transport > #play, .transport > #stop, .transport > .expand { display: none !important; }
-        body.minimal .transport { display: none !important; }`;
+        body.minimal .transport { display: none !important; }
+        /* 4 px Versatz: auch in MINIMAL ohne seitlichen Innenabstand, wie in EXPAND */
+        html body.minimal main { padding-left: 0 !important; padding-right: 0 !important; }`;
       const top = $("expandMixer");
       const expanded = () => !$("desk").hidden;
       function syncFrame(c) {
@@ -1564,6 +1566,186 @@
         top: "0",
         zIndex: "10",
         background: getComputedStyle(document.querySelector("main")).backgroundColor,
+      });
+    })();
+  </script><script>
+    // Obere Leiste im Noten-Raster (Claude, 16.12.2026):
+    // Die Leiste nutzt dieselben 17 Spalten und 2 px Abstand wie das Step-Grid.
+    // Jede Taste ist so groß wie ein Noten-Button (1 Spalte, 30 px hoch), rechtsbündig.
+    // Ist eine Spalte zu schmal (z. B. Handy), nimmt jede Taste 2 Spalten.
+    // NXTSND steht links, das Tempo-Feld nimmt immer doppelt so viel Platz wie eine Taste.
+    // Leiste, Studio-Tracks (D/A/E/E) und Noten-Raster haben dieselben Kanten (vorher 4 px Versatz).
+    (() => {
+      const bar = document.querySelector("main > header");
+      const COLS = 17, GAP = 2, MIN = 28;
+      const st = document.createElement("style");
+      st.textContent = `
+        html body main > header { display: grid !important; grid-template-columns: repeat(${COLS}, minmax(0, 1fr)) !important;
+          gap: ${GAP}px !important; margin-inline: 0 !important; align-items: center; }
+        html body main > header > button, html body main > header #tabs button,
+        html body main > header > select, html body main > header > label {
+          width: 100% !important; min-width: 0 !important; height: 30px !important; margin: 0 !important; }
+        html body main > header > label input { width: 100% !important; min-width: 0; }
+        html body main > header > #addInstrument { width: 100% !important; }
+        html body main > header > strong { overflow: hidden; white-space: nowrap; }
+`;
+      document.head.append(st);
+      const visible = (e) => e.offsetParent !== null && getComputedStyle(e).display !== "none";
+      function layout() {
+        const items = [...bar.querySelectorAll(":scope > *, #tabs > *")].filter(
+          (e) => e.id !== "tabs" && e.id !== "status" && e.tagName !== "STRONG" && visible(e),
+        );
+        const logo = bar.querySelector(":scope > strong");
+        const cell = (bar.clientWidth - GAP * (COLS - 1)) / COLS;
+        const unit = cell >= MIN ? 1 : 2;
+        const range = document.createRange();
+        range.selectNodeContents(logo);
+        const logoW = range.getBoundingClientRect().width + 4;
+        const logoSpan = Math.min(COLS, Math.ceil((logoW + GAP) / (cell + GAP)));
+        // Tasten der Reihe nach in Zeilen packen, jede Zeile rechtsbündig
+        const rows = [[]];
+        let free = COLS - logoSpan;
+        for (const e of items) {
+          const span = e.tagName === "LABEL" ? unit * 2 : unit;
+          if (span > free) {
+            rows.push([]);
+            free = COLS;
+          }
+          rows[rows.length - 1].push([e, span]);
+          free -= span;
+        }
+        logo.style.gridColumn = `1 / span ${logoSpan}`;
+        logo.style.gridRow = "1";
+        rows.forEach((row, r) => {
+          let end = COLS + 1;
+          for (let k = row.length - 1; k >= 0; k--) {
+            const [e, span] = row[k];
+            e.style.gridColumn = `${end - span} / span ${span}`;
+            e.style.gridRow = String(r + 1);
+            end -= span;
+          }
+        });
+        const status = $("status");
+        status.style.gridColumn = "1 / -1";
+        status.style.gridRow = String(rows.length + 1);
+      }
+      let queued = false;
+      const soon = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          layout();
+        });
+      };
+      new MutationObserver(soon).observe(bar, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["hidden", "class"],
+      });
+      new ResizeObserver(soon).observe(bar);
+      layout();
+    })();
+  </script><script>
+    // Kompakter Mixer (Claude, 16.12.2026) – erster Schritt "stückweise minimalisieren":
+    // - Kanal: oben Instrument-Auswahl + M (Mute) + S (Solo) in einer Zeile, darunter die 4 Regler.
+    // - Kurze Regler-Namen, voller Name als Info beim Darüberfahren:
+    //   PAN, DLY = Delay Send, REV = Reverb Send, VOL = Level;
+    //   Master: TIME, FDBK, DLY, REV, THR, RATIO, OUT.
+    // - Kanäle stehen auch auf dem Handy nebeneinander, Master/FX darunter in einer Zeile.
+    // Regler, Werte und Klang bleiben unverändert.
+    (() => {
+      const short = {
+        "DELAY SEND": "DLY", "REVERB SEND": "REV", LEVEL: "VOL",
+        "DELAY TIME": "TIME", FEEDBACK: "FDBK", "DELAY RETURN": "DLY", "REVERB RETURN": "REV",
+        "COMP THRESHOLD": "THR", "COMP RATIO": "RATIO", "MASTER LEVEL": "OUT",
+      };
+      document.querySelectorAll("#desk label").forEach((l) => {
+        const t = l.firstChild;
+        if (t?.nodeType !== 3) return;
+        const full = t.textContent.trim();
+        l.title = full;
+        if (short[full]) t.textContent = short[full];
+      });
+      document.querySelectorAll("#mixer .strip").forEach((s) => {
+        const [m, so] = s.querySelectorAll(":scope > button");
+        if (m) Object.assign(m, { textContent: "M", title: "Mute" });
+        if (so) Object.assign(so, { textContent: "S", title: "Solo" });
+        const sel = s.querySelector("select");
+        sel.title = "Instrument in diesem Kanal";
+        const names = () =>
+          [...sel.options].forEach((o) => (o.textContent = o.value ? o.value.replace(".html", "").toUpperCase() : "—"));
+        names();
+        sel.addEventListener("focus", names);
+      });
+      const ms = document.querySelector("#master > strong");
+      if (ms) ms.textContent = "MASTER";
+      const st = document.createElement("style");
+      st.textContent = `
+        html body main #desk { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
+        @media (min-width: 801px) {
+          html body main #desk { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important; }
+        }
+        html body main #desk .mixer { display: grid !important; gap: 4px !important; overflow: visible !important;
+          grid-template-columns: repeat(var(--occupied, 2), minmax(0, 1fr)) !important; }
+        html body main #desk .strip { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+          gap: 2px 4px !important; padding: 4px !important; align-items: start; }
+        html body main #desk .strip[hidden] { display: none !important; }
+        html body main #desk .strip > strong { display: none !important; }
+        html body main #desk .strip > select { grid-column: span 2; width: 100% !important; height: 30px; margin: 0 !important; }
+        html body main #desk .strip > button { grid-column: span 1 !important; width: 100% !important; height: 30px; padding: 0 !important; margin: 0 !important; min-width: 0; }
+        html body main #desk .strip > .meter { grid-column: 1 / -1; order: 9; height: 3px !important; margin: 0 !important; }
+        html body main #desk .strip > label { order: 10; width: auto !important; margin: 0 !important; }
+        html body main #desk .master { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+          gap: 2px !important; padding: 4px !important; margin: 0 !important; align-content: start; }
+        html body main #desk .master > strong { grid-column: 1 / -1; font-size: 11px; letter-spacing: 1px; }
+        html body main #desk .master > label { width: auto !important; margin: 0 !important; min-width: 0; }
+        html body main #desk label { font-size: 9px !important; white-space: nowrap; gap: 2px !important; }`;
+      document.head.append(st);
+    })();
+  </script><script>
+    // Kompaktes Drum im Studio (Claude, 16.12.2026) – Stück 2 "stückweise minimalisieren".
+    // Gilt nur im Studio; Drum.html allein geöffnet bleibt unverändert.
+    // - Großer Titel, Untertitel und Fußzeile ausgeblendet (keine Funktionen).
+    // - Step-Grid steht ganz oben, wie in MINIMAL: beim Aufklappen springt nichts.
+    // - Bereichsnamen (PATTERN BROWSER, EVOLVE …) klein statt großer Kästen.
+    // - Tasten und Auswahllisten 30 px hoch, nur so breit wie nötig, eng nebeneinander.
+    // Alle Tasten, Regler und Klänge bleiben erhalten.
+    (() => {
+      const css = `
+        html body:not(.minimal) main > h1, html body:not(.minimal) main > p,
+        html body:not(.minimal) footer { display: none !important; }
+        html body:not(.minimal) main { display: flex !important; flex-direction: column; gap: 2px; }
+        html body:not(.minimal) main > .scroll { order: -1; }
+        html body:not(.minimal) main > section { display: flex !important; flex-wrap: wrap; align-items: center;
+          gap: 4px !important; margin: 0 !important; padding: 4px 0 !important;
+          border: 0 !important; border-top: 1px solid rgba(255,255,255,.08) !important; }
+        html body:not(.minimal) main > section .screen { border: 0 !important; background: none !important;
+          box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important;
+          width: auto !important; font-size: 10px !important; letter-spacing: 1px; color: #ffa52d;
+          display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px; }
+        html body:not(.minimal) main > section #status.screen { font-size: 11px !important; color: #ddd; }
+        html body:not(.minimal) main > section button, html body:not(.minimal) main > section select {
+          height: 30px !important; font-size: 11px !important; padding: 0 8px !important; margin: 0 !important;
+          width: auto !important; min-width: 30px; flex: 0 0 auto !important; }
+        html body:not(.minimal) main > section > label:not(.range-label) { font-size: 10px !important; display: inline-flex; align-items: center; gap: 2px; }
+        html body:not(.minimal) main > section small { font-size: 9px !important; flex-basis: 100%; }
+        html body:not(.minimal) main > section .range-label { margin: 0 !important; }`;
+      function inject(c) {
+        try {
+          const doc = c.frame.contentDocument;
+          if (!doc?.head || !/Drum\.html/i.test(c.frame.src)) return;
+          if (doc.getElementById("nxt-drum-compact")) return;
+          const st = doc.createElement("style");
+          st.id = "nxt-drum-compact";
+          st.textContent = css;
+          doc.head.append(st);
+        } catch (e) {}
+      }
+      channels.forEach((c) => {
+        c.frame.addEventListener("load", () => inject(c));
+        inject(c);
       });
     })();
   </script></html
