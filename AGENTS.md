@@ -17,3 +17,7 @@ Alle KI-Assistenten sind Partner eines gemeinsamen Projekts.
 Der Projektinhaber entscheidet über die Entwicklungsrichtung.
 
 **Verständlichkeit ist wichtiger als technische Eleganz.**
+
+## Kennzeichnung von Änderungen
+
+Jeder KI-Partner kennzeichnet seine Commits mit seinem Namen und seiner Rolle, z. B. `[ChatGPT – Technischer KI-Partner] Studio.html: Theme-Auswahl ergänzt`. Der offizielle GitHub-Autor kann das verbundene Konto oder die Integration sein. Gleichzeitige Änderungen an derselben Datei vermeiden.
