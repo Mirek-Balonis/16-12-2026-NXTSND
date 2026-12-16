@@ -61,7 +61,7 @@ Die Datei soll auch separat im Browser geöffnet werden können, um die Designs 
 
 - Klassische Instrumentenoptik.
 - Holz und warme Farben.
-- Großzügige Bedienelemente.
+- Übersichtliche, kompakte Bedienelemente nach dem gemeinsamen Raster.
 - DRUM und ANALOG untereinander.
 - Einfache und intuitive Bedienung.
 
@@ -85,7 +85,7 @@ Der Farbton verändert sich beim Wechsel zwischen CLASSIC und STUDIO nicht. Es b
 
 Die vorhandenen Instrumentenregler und ihre Anordnung bleiben erhalten.
 
-Es werden keine zusätzlichen Instrumentenversionen und keine aufwendigen neuen Regler entwickelt.
+Es werden keine zusätzlichen Instrumentenversionen entwickelt. Die gemeinsame Reglergestaltung folgt Abschnitt 6; vorhandene Parameter und Audio-Funktionen bleiben erhalten.
 
 ## 6. Modulare Entwicklung
 
@@ -112,13 +112,39 @@ Jede Komponente hat eine sichtbare Taste EXPAND zum Vergrößern und eine sichtb
 - Keine horizontalen Scrollbalken. Das Step-Grid zeigt immer alle 16 Steps vollständig, auch auf schmalem Bildschirm. Das Grid passt sich der Breite an, statt seitlich zu scrollen.
 - Das Grid wird auf die volle verfügbare Breite ausgestreckt, damit es genug Platz hat. Links und rechts bleibt so wenig leerer Platz wie möglich. Die linksseitige Zuordnung (Beschriftungen) steht in einer geraden Linie, und linker und rechter Rand des Grids sind sauber ausgerichtet.
 
-#### Visuelle Synchronität
+#### Visuelle Synchronität und gemeinsames Raster
 
-Alle Komponenten teilen ein gemeinsames Raster. Die Step-Spalten sind in Drum, Analog und den Studio-Tracks gleich breit und stehen genau übereinander: Step 1 über Step 1, Step 2 über Step 2, bis Step 16. Die Kacheln im Grid sind in beiden Instrumenten gleich breit, Beschriftung links und Abstände sind überall gleich. Die Höhe der Zeilen darf sich unterscheiden. So ist die Synchronität nicht nur hörbar, sondern auch sichtbar: Der Laufbalken geht wie eine gerade Linie durch alle Instrumente.
+- 17 gleich breite Spalten: eine Beschriftungszelle und 16 Step-Zellen. Die Beschriftungszelle ist genauso breit wie ein Step.
+- Studio-Tracks, Drum-Pads und Analog-Notenraster verwenden dieselbe Zeilenhöhe von 30 px und einen Rasterabstand von 2 px. Step 1 steht über Step 1 bis Step 16; die linke und rechte Rasterkante sollen übereinstimmen.
+- Kurze Beschriftungen sparen Platz: D = DRUM, A = ANALOG, E = EMPTY; K = Kick, S = Snare, C = Closed Hat, O = Open Hat. Analog zeigt kompakte Notennamen, z. B. C statt C4. Vollständige Bezeichnungen und vorhandene Auswahlmöglichkeiten bleiben zugänglich.
+- Die visuelle Ausrichtung des Playheads ist ein Ziel; die bestätigte musikalische Master-Clock-Synchronität darf dafür nicht umgebaut werden. Das Studio-Track-Raster ist derzeit eine Übersicht, keine Arrangement-Engine.
+- Alle 16 Steps bleiben sichtbar; die Breite passt sich dem Bildschirm an. Exakte Ausrichtung und mobile Bedienbarkeit werden praktisch geprüft.
 
-#### Eine Zeile
+#### Einheitliche Tasten und Bedienleisten
 
-Die obere Leiste im Studio bleibt in einer Zeile, solange Platz ist. Die Instrumente stehen direkt rechts neben NXTSND, andere Komponenten folgen rechts. Leere Channels werden nicht angezeigt und nehmen keinen Platz ein; sie erscheinen erst, wenn ein Instrument hineinkommt. Erst wenn kein Platz mehr ist, bricht die Leiste in eine zweite Zeile um.
+- Normale Tasten bleiben rechteckig mit leicht gerundeten Ecken, 30 px Höhe, kompakter Schrift und einheitlichen Abständen.
+- Kurze Tasten orientieren sich an einer Rasterzelle, längere an zwei oder mehreren Rasterzellen. Die oberen und unteren Bedienleisten folgen demselben Raster.
+- Keine unnötigen Leerflächen. OSC, FILTER, AMP, ADSR, FX und Mixer werden kompakt angeordnet; möglichst viele Regler stehen nebeneinander, ohne die Bedienbarkeit zu beeinträchtigen.
+- Die obere Studio-Leiste bleibt möglichst einzeilig; Instrumente stehen direkt neben NXTSND, weitere Bedienelemente folgen. Umbruch erst bei Platzmangel. Leere Kanäle belegen in der oberen Instrumentenleiste möglichst keinen Platz; im vierzeiligen Studio-Track-Raster bleiben die beiden freien Spuren als E sichtbar.
+
+#### Verbindlicher Drehregler-Standard
+
+Die originalen silbernen ANALOG-FILTER-/OSC-Regler sind die visuelle Referenz für das gesamte System, einschließlich CLASSIC, STUDIO und künftiger Instrumente.
+
+- Kreisrunde silberne Metalloberfläche, weißer Positionsanzeiger und feine Skalierungsstriche.
+- 30 px Reglerkappe, 36 px einschließlich Skalenring; einheitliche Größe, bei schmalen Ansichten bedarfsgerecht skalierbar.
+- Funktionsname oben, aktueller Wert unten in Orange.
+- Kontinuierliche Parameter wie Volume, Pan, Cutoff, OSC, AMP, ADSR, Delay und Reverb verwenden runde Drehregler. Keine quadratischen oder unterschiedlichen Reglerdesigns.
+- Schalter und Auswahllisten bleiben dort erhalten, wo sie musikalisch sinnvoll sind.
+- Themes.html ist die zentrale Designreferenz; eigenständig geöffnete Instrumente verwenden denselben Reglerstandard.
+
+#### Bewusste Ausnahme: Automation
+
+AUTO 1 und AUTO 2 verwenden für die eigentliche Automationskurve kompakte vertikale Schieberegler, damit der Kurvenverlauf direkt sichtbar ist. DEPTH bleibt ein silberner Drehregler.
+
+- Standardmäßig 16 Automationsschritte je Kurve; 4, 8, 16, 32, 64 und 128 bleiben auswählbar.
+- Pro Schritt genau ein Schieberegler mit Schrittzahl und Wertanzeige; keine doppelten Regler oder Werte.
+- Die Kurve nutzt die verfügbare Breite und bricht bei Bedarf um. Die musikalische Funktion und die verfügbaren Auflösungen bleiben erhalten.
 
 #### Holzrahmen und eine Masse
 
@@ -194,11 +220,19 @@ Erreicht:
 - README.md und AGENTS.md beschreiben Projekt, Regeln und Team. Helga ist erste Projektpartnerin und Koordination, ChatGPT technischer KI-Partner.
 - Hörtest durch Mirek am 16.12.2026: Drum und Analog laufen im Studio super synchron. Die Synchronität wird erhalten und nicht umgebaut.
 
-Noch offen, in dieser Reihenfolge:
-1. EXPAND und MINIMAL für alle Komponenten nach der Grundregel in Abschnitt 6, auch für das Studio, ohne innere und ohne horizontale Scrollbalken. Bei Analog fehlt noch der Weg zurück von Minimal zu Expand.
-2. Alle 16 Steps im Grid immer vollständig sichtbar, ohne horizontales Scrollen, auch auf schmalem Bildschirm.
-3. Themes.html als echte kleine Design-Vorschau.
-4. Kleine Startseite index.html.
+### Visueller Entwicklungsstand – 16.12.2026
+
+| Schritt | Stand |
+| --- | --- |
+| 1. EXPAND / MINIMAL | Umgesetzt und von Mirek bestätigt. |
+| 2. Responsive 16-Step-Grids | Umgesetzt; mobile Prüfung offen. |
+| 3. Visuelle Ausrichtung | Gemeinsames Raster, kompakte Tasten und einheitliche silberne Drehregler umgesetzt; letzte Automation-Ausnahme gespeichert. Vollständiger Funktionstest durch Mirek läuft. |
+| 4. Holzrahmen und warme Farben | Teilweise umgesetzt; einheitliches äußeres Gehäuse und Farbton abschließend prüfen. |
+| 5. Themes.html als interaktive Design-Vorschau | Noch offen. |
+
+Die letzten visuellen Änderungen sind in Studio.html, Drum.html, Analog.html und Themes.html auf GitHub gespeichert. Mirek hat die runden Regler visuell bestätigt. Die neue Automation mit Schiebereglern und die vollständige Bedienung sind noch nicht abschließend getestet. Die Audio-Engines und die bestätigte Master-Clock wurden bei diesen visuellen Arbeiten nicht umgebaut.
+
+Nächste Schritte: Funktionstest abschließen, danach Schritt 4 und 5 vervollständigen und anschließend eine kleine Startseite index.html erstellen. Keine weiteren Architekturänderungen ohne Abstimmung.
 
 Aktuelle Arbeitsrichtung: technische Präzision und Minimalismus. Virtuelle Komponenten sind ein späterer Schritt.
 
