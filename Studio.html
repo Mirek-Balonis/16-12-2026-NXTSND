@@ -1140,7 +1140,7 @@
     }
     async function refresh() {
       try {
-        files = ["Drum.html", "Analog.html"];
+        files = ["Drum.html", "Analog.html", "Riffer.html"];
         channels.forEach((c) => {
           let old = c.sel.value;
           c.sel.replaceChildren(
@@ -1344,7 +1344,9 @@
       $("theme").addEventListener("change", mode);
       $("save").hidden = $("restore").hidden = true;
       $("expandMixer").onclick = () => {
-        const h = ($("desk").hidden = !$("desk").hidden);
+        // EXPAND/MINIMAL folgt der Taste selbst; der Mixer kann in EXPAND extra geschlossen werden (≡)
+        const h = $("expandMixer").getAttribute("aria-expanded") === "true";
+        $("desk").hidden = h;
         $("save").hidden = $("restore").hidden = h;
         $("expandMixer").textContent = h ? "▾" : "▴";
         $("expandMixer").title = h ? "EXPAND" : "MINIMAL";
@@ -1468,7 +1470,7 @@
         /* 4 px Versatz: auch in MINIMAL ohne seitlichen Innenabstand, wie in EXPAND */
         html body.minimal main { padding-left: 0 !important; padding-right: 0 !important; }`;
       const top = $("expandMixer");
-      const expanded = () => !$("desk").hidden;
+      const expanded = () => top.getAttribute("aria-expanded") === "true";
       function syncFrame(c) {
         try {
           const doc = c.frame.contentDocument;
@@ -1510,6 +1512,25 @@
       sel.hidden = true;
       label();
       $("addInstrument").title = "Instrument hinzufügen";
+      // Mischpult-Taste ≡: in EXPAND den Mixer schließen/öffnen, das Instrument bleibt offen
+      const mx = document.createElement("button");
+      mx.id = "mixerToggle";
+      mx.textContent = "≡";
+      const mxLabel = () => {
+        const open = !$("desk").hidden;
+        mx.hidden = !expanded();
+        mx.classList.toggle("on", open);
+        mx.title = open ? "Mischpult schließen" : "Mischpult öffnen";
+        mx.setAttribute("aria-label", mx.title);
+      };
+      mx.onclick = () => {
+        $("desk").hidden = !$("desk").hidden;
+        $("save").hidden = $("restore").hidden = $("desk").hidden;
+        mxLabel();
+      };
+      top.before(mx);
+      top.addEventListener("click", mxLabel);
+      mxLabel();
       // Vollbild-Taste ⛶ (nur wenn der Browser Vollbild kann; iPhone-Safari z. B. nicht)
       const root = document.documentElement;
       const canFull = !!(root.requestFullscreen || root.webkitRequestFullscreen);
@@ -1684,9 +1705,7 @@
       const ms = document.querySelector("#master > strong");
       if (ms) {
         ms.textContent = "MASTER";
-        // gleiche Schrift wie NXTSND oben links
-        const logo = getComputedStyle(document.querySelector("main > header > strong"));
-        for (const k of ["fontFamily", "fontSize", "fontWeight", "letterSpacing", "color"]) ms.style[k] = logo[k];
+        ms.classList.add("nxt-title"); // gleiche Schrift wie NXTSND oben links (Abschnitt "Schrift und Abstände")
       }
       const st = document.createElement("style");
       st.textContent = `
@@ -1796,8 +1815,9 @@
   </script><script>
     // Einheitlicher Instrumenten-Name im Studio (Claude, 16.12.2026):
     // Jedes Instrument zeigt in EXPAND oben denselben kleinen Namenskopf in gleicher Größe,
-    // Aufbau immer gleich: NXTSND (orange) + Name (hell) + · Zusatzname (grau),
-    // z. B. "NXTSND DRUM 909 · RHYTHM COMPOSER" und "NXTSND ANALOG · MODULAR SYNTHESIZER".
+    // Aufbau immer gleich: NXT (orange) + Name (hell) + · Zusatzname (grau),
+    // z. B. "NXT 909 · RHYTHM COMPOSER" und "NXT ANALOG · MODULAR SYNTHESIZER".
+    // Name = data-nxt-name des h1, sonst h1-Text ohne NXTSND und ohne Versionsnummer.
     // Der Zusatzname ist der erste Teil der Unterzeile des Instruments. Gilt auch für künftige Instrumente.
     (() => {
       const css = `
@@ -1811,8 +1831,9 @@
         const h = doc.querySelector("main h1");
         let t = (h?.textContent || src.replace(/.*\//, "").replace(/\.html.*/i, "")).replace(/\s+/g, " ").trim();
         t = t.replace(/\s*V\d+(\.\d+)*\s*$/i, ""); // Versionsnummer weglassen
-        if (!/^NXTSND/i.test(t)) t = "NXTSND " + t;
-        return t.toUpperCase();
+        if (h?.dataset.nxtName) t = h.dataset.nxtName; // Kurzname aus der Vorlage, z. B. "909"
+        t = t.replace(/^NXT(SND)?\s*/i, ""); // Marke steht immer als "NXT" davor
+        return ("NXT " + t).toUpperCase();
       }
       function add(c) {
         try {
@@ -1838,6 +1859,62 @@
             n.append(i);
           }
           main.prepend(n);
+        } catch (e) {}
+      }
+      channels.forEach((c) => {
+        c.frame.addEventListener("load", () => add(c));
+        add(c);
+      });
+    })();
+  </script><script>
+    // Schrift und Abstände – EINE Ordnung für Studio und alle Instrumente (Claude, 16.12.2026).
+    // Drei Schriftstufen, alle Arial:
+    //   1. Titel   700 12px, 2px Zeichenabstand, Großbuchstaben: NXTSND, MASTER, Instrumenten-Name.
+    //              "NXT" ist immer orange, der Rest hell, ein Zusatzname grau.
+    //   2. Namen   400 10px: Bereichsnamen (orange) und Reglernamen (hell).
+    //   3. Tasten  11px, Werte unter den Reglern bleiben wie sie sind.
+    // Abstände: 4 px zwischen allen Blöcken (Leiste, Mixer, Master, Instrument, Namenskopf, Raster).
+    // Links: jeder Titel beginnt 5 px innerhalb der Kante, genau wie MASTER in seinem Kasten (1 px Rand + 4 px).
+    // Tempo: im Studio gibt nur das Master-Tempo oben den Takt vor; das eigene Tempo-Feld eines
+    // Instruments (alles mit id="bpm") wird im Studio ausgeblendet, allein geöffnet bleibt es.
+    (() => {
+      const ORANGE = "#ffa52d", LIGHT = "#e8dfc7";
+      const TITLE = `font: 700 12px/16px Arial, sans-serif !important; letter-spacing: 2px !important;
+        text-transform: uppercase; color: ${LIGHT} !important;`;
+      const NAMES = "font-family: Arial, sans-serif !important; font-size: 10px !important; font-weight: 400 !important;";
+      // Studio
+      const logo = document.querySelector("main > header > strong");
+      if (logo && !logo.querySelector(".nxt-brand")) {
+        logo.innerHTML = '<span class="nxt-brand">NXT</span>SND';
+        logo.classList.add("nxt-title");
+      }
+      const st = document.createElement("style");
+      st.textContent = `
+        html body main, html body main :is(button, select, input) { font-family: Arial, sans-serif !important; }
+        html body main .nxt-title { ${TITLE} background: none !important; padding: 0 0 0 5px !important; }
+        html body main .nxt-brand { color: ${ORANGE} !important; }
+        html body main #desk .master > strong.nxt-title { padding: 0 !important; margin-right: 4px !important; }
+        html body main > header { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+        html body main > #desk { margin: 4px 0 0 !important; }
+        html body main #desk label { ${NAMES} letter-spacing: 0 !important; }
+`;
+      document.head.append(st);
+      // Instrumente
+      const css = `
+        html body main :is(label, button, select, input, h3, .screen, small) { font-family: Arial, sans-serif !important; }
+        html body main label:has(#bpm) { display: none !important; }
+        html body main .nxt-name { ${TITLE} margin: 4px 0 0 !important; padding: 0 0 4px 5px !important; color: ${ORANGE} !important; }
+        html body main .nxt-name b { color: ${LIGHT} !important; font-weight: 700; }
+        html body main .nxt-name i { color: #999 !important; font-weight: 400; letter-spacing: 2px; }
+        html body:not(.minimal) main > section > label:not(.range-label) { ${NAMES} }`;
+      function add(c) {
+        try {
+          const doc = c.frame.contentDocument;
+          if (!doc?.querySelector("main") || doc.getElementById("nxt-type")) return;
+          const s = doc.createElement("style");
+          s.id = "nxt-type";
+          s.textContent = css;
+          doc.head.append(s);
         } catch (e) {}
       }
       channels.forEach((c) => {

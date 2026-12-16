@@ -21,6 +21,7 @@ Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Or
 - **Studio.html** – zentrale Studio-Oberfläche
 - **Drum.html** – eigenständige Drum Machine
 - **Analog.html** – eigenständiger Analog-Synthesizer
+- **Riffer.html** – eigenständiger Riff-Sequencer (4 Spuren: Tonhöhe, Länge, Lautstärke, Wiederholung; Pattern 1 → Pattern 2). Aus `archiv/src.zip` (RifferSeq) nach der Instrumenten-Vorlage portiert, 16.12.2026.
 - **Themes.html** – zentrale Designverwaltung
 
 Dazu kommen:
@@ -43,7 +44,7 @@ Im oberen Bereich befindet sich ein Auswahlfenster, mit dem zwischen zwei Design
 
 ## 4. Eigenständige Instrumente
 
-DRUM und ANALOG sind unabhängige Instrumente.
+DRUM, ANALOG und RIFFER sind unabhängige Instrumente.
 
 Jedes Instrument soll:
 
@@ -161,40 +162,42 @@ NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprünglich
 #### Studio-Bedienleiste oben (verbindlich)
 
 - Im Studio gibt es **genau eine** Bedienleiste, oben. Nur dort sitzen PLAY/STOP und EXPAND/MINIMAL. Die eigenen PLAY-, STOP- und EXPAND-Tasten der Instrumente werden im Studio ausgeblendet; allein geöffnet behalten die Instrumente ihre Tasten.
-- EXPAND oben öffnet Mixer **und** Instrument zusammen, MINIMAL schließt beides.
+- EXPAND oben öffnet Mixer **und** Instrument zusammen, MINIMAL schließt beides. Mit ≡ lässt sich in EXPAND nur das Mischpult schließen und wieder öffnen.
 - Die Leiste bleibt beim Scrollen oben sichtbar. Man muss nie nach unten suchen.
 - Die Leiste liegt auf dem gemeinsamen 17er-Raster: Jede Taste ist genau so breit wie ein Noten-Button (eine Spalte) und 30 px hoch, rechtsbündig. NXTSND steht links. Das Tempo-Feld nimmt 2 Spalten. Ist eine Spalte schmaler als 28 px (Handy), nimmt jede Taste 2 Spalten; die Leiste bricht dann rechtsbündig in eine zweite Zeile um.
 - Symbole statt Wörter, der volle Name erscheint als Info beim Darüberfahren:
 
 | Symbol | Bedeutung |
 | --- | --- |
-| D / A | Instrument DRUM / ANALOG anzeigen (erster Buchstabe des Instruments) |
+| D / A / R | Instrument DRUM / ANALOG / RIFFER anzeigen (erster Buchstabe des Instruments) |
 | ♪ | Audio an |
 | C / S | Design CLASSIC / STUDIO wechseln |
 | ♩ 120 | Tempo (BPM) |
 | ▶ / ■ | Play / Stop für alle Instrumente |
 | SAVE / LOAD | Mixer speichern / laden (nur in EXPAND sichtbar) |
 | + | Instrument hinzufügen |
+| ≡ | Mischpult schließen / öffnen (nur in EXPAND; das Instrument bleibt offen) |
 | ▾ / ▴ | EXPAND / MINIMAL |
 | ⛶ / ✕ | Vollbild an / aus (nur wo der Browser Vollbild kann) |
 
 #### Mixer (verbindlich)
 
 - Pro Kanal eine Kopfzeile: Instrument-Auswahl (Name ohne „.html“, z. B. DRUM), **M** (Mute), **S** (Solo). Darunter die 4 Regler PAN, DLY (Delay Send), REV (Reverb Send), VOL (Level).
-- Master/FX in einer Zeile: links **MASTER** in derselben Schrift wie NXTSND oben links, rechts daneben die Regler TIME, FDBK, DLY, REV, THR, RATIO, OUT. Die Master-Regler stehen auf derselben Höhe wie die Kanal-Regler (unten bündig).
+- Master/FX in einer Zeile: links **MASTER** in der Titelschrift (wie NXTSND oben links), rechts daneben die Regler TIME, FDBK, DLY, REV, THR, RATIO, OUT. Die Master-Regler stehen auf derselben Höhe wie die Kanal-Regler (unten bündig).
 - Kurze Namen, voller Name als Info beim Darüberfahren. Die Kanäle stehen auch auf dem Handy nebeneinander.
 
 #### Instrumente im Studio – gleiche Ordnung für alle (verbindlich)
 
 Diese Regeln gelten für Drum, Analog und **jedes künftige Instrument**, sobald es im Studio läuft. Allein geöffnet behält jedes Instrument sein eigenes Aussehen.
 
-1. **Namenskopf:** Ganz oben eine Zeile, bei allen Instrumenten gleich groß (12 px, fett, Großbuchstaben): **NXTSND** (orange) + **Name** (hell) + **· Zusatzname** (grau). Beispiele: „NXTSND DRUM 909 · RHYTHM COMPOSER“, „NXTSND ANALOG · MODULAR SYNTHESIZER“. Keine Versionsnummer. Der große eigene Titel, Untertitel, Statusanzeigen wie READY und die Fußzeile werden im Studio ausgeblendet.
+1. **Namenskopf:** Ganz oben eine Zeile in der Titelschrift (siehe „Schrift und Abstände“): **NXT** (orange) + **Name** (hell) + **· Zusatzname** (grau). Beispiele: „NXT 909 · RHYTHM COMPOSER“, „NXT ANALOG · MODULAR SYNTHESIZER“. Im Namenskopf steht immer **NXT**, nie NXTSND (NXTSND ist der Name des Studios). Keine Versionsnummer. Der große eigene Titel, Untertitel, Statusanzeigen wie READY und die Fußzeile werden im Studio ausgeblendet.
 2. **Raster zuerst:** Direkt unter dem Namenskopf steht das Noten-/Step-Raster, genau wie in MINIMAL. Beim Aufklappen springt nichts.
 3. **Danach die übrigen Bereiche** in ihrer bisherigen Reihenfolge.
 4. **Gleicher Rand:** Alle Bereiche liegen bündig mit dem Raster, ohne eigene Kästen und ohne seitlichen Innenabstand. Bereiche werden nur durch eine feine Linie oben getrennt. Kleine Module (z. B. OSC, FILTER) dürfen als Karten nebeneinander stehen, ihre Außenkanten bleiben bündig mit dem Raster.
 5. **Bereichsnamen** (z. B. PATTERN BROWSER, RIFF GENERATOR) einheitlich: 10 px, orange, linksbündig, gleiche Schrift.
 6. **Tasten und Auswahllisten** 30 px hoch, nur so breit wie nötig, eng nebeneinander (4 px Abstand).
-7. Es wird nichts entfernt: Jede Funktion bleibt im Studio erreichbar.
+7. **Tempo nur oben:** Im Studio gibt allein das Master-Tempo (♩ in der Leiste oben) den Takt vor. Das eigene Tempo-Feld eines Instruments (`id="bpm"`, z. B. der TEMPO-Regler im Drum, das BPM-Feld im Analog) wird im Studio ausgeblendet. Allein geöffnet bleibt es.
+8. Sonst wird nichts entfernt: Jede Funktion bleibt im Studio erreichbar.
 
 #### Instrumenten-Vorlage – damit neue Instrumente automatisch passen (verbindlich)
 
@@ -203,7 +206,7 @@ Das Studio kennt keine Dateinamen. Es erkennt ein Instrument an seinem Aufbau un
 | Baustein | So muss es im Instrument aussehen | Was das Studio daraus macht |
 | --- | --- | --- |
 | Hauptbereich | Alles steht in einem `<main>`. | Grundlage für alle Regeln. |
-| Name | `<h1>NXTSND NAME</h1>`, z. B. `NXTSND DRUM 909`. Eine Versionsnummer darf als `<small>V1.0</small>` dahinter stehen. | Namenskopf: NXTSND orange, Name hell, Version wird weggelassen. |
+| Name | `<h1>NXTSND NAME</h1>`, z. B. `NXTSND ANALOG`. Eine Versionsnummer darf als `<small>V1.0</small>` dahinter stehen. Soll der Name im Studio kürzer sein, steht er im h1 als `data-nxt-name`, z. B. `<h1 data-nxt-name="909">NXTSND DRUM 909</h1>`. | Namenskopf: **NXT** orange + Name hell („NXT ANALOG“, „NXT 909“). NXTSND und Version werden weggelassen. |
 | Zusatzname | Eine Unterzeile direkt unter dem Namen (`<p>` oder im `<header>`), Teile mit „·“ getrennt, z. B. `RHYTHM COMPOSER · 4 × 16`. | Der erste Teil wird grau als „· ZUSATZNAME“ angehängt. |
 | Raster | Das Step-/Noten-Raster hat `id="grid"`, 17 Spalten (1 Beschriftung + 16 Steps), 30 px Zeilen, 2 px Abstand. | Steht im Studio ganz oben, bündig mit Leiste und Studio-Tracks. |
 | Transport | Tasten `id="play"` und `id="stop"` in einer Leiste mit `class="transport"`. | Werden im Studio ausgeblendet; die Leiste oben steuert alles. |
@@ -211,9 +214,26 @@ Das Studio kennt keine Dateinamen. Es erkennt ein Instrument an seinem Aufbau un
 | Bereiche | Jede Funktionsgruppe ist ein `<section>` mit Bereichsname als `<h3>` oder `.screen`. | Ohne Kasten, bündig, feine Linie oben, Bereichsname 10 px orange links. |
 | Tasten | Normale `<button>` und `<select>`. | 30 px hoch, nur so breit wie nötig, 4 px Abstand. |
 | Regler | Silberne Drehregler nach dem Drehregler-Standard. | Bleiben unverändert. |
-| Master-Clock | Funktionen `nxtSyncStart(zeit)` und `nxtSyncStop()`; Tempo-Feld `id="bpm"`. | Synchroner Start/Stopp und Master-Tempo aus dem Studio. |
+| Master-Clock | Funktionen `nxtSyncStart(zeit)` und `nxtSyncStop()`; Tempo-Feld `id="bpm"` in einem `<label>`. | Synchroner Start/Stopp und Master-Tempo aus dem Studio; das eigene Tempo-Feld wird im Studio ausgeblendet. |
 
 Ein Instrument, das diese Vorlage einhält, braucht im Studio keine eigene Anpassung. Wenn ein neues Instrument etwas braucht, das hier nicht passt, wird zuerst die Vorlage erweitert (und hier dokumentiert), nicht ein Sonderfall für ein einzelnes Instrument gebaut.
+
+#### Schrift und Abstände (verbindlich)
+
+Im Studio und in allen eingebetteten Instrumenten gilt **eine** Schrift: Arial. Es gibt nur drei Stufen:
+
+| Stufe | Schrift | Wofür | Farbe |
+| --- | --- | --- | --- |
+| Titel | 12 px, fett, 2 px Zeichenabstand, Großbuchstaben | **NXTSND** oben links, **MASTER**, Namenskopf der Instrumente („NXT ANALOG“) | „NXT“ immer orange, der Rest hell, Zusatzname grau und nicht fett |
+| Namen | 10 px, normal | Bereichsnamen (PATTERN BROWSER, RIFF GENERATOR …) und Reglernamen (PAN, DLY, TIME …) | Bereichsnamen orange, Reglernamen hell |
+| Tasten | 11 px | Beschriftung von Tasten und Auswahllisten | wie bisher |
+
+Die Werte unter den Reglern (orange Zahlen) bleiben, wie sie sind.
+
+Abstände:
+- **Oben/unten:** 4 px zwischen allen Blöcken: Leiste → Mixer → Instrument (Namenskopf) → Raster → Bereiche. In MINIMAL: Leiste → Raster 4 px. Innerhalb eines Kastens (Kanal, Master) 4 px Innenabstand.
+- **Links:** Jeder Titel beginnt 5 px innerhalb der gemeinsamen Kante, genau wie MASTER in seinem Kasten (1 px Rahmen + 4 px). NXTSND, MASTER (auf dem Handy) und „NXT ANALOG“ stehen damit auf derselben Linie (gemessen: 33 px bei Rand 28 px, Desktop und Handy).
+- Tasten, Raster und Kästen bleiben bündig an der Kante (siehe „Gleiche Kanten“).
 
 #### Gleiche Kanten
 
@@ -319,11 +339,19 @@ Umgesetzt am 16.12.2026 (Details in Abschnitt 6; Leiste, Raster, Mixer und Drum 
 - Eine Bedienleiste oben mit Symbolen und Vollbild-Taste; keine doppelten PLAY- und EXPAND-Tasten mehr.
 - Leiste im Noten-Raster; 4 px Versatz zwischen Studio-Tracks und Instrument-Raster behoben.
 - Kompakter Mixer; Drum und Analog im Studio kompakt und einheitlich.
+- Eine Regel für alle Instrumente im Studio (keine Dateinamen) und die Instrumenten-Vorlage: neue Instrumente passen automatisch.
+- Einheitlicher Namenskopf „NXT ANALOG · MODULAR SYNTHESIZER“, „NXT 909 · RHYTHM COMPOSER“.
+- MASTER in der Titelschrift, Master-Regler in einer Linie auf Höhe der Kanal-Regler.
+- Schrift und Abstände: eine Schrift (Arial) in drei Stufen, 4 px zwischen allen Blöcken, alle Titel links auf einer Linie.
+- Tempo-Feld der Instrumente im Studio ausgeblendet (Master-Tempo oben gilt).
+- Mischpult-Taste ≡: Mixer in EXPAND schließen, Instrument bleibt offen.
+- Drittes Instrument RIFFER (Riffer.html) nach der Vorlage: läuft allein und im Studio (über + hinzufügen), synchron mit der Master-Clock, Klang über den Studio-Mixer (Pegel im Kanal gemessen). Hörtest durch Mirek steht noch aus.
 
 Noch offen:
 - Analog.html zeigt allein geöffnet keinen Holzrahmen.
 - Schwarzer Rand neben dem Holzrahmen: Variante ohne Rand liegt als Vorschlag vor.
 - Alle Trennlinien einheitlich und klar definieren (nächster Schritt, wenn das Gröbste einheitlich ist).
+- Feinschliff des Aussehens geht weiter (Mirek: „noch nicht perfekt, aber schon viel besser“).
 - Der warme Farbton kann später in Varianten weiterentwickelt werden; der jetzige Stand ist von Mirek abgenommen.
 
 Lesbarkeit: Studio.html, Drum.html, Analog.html und Themes.html wurden nur neu formatiert. Vorher/Nachher-Bildschirmfotos in allen geprüften Zuständen sind pixelgleich; Funktionen und Audio wurden nicht verändert.
