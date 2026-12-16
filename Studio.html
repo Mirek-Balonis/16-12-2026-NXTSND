@@ -1748,5 +1748,51 @@
         inject(c);
       });
     })();
+  </script><script>
+    // Kompaktes Analog im Studio (Claude, 16.12.2026) – Stück 3 "stückweise minimalisieren".
+    // Gilt nur im Studio; Analog.html allein geöffnet bleibt unverändert.
+    // - Großer Titel, READY-Anzeige und Fußzeile ausgeblendet (keine Funktionen).
+    // - Notenraster (Riff Generator) steht ganz oben, wie in MINIMAL: beim Aufklappen springt nichts.
+    // - Module (OSC, FILTER, ADSR …) eng nebeneinander, ohne leere Flächen.
+    // - Bereichsnamen klein, Tasten und Auswahllisten 30 px hoch und nur so breit wie nötig.
+    // Alle Regler, Tasten, Automationen und Klänge bleiben erhalten.
+    (() => {
+      const B = "html body:not(.minimal)";
+      const css = `
+        ${B} main > header, ${B} footer { display: none !important; }
+        ${B} main { display: flex !important; flex-direction: column; gap: 4px; }
+        ${B} main > .sequence { order: -1; display: flex !important; flex-direction: column; gap: 4px; }
+        ${B} main > .sequence > h3 { order: -2; }
+        ${B} main > .sequence > .scroll { order: -1; }
+        ${B} main > section, ${B} #modules > section { margin: 0 !important; padding: 4px !important; }
+        ${B} main h3 { font-size: 10px !important; letter-spacing: 1px; margin: 0 !important; padding: 0 0 2px !important;
+          min-height: 0 !important; line-height: 1.4; }
+        ${B} #modules { display: grid !important; gap: 4px !important; margin: 0 !important;
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; align-items: start; }
+        ${B} #modules > section { height: auto !important; min-height: 0 !important; }
+        ${B} nav.visibility { margin: 0 !important; padding: 2px 0 !important; gap: 2px !important; }
+        ${B} nav.visibility button, ${B} .toolbar button, ${B} .toolbar select, ${B} #modules select {
+          height: 30px !important; font-size: 11px !important; padding: 0 6px !important; margin: 0 !important;
+          width: auto !important; min-width: 30px; flex: 0 0 auto !important; }
+        ${B} .toolbar { gap: 4px !important; margin: 0 !important; padding: 0 !important; flex-wrap: wrap; align-items: center; }
+        ${B} .toolbar input[type=number], ${B} .toolbar input[type=text] { height: 30px; width: 56px !important; }
+        ${B} main small { font-size: 9px !important; }
+        ${B} #scope { height: 40px !important; }`;
+      function inject(c) {
+        try {
+          const doc = c.frame.contentDocument;
+          if (!doc?.head || !/Analog\.html/i.test(c.frame.src)) return;
+          if (doc.getElementById("nxt-analog-compact")) return;
+          const st = doc.createElement("style");
+          st.id = "nxt-analog-compact";
+          st.textContent = css;
+          doc.head.append(st);
+        } catch (e) {}
+      }
+      channels.forEach((c) => {
+        c.frame.addEventListener("load", () => inject(c));
+        inject(c);
+      });
+    })();
   </script></html
 >
