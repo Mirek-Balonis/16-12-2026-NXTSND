@@ -18,11 +18,15 @@ Eine Learn-App ist eine langfristige Perspektive, aber kein Ziel der aktuellen E
 
 Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Ordner:
 
-
 - **Studio.html** – zentrale Studio-Oberfläche
 - **Drum.html** – eigenständige Drum Machine
 - **Analog.html** – eigenständiger Analog-Synthesizer
 - **Themes.html** – zentrale Designverwaltung
+
+Dazu kommen:
+
+- **index.html** – Startseite des Online-Links, leitet direkt zu Studio.html weiter.
+- **archiv/** – ältere Projektstände, die nicht mehr benutzt werden (z. B. `archiv/src.zip`, ein früheres React-Projekt). Nichts darin wird vom Studio geladen.
 
 Zusätzliche Dateien werden nur ergänzt, wenn sie technisch notwendig sind und gemeinsam besprochen wurden.
 
@@ -81,7 +85,11 @@ Die Studio-Bedienelemente und Audio-Routings werden schrittweise praktisch getes
 
 ### Grundregel für den Designwechsel
 
-Der warme CLASSIC-Farbton gilt verbindlich auch in STUDIO und Themes.html. Kein kaltes Grau oder Blau als alternatives Farbschema; STUDIO darf nicht als „Matte grey / neutral“ bezeichnet werden. Der warme CLASSIC-Farbton gilt zwingend auch in STUDIO. Kaltes Grau oder Blau als alternative Gehäusefarbe ist ausgeschlossen. Auch Themes.html darf STUDIO nicht als „Matte grey / neutral“ bezeichnen. Der Farbton verändert sich beim Wechsel zwischen CLASSIC und STUDIO nicht. Es bleibt der warme, angenehme CLASSIC-Farbton. Der Wechsel auf STUDIO verändert nur die Anordnung: Es kommen zusätzlich die horizontalen Tracks hinzu (Drum, Analog, Empty, Empty).
+Der warme CLASSIC-Farbton gilt verbindlich auch in STUDIO und Themes.html. Er ändert sich beim Wechsel zwischen CLASSIC und STUDIO nicht.
+
+- Kein kaltes Grau oder Blau als Gehäusefarbe oder alternatives Farbschema.
+- STUDIO wird nirgends als „Matte grey / neutral“ bezeichnet, auch nicht in Themes.html.
+- Der Wechsel auf STUDIO verändert nur die Anordnung: Es kommen die horizontalen Tracks hinzu (Drum, Analog, Empty, Empty).
 
 Die vorhandenen Instrumentenregler und ihre Anordnung bleiben erhalten.
 
@@ -163,6 +171,10 @@ Ziel ist ein fester Browser-Link, über den die aktuelle Version jederzeit getes
 
 Zusätzliche Entwicklungsplattformen sollen möglichst vermieden werden.
 
+### Lesbarer Code
+
+Die HTML-Dateien werden lesbar formatiert gespeichert (eine Anweisung pro Zeile, eingerückt), nicht in eine einzige lange Zeile gepackt. So kann jeder Partner sie lesen, und auf GitHub ist bei jeder Änderung sichtbar, was sich wirklich geändert hat.
+
 ## 8. Regeln der Zusammenarbeit
 
 Der Projektinhaber verfügt über mehr Erfahrung in der Musikproduktion als in der Softwareentwicklung.
@@ -232,9 +244,24 @@ Erreicht:
 
 Die letzten visuellen Änderungen sind in Studio.html, Drum.html, Analog.html und Themes.html auf GitHub gespeichert. Mirek hat die runden Regler visuell bestätigt. Die neue Automation mit Schiebereglern und die vollständige Bedienung sind noch nicht abschließend getestet. Die Audio-Engines und die bestätigte Master-Clock wurden bei diesen visuellen Arbeiten nicht umgebaut.
 
-Helgas erneuter Test bestätigt EXPAND/MINIMAL in beide Richtungen, 17 Spalten, alle 16 Steps sichtbar, keine inneren oder horizontalen Scrollbalken und silberne Drehregler. Die musikalische Synchronität ist bestätigt. Die vier verbindlichen Korrekturen wurden in getrennten Commits implementiert: identischer warmer Farbton, originaler Analog-Holzrahmen mit transparenten eingebetteten Oberflächen, einzeilige Bedienleiste ohne leere Mixerkanäle und gemeinsame Rasterkanten ohne seitliche Innenabstände. Browserprüfung aller vier Korrekturen einschließlich pixelgenauer Ausrichtung und Hörtest stehen noch aus. Keine Audio-Engine oder Master-Clock wurde dabei verändert. Danach folgen Themes-Vorschau und index.html. Keine weiteren Architekturänderungen ohne Abstimmung.
+Helgas erneuter Test bestätigt EXPAND/MINIMAL in beide Richtungen, 17 Spalten, alle 16 Steps sichtbar, keine inneren oder horizontalen Scrollbalken und silberne Drehregler. Die musikalische Synchronität ist bestätigt. Die vier verbindlichen Korrekturen wurden in getrennten Commits implementiert: identischer warmer Farbton, originaler Analog-Holzrahmen mit transparenten eingebetteten Oberflächen, einzeilige Bedienleiste ohne leere Mixerkanäle und gemeinsame Rasterkanten ohne seitliche Innenabstände. Browserprüfung aller vier Korrekturen einschließlich pixelgenauer Ausrichtung und Hörtest stehen noch aus. Keine Audio-Engine oder Master-Clock wurde dabei verändert. Danach folgt die Themes-Vorschau. Keine weiteren Architekturänderungen ohne Abstimmung.
 
 Aktuelle Arbeitsrichtung: technische Präzision und Minimalismus. Virtuelle Komponenten sind ein späterer Schritt.
+
+### Prüfung durch Claude – 16.12.2026
+
+Alle vier Seiten in Chrome geladen (Desktop 1400 px, Handy 390 px), Abstände gemessen. Hörtest durch Mirek (Punkte 1–8 der Testliste: Synchronität, PLAY/STOP, EXPAND/MINIMAL während der Wiedergabe, Designwechsel, Mixer-Regler, MUTE/SOLO, Mixer speichern/laden, Automation): alles gut.
+
+Bestätigt: keine Programmfehler, keine horizontalen oder inneren Scrollbalken, 17 Spalten mit allen 16 Steps, 30 px Zeilen, leere Kanäle ausgeblendet, Holzrahmen ums Studio in CLASSIC und STUDIO.
+
+Noch offen:
+- Studio-Track-Raster und Drum-/Analog-Raster sind links und rechts um 4 px versetzt.
+- Analog.html zeigt allein geöffnet keinen Holzrahmen.
+- Im Studio sind zwei PLAY-Tasten und zwei EXPAND/MINIMAL-Tasten an verschiedenen Stellen sichtbar.
+- Auf dem Handy ist die Bedienung etwas klein.
+- Der warme Farbton kann später in Varianten weiterentwickelt werden; der jetzige Stand ist von Mirek abgenommen.
+
+Lesbarkeit: Studio.html, Drum.html, Analog.html und Themes.html wurden nur neu formatiert. Vorher/Nachher-Bildschirmfotos in allen geprüften Zuständen sind pixelgleich; Funktionen und Audio wurden nicht verändert.
 
 ## 12. Erstes Entwicklungsziel
 
@@ -249,6 +276,7 @@ Erst wenn diese Grundlage zuverlässig funktioniert und verständlich aufgebaut 
 - Mirek Balonis – Projektinhaber, kreative Leitung und Musikproduktion.
 - Helga – erste Projektpartnerin, Koordination. Aktualisiert die Projektbeschreibung und schreibt Prompts. Programmiert nicht.
 - ChatGPT – technischer KI-Partner für Architektur und Entwicklung.
+- Claude – KI-Partner für Prüfung, Lesbarkeit und Qualitätskontrolle.
 - Weitere KI-Partner können für Instrumentenentwicklung, Design und Qualitätskontrolle hinzukommen.
 
 Gemeinsame KI-Arbeitsregeln: [AGENTS.md](AGENTS.md).
