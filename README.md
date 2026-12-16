@@ -81,7 +81,7 @@ Die Studio-Bedienelemente und Audio-Routings werden schrittweise praktisch getes
 
 ### Grundregel für den Designwechsel
 
-Zunächst werden nur Farben, Schrift, Hintergründe und Oberflächenmaterialien verändert.
+Der Farbton verändert sich beim Wechsel zwischen CLASSIC und STUDIO nicht. Es bleibt der warme, angenehme CLASSIC-Farbton. Der Wechsel auf STUDIO verändert nur die Anordnung: Es kommen zusätzlich die horizontalen Tracks hinzu (Drum, Analog, Empty, Empty).
 
 Die vorhandenen Instrumentenregler und ihre Anordnung bleiben erhalten.
 
@@ -94,6 +94,19 @@ Alle Instrumente sollen unabhängig voneinander entwickelt, getestet, verbessert
 Eine Änderung an ANALOG darf nicht dazu führen, dass DRUM oder das gesamte Studio neu programmiert werden müssen.
 
 Funktionierende Komponenten werden geschützt und vor größeren Änderungen gesichert.
+
+### Grundregel: EXPAND und MINIMAL
+
+Jede Komponente hat eine sichtbare Taste EXPAND zum Vergrößern und eine sichtbare Taste MINIMAL zum Verkleinern, oder eine Taste, die klar zwischen beiden wechselt. Das gilt für Studio, Drum, Analog, Themes und für jede nächste Komponente.
+
+- Beide Richtungen funktionieren immer: klein → groß → klein → groß, beliebig oft. Keine Einbahnstraße.
+- Die Taste sitzt bei allen Komponenten an der gleichen Stelle, mit gleichem Namen und gleichem Aussehen.
+- Keine Funktion wird entfernt. In der Minimal-Ansicht sind Funktionen nur versteckt, in der Expand-Ansicht sind sie alle wieder da.
+- Beim Vergrößern und Verkleinern stoppen Musik und Transport nicht. Pattern und Einstellungen bleiben erhalten.
+- Die Taste ist auch auf schmalem Bildschirm und Handy gut sichtbar und antippbar.
+- Keine inneren Scrollbalken. Eine Komponente in Expand-Ansicht nimmt ihre volle Länge im Studio ein. Gescrollt wird nur auf der äußeren Studio-Ebene, mit einem einzigen Scrollbalken.
+- Keine horizontalen Scrollbalken. Das Step-Grid zeigt immer alle 16 Steps vollständig, auch auf schmalem Bildschirm. Das Grid passt sich der Breite an, statt seitlich zu scrollen.
+- Das Grid wird auf die volle verfügbare Breite ausgestreckt, damit es genug Platz hat. Links und rechts bleibt so wenig leerer Platz wie möglich. Die linksseitige Zuordnung (Beschriftungen) steht in einer geraden Linie, und linker und rechter Rand des Grids sind sauber ausgerichtet.
 
 ## 7. GitHub und Online-Tests
 
@@ -163,10 +176,11 @@ Erreicht:
 - Drum und Analog funktionieren eigenständig und gemeinsam im Studio.
 - Browser-Test durch Helga am 16.12.2026: AUDIO ON, PLAY ALL, laufende Playheads, Steps setzen, Pattern laden, Mixer/FX und Designwechsel CLASSIC/STUDIO im Studio funktionieren. Audio startet, ohne Fehlermeldung.
 - README.md und AGENTS.md beschreiben Projekt, Regeln und Team. Helga ist erste Projektpartnerin und Koordination, ChatGPT technischer KI-Partner.
+- Hörtest durch Mirek am 16.12.2026: Drum und Analog laufen im Studio super synchron. Die Synchronität wird erhalten und nicht umgebaut.
 
 Noch offen, in dieser Reihenfolge:
-1. Synchronität im Studio: ein gemeinsames Master-BPM und ein gemeinsamer Transport für Drum und Analog. Hörtest durch Mirek.
-2. Alle 16 Steps immer vollständig sichtbar, auch auf schmalem Bildschirm.
+1. EXPAND und MINIMAL für alle Komponenten nach der Grundregel in Abschnitt 6, auch für das Studio, ohne innere und ohne horizontale Scrollbalken. Bei Analog fehlt noch der Weg zurück von Minimal zu Expand.
+2. Alle 16 Steps im Grid immer vollständig sichtbar, ohne horizontales Scrollen, auch auf schmalem Bildschirm.
 3. Themes.html als echte kleine Design-Vorschau.
 4. Kleine Startseite index.html.
 
