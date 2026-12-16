@@ -1794,5 +1794,46 @@
         inject(c);
       });
     })();
+  </script><script>
+    // Einheitlicher Instrumenten-Name im Studio (Claude, 16.12.2026):
+    // Jedes Instrument zeigt in EXPAND oben denselben kleinen Namenskopf in gleicher Größe,
+    // z. B. "NXTSND DRUM 909" und "NXTSND ANALOG". Gilt auch für künftige Instrumente.
+    (() => {
+      const css = `
+        .nxt-name { display: none; order: -3; margin: 0; padding: 2px 0 4px; font: 700 12px/1.2 Arial, sans-serif;
+          letter-spacing: 3px; color: #ffa52d; text-transform: uppercase; white-space: nowrap;
+          overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(255,255,255,.08); }
+        .nxt-name b { color: #e8dfc7; font-weight: 700; }
+        html body:not(.minimal) .nxt-name { display: block; }`;
+      function nameOf(doc, src) {
+        const h = doc.querySelector("main h1");
+        let t = (h?.textContent || src.replace(/.*\//, "").replace(/\.html.*/i, "")).replace(/\s+/g, " ").trim();
+        t = t.replace(/\s*V\d+(\.\d+)*\s*$/i, ""); // Versionsnummer weglassen
+        if (!/^NXTSND/i.test(t)) t = "NXTSND " + t;
+        return t.toUpperCase();
+      }
+      function add(c) {
+        try {
+          const doc = c.frame.contentDocument,
+            main = doc?.querySelector("main");
+          if (!main || doc.querySelector(".nxt-name")) return;
+          const st = doc.createElement("style");
+          st.textContent = css;
+          doc.head.append(st);
+          const n = doc.createElement("div");
+          n.className = "nxt-name";
+          const [brand, ...rest] = nameOf(doc, c.frame.src).split(" ");
+          n.append(brand + " ");
+          const b = doc.createElement("b");
+          b.textContent = rest.join(" ");
+          n.append(b);
+          main.prepend(n);
+        } catch (e) {}
+      }
+      channels.forEach((c) => {
+        c.frame.addEventListener("load", () => add(c));
+        add(c);
+      });
+    })();
   </script></html
 >
