@@ -21,6 +21,7 @@ Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Or
 - **Studio.html** – zentrale Studio-Oberfläche
 - **Drum.html** – eigenständige Drum Machine
 - **Analog.html** – eigenständiger Analog-Synthesizer
+- **Riffer.html** – eigenständiger Riff-Sequencer (4 Spuren: Tonhöhe, Länge, Lautstärke, Wiederholung; Pattern 1 → Pattern 2). Aus `archiv/src.zip` (RifferSeq) nach der Instrumenten-Vorlage portiert, 16.12.2026.
 - **Themes.html** – zentrale Designverwaltung
 
 Dazu kommen:
@@ -43,7 +44,7 @@ Im oberen Bereich befindet sich ein Auswahlfenster, mit dem zwischen zwei Design
 
 ## 4. Eigenständige Instrumente
 
-DRUM und ANALOG sind unabhängige Instrumente.
+DRUM, ANALOG und RIFFER sind unabhängige Instrumente.
 
 Jedes Instrument soll:
 
@@ -161,20 +162,21 @@ NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprünglich
 #### Studio-Bedienleiste oben (verbindlich)
 
 - Im Studio gibt es **genau eine** Bedienleiste, oben. Nur dort sitzen PLAY/STOP und EXPAND/MINIMAL. Die eigenen PLAY-, STOP- und EXPAND-Tasten der Instrumente werden im Studio ausgeblendet; allein geöffnet behalten die Instrumente ihre Tasten.
-- EXPAND oben öffnet Mixer **und** Instrument zusammen, MINIMAL schließt beides.
+- EXPAND oben öffnet Mixer **und** Instrument zusammen, MINIMAL schließt beides. Mit ≡ lässt sich in EXPAND nur das Mischpult schließen und wieder öffnen.
 - Die Leiste bleibt beim Scrollen oben sichtbar. Man muss nie nach unten suchen.
 - Die Leiste liegt auf dem gemeinsamen 17er-Raster: Jede Taste ist genau so breit wie ein Noten-Button (eine Spalte) und 30 px hoch, rechtsbündig. NXTSND steht links. Das Tempo-Feld nimmt 2 Spalten. Ist eine Spalte schmaler als 28 px (Handy), nimmt jede Taste 2 Spalten; die Leiste bricht dann rechtsbündig in eine zweite Zeile um.
 - Symbole statt Wörter, der volle Name erscheint als Info beim Darüberfahren:
 
 | Symbol | Bedeutung |
 | --- | --- |
-| D / A | Instrument DRUM / ANALOG anzeigen (erster Buchstabe des Instruments) |
+| D / A / R | Instrument DRUM / ANALOG / RIFFER anzeigen (erster Buchstabe des Instruments) |
 | ♪ | Audio an |
 | C / S | Design CLASSIC / STUDIO wechseln |
 | ♩ 120 | Tempo (BPM) |
 | ▶ / ■ | Play / Stop für alle Instrumente |
 | SAVE / LOAD | Mixer speichern / laden (nur in EXPAND sichtbar) |
 | + | Instrument hinzufügen |
+| ≡ | Mischpult schließen / öffnen (nur in EXPAND; das Instrument bleibt offen) |
 | ▾ / ▴ | EXPAND / MINIMAL |
 | ⛶ / ✕ | Vollbild an / aus (nur wo der Browser Vollbild kann) |
 
@@ -342,6 +344,8 @@ Umgesetzt am 16.12.2026 (Details in Abschnitt 6; Leiste, Raster, Mixer und Drum 
 - MASTER in der Titelschrift, Master-Regler in einer Linie auf Höhe der Kanal-Regler.
 - Schrift und Abstände: eine Schrift (Arial) in drei Stufen, 4 px zwischen allen Blöcken, alle Titel links auf einer Linie.
 - Tempo-Feld der Instrumente im Studio ausgeblendet (Master-Tempo oben gilt).
+- Mischpult-Taste ≡: Mixer in EXPAND schließen, Instrument bleibt offen.
+- Drittes Instrument RIFFER (Riffer.html) nach der Vorlage: läuft allein und im Studio (über + hinzufügen), synchron mit der Master-Clock, Klang über den Studio-Mixer (Pegel im Kanal gemessen). Hörtest durch Mirek steht noch aus.
 
 Noch offen:
 - Analog.html zeigt allein geöffnet keinen Holzrahmen.

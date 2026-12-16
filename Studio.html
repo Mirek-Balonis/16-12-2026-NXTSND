@@ -1140,7 +1140,7 @@
     }
     async function refresh() {
       try {
-        files = ["Drum.html", "Analog.html"];
+        files = ["Drum.html", "Analog.html", "Riffer.html"];
         channels.forEach((c) => {
           let old = c.sel.value;
           c.sel.replaceChildren(
@@ -1344,7 +1344,9 @@
       $("theme").addEventListener("change", mode);
       $("save").hidden = $("restore").hidden = true;
       $("expandMixer").onclick = () => {
-        const h = ($("desk").hidden = !$("desk").hidden);
+        // EXPAND/MINIMAL folgt der Taste selbst; der Mixer kann in EXPAND extra geschlossen werden (≡)
+        const h = $("expandMixer").getAttribute("aria-expanded") === "true";
+        $("desk").hidden = h;
         $("save").hidden = $("restore").hidden = h;
         $("expandMixer").textContent = h ? "▾" : "▴";
         $("expandMixer").title = h ? "EXPAND" : "MINIMAL";
@@ -1468,7 +1470,7 @@
         /* 4 px Versatz: auch in MINIMAL ohne seitlichen Innenabstand, wie in EXPAND */
         html body.minimal main { padding-left: 0 !important; padding-right: 0 !important; }`;
       const top = $("expandMixer");
-      const expanded = () => !$("desk").hidden;
+      const expanded = () => top.getAttribute("aria-expanded") === "true";
       function syncFrame(c) {
         try {
           const doc = c.frame.contentDocument;
@@ -1510,6 +1512,25 @@
       sel.hidden = true;
       label();
       $("addInstrument").title = "Instrument hinzufügen";
+      // Mischpult-Taste ≡: in EXPAND den Mixer schließen/öffnen, das Instrument bleibt offen
+      const mx = document.createElement("button");
+      mx.id = "mixerToggle";
+      mx.textContent = "≡";
+      const mxLabel = () => {
+        const open = !$("desk").hidden;
+        mx.hidden = !expanded();
+        mx.classList.toggle("on", open);
+        mx.title = open ? "Mischpult schließen" : "Mischpult öffnen";
+        mx.setAttribute("aria-label", mx.title);
+      };
+      mx.onclick = () => {
+        $("desk").hidden = !$("desk").hidden;
+        $("save").hidden = $("restore").hidden = $("desk").hidden;
+        mxLabel();
+      };
+      top.before(mx);
+      top.addEventListener("click", mxLabel);
+      mxLabel();
       // Vollbild-Taste ⛶ (nur wenn der Browser Vollbild kann; iPhone-Safari z. B. nicht)
       const root = document.documentElement;
       const canFull = !!(root.requestFullscreen || root.webkitRequestFullscreen);
