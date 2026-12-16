@@ -196,6 +196,25 @@ Diese Regeln gelten für Drum, Analog und **jedes künftige Instrument**, sobald
 6. **Tasten und Auswahllisten** 30 px hoch, nur so breit wie nötig, eng nebeneinander (4 px Abstand).
 7. Es wird nichts entfernt: Jede Funktion bleibt im Studio erreichbar.
 
+#### Instrumenten-Vorlage – damit neue Instrumente automatisch passen (verbindlich)
+
+Das Studio kennt keine Dateinamen. Es erkennt ein Instrument an seinem Aufbau und stellt es dann automatisch nach den Regeln oben dar (Namenskopf, Raster zuerst, gleiche Ränder, gleiche Bereichsnamen, gleiche Tasten). Jedes neue Instrument hält deshalb diesen Aufbau ein:
+
+| Baustein | So muss es im Instrument aussehen | Was das Studio daraus macht |
+| --- | --- | --- |
+| Hauptbereich | Alles steht in einem `<main>`. | Grundlage für alle Regeln. |
+| Name | `<h1>NXTSND NAME</h1>`, z. B. `NXTSND DRUM 909`. Eine Versionsnummer darf als `<small>V1.0</small>` dahinter stehen. | Namenskopf: NXTSND orange, Name hell, Version wird weggelassen. |
+| Zusatzname | Eine Unterzeile direkt unter dem Namen (`<p>` oder im `<header>`), Teile mit „·“ getrennt, z. B. `RHYTHM COMPOSER · 4 × 16`. | Der erste Teil wird grau als „· ZUSATZNAME“ angehängt. |
+| Raster | Das Step-/Noten-Raster hat `id="grid"`, 17 Spalten (1 Beschriftung + 16 Steps), 30 px Zeilen, 2 px Abstand. | Steht im Studio ganz oben, bündig mit Leiste und Studio-Tracks. |
+| Transport | Tasten `id="play"` und `id="stop"` in einer Leiste mit `class="transport"`. | Werden im Studio ausgeblendet; die Leiste oben steuert alles. |
+| EXPAND/MINIMAL | Eine Taste `class="expand"` in der Transport-Leiste, die `body.minimal` umschaltet. | Wird im Studio von ▾/▴ oben gesteuert. |
+| Bereiche | Jede Funktionsgruppe ist ein `<section>` mit Bereichsname als `<h3>` oder `.screen`. | Ohne Kasten, bündig, feine Linie oben, Bereichsname 10 px orange links. |
+| Tasten | Normale `<button>` und `<select>`. | 30 px hoch, nur so breit wie nötig, 4 px Abstand. |
+| Regler | Silberne Drehregler nach dem Drehregler-Standard. | Bleiben unverändert. |
+| Master-Clock | Funktionen `nxtSyncStart(zeit)` und `nxtSyncStop()`; Tempo-Feld `id="bpm"`. | Synchroner Start/Stopp und Master-Tempo aus dem Studio. |
+
+Ein Instrument, das diese Vorlage einhält, braucht im Studio keine eigene Anpassung. Wenn ein neues Instrument etwas braucht, das hier nicht passt, wird zuerst die Vorlage erweitert (und hier dokumentiert), nicht ein Sonderfall für ein einzelnes Instrument gebaut.
+
 #### Gleiche Kanten
 
 Obere Leiste, Studio-Tracks (D/A/E/E) und Noten-Raster der Instrumente haben in allen Ansichten (CLASSIC/STUDIO, MINIMAL/EXPAND, Desktop/Handy) exakt dieselben linken und rechten Kanten. Gemessen am 16.12.2026: 0,0 px Abweichung.
