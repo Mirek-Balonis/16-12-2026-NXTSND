@@ -1705,47 +1705,136 @@
       document.head.append(st);
     })();
   </script><script>
-    // Kompaktes Drum im Studio (Claude, 16.12.2026) – Stück 2 "stückweise minimalisieren".
-    // Gilt nur im Studio; Drum.html allein geöffnet bleibt unverändert.
-    // - Großer Titel, Untertitel und Fußzeile ausgeblendet (keine Funktionen).
-    // - Step-Grid steht ganz oben, wie in MINIMAL: beim Aufklappen springt nichts.
-    // - Bereichsnamen (PATTERN BROWSER, EVOLVE …) klein statt großer Kästen.
-    // - Tasten und Auswahllisten 30 px hoch, nur so breit wie nötig, eng nebeneinander.
+    // Instrumente im Studio – EINE Regel für ALLE Instrumente (Claude, 16.12.2026).
+    // Keine Dateinamen: Jedes Instrument, das die "Instrumenten-Vorlage" aus README Abschnitt 6 einhält,
+    // wird im Studio automatisch gleich dargestellt. Allein geöffnet bleibt jedes Instrument unverändert.
+    // - Eigener Titel (h1/header), Untertitel (p) und Fußzeile werden im Studio ausgeblendet
+    //   (der einheitliche Namenskopf ersetzt sie, siehe nächster Abschnitt).
+    // - Das Step-/Noten-Raster (#grid) steht ganz oben, wie in MINIMAL: beim Aufklappen springt nichts.
+    // - Alle Bereiche (section) ohne eigene Kästen, bündig mit dem Raster, getrennt durch eine feine Linie.
+    // - Bereichsnamen (.screen oder h3) 10 px, orange, linksbündig, gleiche Schrift.
+    // - Tasten und Auswahllisten 30 px hoch, nur so breit wie nötig, 4 px Abstand.
+    // - Module (#modules) als Karten nebeneinander, Ansicht-Leiste (nav.visibility) kompakt.
     // Alle Tasten, Regler und Klänge bleiben erhalten.
     (() => {
+      const B = "html body:not(.minimal)";
+      const LINE = "1px solid rgba(255,255,255,.08)";
       const css = `
-        html body:not(.minimal) main > h1, html body:not(.minimal) main > p,
-        html body:not(.minimal) footer { display: none !important; }
-        html body:not(.minimal) main { display: flex !important; flex-direction: column; gap: 2px; }
-        html body:not(.minimal) main > .scroll { order: -1; }
-        html body:not(.minimal) main > section { display: flex !important; flex-wrap: wrap; align-items: center;
-          gap: 4px !important; margin: 0 !important; padding: 4px 0 !important;
-          border: 0 !important; border-top: 1px solid rgba(255,255,255,.08) !important; }
-        html body:not(.minimal) main > section .screen { border: 0 !important; background: none !important;
-          box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important;
-          width: auto !important; font-size: 10px !important; letter-spacing: 1px; color: #ffa52d;
-          display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px; }
-        html body:not(.minimal) main > section #status.screen { font-size: 11px !important; color: #ddd; }
-        html body:not(.minimal) main > section button, html body:not(.minimal) main > section select {
-          height: 30px !important; font-size: 11px !important; padding: 0 8px !important; margin: 0 !important;
+        ${B} main > h1, ${B} main > p, ${B} main > header, ${B} footer { display: none !important; }
+        ${B} main { display: flex !important; flex-direction: column; gap: 4px; }
+        /* Bereiche: ohne Kasten, bündig, feine Linie oben */
+        ${B} main > section { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px !important;
+          margin: 0 !important; padding: 4px 0 !important; border: 0 !important; border-top: ${LINE} !important;
+          border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+        ${B} main > section > :is(h3, .toolbar, .scroll, .keyboard, canvas, small) { flex-basis: 100%; }
+        /* Raster zuerst */
+        ${B} .nxt-grid-block { order: -1; }
+        ${B} section.nxt-grid-block { padding-top: 0 !important; border-top: 0 !important; }
+        ${B} .nxt-grid-block > .nxt-grid { order: -1; }
+        ${B} section.nxt-grid-block > .panel-toggle { display: none !important; } /* über VIEW / MODULES erreichbar */
+        /* Bereichsnamen */
+        ${B} main > section > h3, ${B} main > section .screen { font: 400 10px/1.4 Arial, sans-serif !important;
+          letter-spacing: 1px; color: #ffa52d !important; text-align: left !important; border: 0 !important;
+          background: none !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important;
+          min-height: 0 !important; width: auto !important; }
+        ${B} main > section .screen { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px; }
+        ${B} main > section #status.screen { font-size: 11px !important; color: #ddd !important; }
+        ${B} main h3 { font-size: 10px !important; margin: 0 !important; padding: 0 0 2px !important; }
+        /* Tasten und Auswahllisten */
+        ${B} main > section button:not(.pad):not(#grid button):not(.keyboard button),
+        ${B} main > section select, ${B} nav.visibility button, ${B} #modules select {
+          height: 30px !important; font-size: 11px !important; padding: 0 6px !important; margin: 0 !important;
           width: auto !important; min-width: 30px; flex: 0 0 auto !important; }
-        html body:not(.minimal) main > section > label:not(.range-label) { font-size: 10px !important; display: inline-flex; align-items: center; gap: 2px; }
-        html body:not(.minimal) main > section small { font-size: 9px !important; flex-basis: 100%; }
-        html body:not(.minimal) main > section .range-label { margin: 0 !important; }`;
+        ${B} main > section > label:not(.range-label) { font-size: 10px !important; display: inline-flex; align-items: center; gap: 2px; }
+        ${B} main small { font-size: 9px !important; }
+        ${B} main > section .range-label { margin: 0 !important; }
+        ${B} .toolbar { display: flex; gap: 4px !important; margin: 0 !important; padding: 0 !important; flex-wrap: wrap; align-items: center; }
+        ${B} .toolbar input[type=number], ${B} .toolbar input[type=text] { height: 30px; width: 56px !important; }
+        /* Module und Ansicht-Leiste */
+        ${B} #modules { display: grid !important; gap: 4px !important; margin: 0 !important;
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; align-items: start; }
+        ${B} #modules > section { margin: 0 !important; padding: 4px !important; height: auto !important; min-height: 0 !important; }
+        ${B} nav.visibility { margin: 0 !important; padding: 2px 0 !important; gap: 2px !important; }
+        ${B} canvas#scope { height: 40px !important; }`;
       function inject(c) {
         try {
-          const doc = c.frame.contentDocument;
-          if (!doc?.head || !/Drum\.html/i.test(c.frame.src)) return;
-          if (doc.getElementById("nxt-drum-compact")) return;
+          const doc = c.frame.contentDocument,
+            main = doc?.querySelector("main");
+          if (!main || doc.getElementById("nxt-instrument-studio")) return;
           const st = doc.createElement("style");
-          st.id = "nxt-drum-compact";
+          st.id = "nxt-instrument-studio";
           st.textContent = css;
           doc.head.append(st);
+          // Raster finden (#grid) und seinen Bereich nach oben stellen
+          const grid = doc.getElementById("grid");
+          if (grid) {
+            let block = grid;
+            while (block.parentElement && block.parentElement !== main) block = block.parentElement;
+            block.classList.add("nxt-grid-block");
+            const wrap = grid.closest(".scroll") || grid;
+            if (wrap !== block) {
+              let w = wrap;
+              while (w.parentElement && w.parentElement !== block) w = w.parentElement;
+              w.classList.add("nxt-grid");
+            }
+          }
         } catch (e) {}
       }
       channels.forEach((c) => {
         c.frame.addEventListener("load", () => inject(c));
         inject(c);
+      });
+    })();
+  </script><script>
+    // Einheitlicher Instrumenten-Name im Studio (Claude, 16.12.2026):
+    // Jedes Instrument zeigt in EXPAND oben denselben kleinen Namenskopf in gleicher Größe,
+    // Aufbau immer gleich: NXTSND (orange) + Name (hell) + · Zusatzname (grau),
+    // z. B. "NXTSND DRUM 909 · RHYTHM COMPOSER" und "NXTSND ANALOG · MODULAR SYNTHESIZER".
+    // Der Zusatzname ist der erste Teil der Unterzeile des Instruments. Gilt auch für künftige Instrumente.
+    (() => {
+      const css = `
+        .nxt-name { display: none; order: -3; margin: 0; padding: 2px 0 4px; font: 700 12px/1.2 Arial, sans-serif;
+          letter-spacing: 3px; color: #ffa52d; text-transform: uppercase; white-space: nowrap;
+          overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(255,255,255,.08); }
+        .nxt-name b { color: #e8dfc7; font-weight: 700; }
+        .nxt-name i { color: #999; font-style: normal; font-weight: 400; letter-spacing: 2px; }
+        html body:not(.minimal) .nxt-name { display: block; }`;
+      function nameOf(doc, src) {
+        const h = doc.querySelector("main h1");
+        let t = (h?.textContent || src.replace(/.*\//, "").replace(/\.html.*/i, "")).replace(/\s+/g, " ").trim();
+        t = t.replace(/\s*V\d+(\.\d+)*\s*$/i, ""); // Versionsnummer weglassen
+        if (!/^NXTSND/i.test(t)) t = "NXTSND " + t;
+        return t.toUpperCase();
+      }
+      function add(c) {
+        try {
+          const doc = c.frame.contentDocument,
+            main = doc?.querySelector("main");
+          if (!main || doc.querySelector(".nxt-name")) return;
+          const st = doc.createElement("style");
+          st.textContent = css;
+          doc.head.append(st);
+          const n = doc.createElement("div");
+          n.className = "nxt-name";
+          const [brand, ...rest] = nameOf(doc, c.frame.src).split(" ");
+          n.append(brand + " ");
+          const b = doc.createElement("b");
+          b.textContent = rest.join(" ");
+          n.append(b);
+          const extra = [...main.querySelectorAll(":scope > p, :scope > header *")]
+            .filter((e) => e.textContent.includes("·") && !/NXTSND/i.test(e.textContent) && e.textContent.length < 120)
+            .map((e) => e.textContent.split("·")[0].trim())[0];
+          if (extra) {
+            const i = doc.createElement("i");
+            i.textContent = " · " + extra.toUpperCase();
+            n.append(i);
+          }
+          main.prepend(n);
+        } catch (e) {}
+      }
+      channels.forEach((c) => {
+        c.frame.addEventListener("load", () => add(c));
+        add(c);
       });
     })();
   </script></html
