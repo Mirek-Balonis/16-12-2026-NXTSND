@@ -120,6 +120,10 @@ Alle Komponenten teilen ein gemeinsames Raster. Die Step-Spalten sind in Drum, A
 
 Die obere Leiste im Studio bleibt in einer Zeile, solange Platz ist. Die Instrumente stehen direkt rechts neben NXTSND, andere Komponenten folgen rechts. Leere Channels werden nicht angezeigt und nehmen keinen Platz ein; sie erscheinen erst, wenn ein Instrument hineinkommt. Erst wenn kein Platz mehr ist, bricht die Leiste in eine zweite Zeile um.
 
+#### Holzrahmen und eine Masse
+
+NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Außen gibt es einen etwas dickeren Holzrahmen, in CLASSIC und in STUDIO gleich, mit starken Holzseiten links und rechts wie bei einem alten Synthesizer; oben und unten schmaler. Die Instrumente haben keinen eigenen Rahmen und keine eigene Farbe. Sie sind farblich in das Innere eingepasst, ohne sichtbaren Sprung. Studiomodul und Instrumente wirken als eine Masse. Nur der äußere Rahmen ist aus Holz.
+
 ## 7. GitHub und Online-Tests
 
 GitHub ist die zentrale Projektplattform.
