@@ -1723,7 +1723,7 @@
           border: 0 !important; border-top: 1px solid rgba(255,255,255,.08) !important; }
         html body:not(.minimal) main > section .screen { border: 0 !important; background: none !important;
           box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important;
-          width: auto !important; font-size: 10px !important; letter-spacing: 1px; color: #ffa52d;
+          width: auto !important; font-size: 10px !important; letter-spacing: 1px; color: #ffa52d; font-family: Arial, sans-serif !important;
           display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px; }
         html body:not(.minimal) main > section #status.screen { font-size: 11px !important; color: #ddd; }
         html body:not(.minimal) main > section button, html body:not(.minimal) main > section select {
@@ -1762,10 +1762,17 @@
         ${B} main > header, ${B} footer { display: none !important; }
         ${B} main { display: flex !important; flex-direction: column; gap: 4px; }
         ${B} main > .sequence { order: -1; display: flex !important; flex-direction: column; gap: 4px; }
-        ${B} main > .sequence > h3 { order: -2; }
+        ${B} main > section.sequence { padding-top: 0 !important; border-top: 0 !important; }
+        ${B} main > .sequence > .panel-toggle { display: none !important; } /* über VIEW / MODULES weiter erreichbar */
         ${B} main > .sequence > .scroll { order: -1; }
-        ${B} main > section, ${B} #modules > section { margin: 0 !important; padding: 4px !important; }
-        ${B} main h3 { font-size: 10px !important; letter-spacing: 1px; margin: 0 !important; padding: 0 0 2px !important;
+        ${B} #modules > section { margin: 0 !important; padding: 4px !important; }
+        /* Gleicher Rand wie beim Drum: Bereiche ohne eigenen Kasten, Inhalt bündig mit dem Raster */
+        ${B} main > section { margin: 0 !important; padding: 4px 0 !important; border: 0 !important;
+          border-top: 1px solid rgba(255,255,255,.08) !important; border-radius: 0 !important;
+          background: none !important; box-shadow: none !important; }
+        ${B} main > section > h3 { text-align: left !important; color: #ffa52d !important; border: 0 !important;
+          font-family: Arial, sans-serif !important; }
+        ${B} main h3 { font-size: 10px !important; letter-spacing: 1px; margin: 0 !important; padding: 0 0 2px !important; font-weight: 400 !important;
           min-height: 0 !important; line-height: 1.4; }
         ${B} #modules { display: grid !important; gap: 4px !important; margin: 0 !important;
           grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; align-items: start; }
@@ -1797,13 +1804,16 @@
   </script><script>
     // Einheitlicher Instrumenten-Name im Studio (Claude, 16.12.2026):
     // Jedes Instrument zeigt in EXPAND oben denselben kleinen Namenskopf in gleicher Größe,
-    // z. B. "NXTSND DRUM 909" und "NXTSND ANALOG". Gilt auch für künftige Instrumente.
+    // Aufbau immer gleich: NXTSND (orange) + Name (hell) + · Zusatzname (grau),
+    // z. B. "NXTSND DRUM 909 · RHYTHM COMPOSER" und "NXTSND ANALOG · MODULAR SYNTHESIZER".
+    // Der Zusatzname ist der erste Teil der Unterzeile des Instruments. Gilt auch für künftige Instrumente.
     (() => {
       const css = `
         .nxt-name { display: none; order: -3; margin: 0; padding: 2px 0 4px; font: 700 12px/1.2 Arial, sans-serif;
           letter-spacing: 3px; color: #ffa52d; text-transform: uppercase; white-space: nowrap;
           overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(255,255,255,.08); }
         .nxt-name b { color: #e8dfc7; font-weight: 700; }
+        .nxt-name i { color: #999; font-style: normal; font-weight: 400; letter-spacing: 2px; }
         html body:not(.minimal) .nxt-name { display: block; }`;
       function nameOf(doc, src) {
         const h = doc.querySelector("main h1");
@@ -1827,6 +1837,14 @@
           const b = doc.createElement("b");
           b.textContent = rest.join(" ");
           n.append(b);
+          const extra = [...main.querySelectorAll(":scope > p, :scope > header *")]
+            .filter((e) => e.textContent.includes("·") && !/NXTSND/i.test(e.textContent) && e.textContent.length < 120)
+            .map((e) => e.textContent.split("·")[0].trim())[0];
+          if (extra) {
+            const i = doc.createElement("i");
+            i.textContent = " · " + extra.toUpperCase();
+            n.append(i);
+          }
           main.prepend(n);
         } catch (e) {}
       }
