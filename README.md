@@ -1,10 +1,10 @@
 # NXTSND – Modular Music Studio
 
-**Build. Play. Evolve.**
+**Modular bauen. Gemeinsam spielen. Schritt für Schritt wachsen.**
 
 ## 1. Projektidee
 
-NXTSND ist ein modulares Musikstudio, das im Browser funktioniert.
+Wir bauen NXTSND als kleines, modulares System: einfach zu verstehen, leicht zu erweitern und offen für verschiedene KI-Partner, die abwechselnd daran arbeiten.
 
 Das Ziel ist eine verständliche, attraktive und erweiterbare Umgebung für Musikproduktion und musikalische Experimente.
 
@@ -12,9 +12,12 @@ Alle Instrumente sollen eigenständig funktionieren und gleichzeitig innerhalb d
 
 Einfachheit, Übersichtlichkeit und musikalische Qualität haben Vorrang vor technischer Komplexität.
 
+Eine Learn-App ist eine langfristige Perspektive, aber kein Ziel der aktuellen Entwicklungsphase.
+
 ## 2. Aktuelle Projektstruktur
 
 Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Ordner:
+
 
 - **Studio.html** – zentrale Studio-Oberfläche
 - **Drum.html** – eigenständige Drum Machine
@@ -150,13 +153,7 @@ Diese Möglichkeiten sind keine Aufgaben der aktuellen Entwicklungsphase.
 
 ## 11. Aktueller Entwicklungsstand
 
-Im GitHub-Projekt befindet sich derzeit die Datei src.zip mit bisherigen Projektdateien.
-
-Der nächste Schritt ist die Prüfung und Übernahme der vorhandenen Instrumente sowie der Aufbau der vier vereinbarten HTML-Hauptdateien.
-
-Die ursprünglichen Instrumente sollen möglichst unverändert erhalten bleiben.
-
-Der Schreibzugriff auf GitHub ist bestätigt. Die kompakte MINI-Version wurde lokal erstellt; Upload der HTML-Dateien sowie Browser- und Soundtest stehen noch aus.
+Studio.html, Drum.html, Analog.html und Themes.html sind bereits im GitHub-Repo. Die ursprünglichen Instrumente sollen möglichst unverändert erhalten bleiben. Browser- und Soundtest stehen noch aus.
 
 ## 12. Erstes Entwicklungsziel
 
@@ -169,6 +166,7 @@ Erst wenn diese Grundlage zuverlässig funktioniert und verständlich aufgebaut 
 ## Projektteam
 
 - Mirek Balonis – Projektinhaber, kreative Leitung und Musikproduktion.
+- Helga – erste Projektpartnerin, Koordination. Aktualisiert die Projektbeschreibung und schreibt Prompts. Programmiert nicht.
 - ChatGPT – technischer KI-Partner für Architektur und Entwicklung.
 - Weitere KI-Partner können für Instrumentenentwicklung, Design und Qualitätskontrolle hinzukommen.
 
