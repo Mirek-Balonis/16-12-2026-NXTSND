@@ -65,13 +65,16 @@ Die Datei soll auch separat im Browser geöffnet werden können, um die Designs 
 ### STUDIO
 
 - Professionelle Oberfläche, inspiriert von digitalen Musikstudios wie Ableton Live.
-- Acht Spuren, davon zunächst zwei belegt.
+- Vier kompakte Mini-Tracks, davon zunächst zwei belegt.
 - Spur 1: DRUM.
 - Spur 2: ANALOG.
-- Sechs freie Spuren.
-- Visuelle Darstellung einer Zeitleiste und eines Mixers.
+- Zwei freie Spuren.
+- Kompakter Mixer mit kleinen Drehreglern statt Schiebereglern: Volume, Pan, Delay und Reverb.
+- Master-FX rechts neben den Tracks.
+- Instrumentenbereich unterhalb des Mixers.
+- Klick auf einen Track zeigt das Instrument an.
 
-Die zusätzlichen Studio-Bedienelemente müssen in der ersten Phase noch nicht funktionieren.
+Die Studio-Bedienelemente und Audio-Routings werden schrittweise praktisch getestet.
 
 ### Grundregel für den Designwechsel
 
@@ -153,7 +156,7 @@ Der nächste Schritt ist die Prüfung und Übernahme der vorhandenen Instrumente
 
 Die ursprünglichen Instrumente sollen möglichst unverändert erhalten bleiben.
 
-Schreibzugriff, technische Integration und die funktionsfähige Online-Version müssen noch überprüft werden.
+Der Schreibzugriff auf GitHub ist bestätigt. Die kompakte MINI-Version wurde lokal erstellt; Upload der HTML-Dateien sowie Browser- und Soundtest stehen noch aus.
 
 ## 12. Erstes Entwicklungsziel
 
