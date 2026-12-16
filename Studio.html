@@ -1654,6 +1654,8 @@
     //   PAN, DLY = Delay Send, REV = Reverb Send, VOL = Level;
     //   Master: TIME, FDBK, DLY, REV, THR, RATIO, OUT.
     // - Kanäle stehen auch auf dem Handy nebeneinander, Master/FX darunter in einer Zeile.
+    // - MASTER steht links in derselben Schrift wie NXTSND, die Regler rechts daneben in einer Linie,
+    //   unten bündig mit den Kanal-Reglern (gleiche Höhe).
     // Regler, Werte und Klang bleiben unverändert.
     (() => {
       const short = {
@@ -1680,7 +1682,12 @@
         sel.addEventListener("focus", names);
       });
       const ms = document.querySelector("#master > strong");
-      if (ms) ms.textContent = "MASTER";
+      if (ms) {
+        ms.textContent = "MASTER";
+        // gleiche Schrift wie NXTSND oben links
+        const logo = getComputedStyle(document.querySelector("main > header > strong"));
+        for (const k of ["fontFamily", "fontSize", "fontWeight", "letterSpacing", "color"]) ms.style[k] = logo[k];
+      }
       const st = document.createElement("style");
       st.textContent = `
         html body main #desk { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
@@ -1697,9 +1704,10 @@
         html body main #desk .strip > button { grid-column: span 1 !important; width: 100% !important; height: 30px; padding: 0 !important; margin: 0 !important; min-width: 0; }
         html body main #desk .strip > .meter { grid-column: 1 / -1; order: 9; height: 3px !important; margin: 0 !important; }
         html body main #desk .strip > label { order: 10; width: auto !important; margin: 0 !important; }
-        html body main #desk .master { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-          gap: 2px !important; padding: 4px !important; margin: 0 !important; align-content: start; }
-        html body main #desk .master > strong { grid-column: 1 / -1; font-size: 11px; letter-spacing: 1px; }
+        /* Master: Name links wie NXTSND, Regler rechts in einer Linie, auf Höhe der Kanal-Regler */
+        html body main #desk .master { display: grid !important; grid-template-columns: max-content repeat(7, minmax(0, 1fr)) !important;
+          gap: 2px 4px !important; padding: 4px !important; margin: 0 !important; align-content: end; align-items: end; }
+        html body main #desk .master > strong { grid-column: 1; align-self: center; margin: 0 4px 0 0 !important; padding: 0 !important; }
         html body main #desk .master > label { width: auto !important; margin: 0 !important; min-width: 0; }
         html body main #desk label { font-size: 9px !important; white-space: nowrap; gap: 2px !important; }`;
       document.head.append(st);

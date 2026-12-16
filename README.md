@@ -181,7 +181,7 @@ NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprünglich
 #### Mixer (verbindlich)
 
 - Pro Kanal eine Kopfzeile: Instrument-Auswahl (Name ohne „.html“, z. B. DRUM), **M** (Mute), **S** (Solo). Darunter die 4 Regler PAN, DLY (Delay Send), REV (Reverb Send), VOL (Level).
-- Master/FX in einer Zeile: TIME, FDBK, DLY, REV, THR, RATIO, OUT.
+- Master/FX in einer Zeile: links **MASTER** in derselben Schrift wie NXTSND oben links, rechts daneben die Regler TIME, FDBK, DLY, REV, THR, RATIO, OUT. Die Master-Regler stehen auf derselben Höhe wie die Kanal-Regler (unten bündig).
 - Kurze Namen, voller Name als Info beim Darüberfahren. Die Kanäle stehen auch auf dem Handy nebeneinander.
 
 #### Instrumente im Studio – gleiche Ordnung für alle (verbindlich)
