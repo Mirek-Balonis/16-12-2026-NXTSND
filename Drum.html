@@ -1,12 +1,1282 @@
-<!doctype html><html lang="de"><script>if(parent!==window && typeof parent.instrumentContext==="function"){const ch=Number(new URLSearchParams(location.search).get("channel"));window.AudioContext=window.webkitAudioContext=function(){return parent.instrumentContext(ch)};}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NXTSND DRUM</title><style>*{box-sizing:border-box}body{background:#171717;color:#eee;font:14px Arial;margin:0;padding:12px}main{max-width:1400px;margin:auto;background:linear-gradient(120deg,#202020,#090909);border-inline:18px solid #87502b;border-radius:12px;padding:20px;box-shadow:0 10px 40px #000}h1{margin:0;color:#ff921b;font-size:32px}small{color:#aaa}section{border-top:1px solid #666;padding:15px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}button,select{background:linear-gradient(#555,#252525);color:white;border:1px solid #777;border-radius:4px;padding:10px;cursor:pointer}button.on{background:#ff9b18;color:#171717;box-shadow:0 0 12px #f80a}label{display:inline-flex;flex-direction:column;gap:6px;color:#ddd}input{accent-color:#ff921b}#grid{display:grid;grid-template-columns: minmax(100px,1.5fr) repeat(16,minmax(24px,1fr));gap:5px;min-width:650px}.pad{height:45px;padding:0;background:linear-gradient(#ccc,#888);border:1px solid #eee}.pad.on{background:radial-gradient(#ffe49b,#ff8500)}.cursor{outline:2px solid white;outline-offset:1px}.num{text-align:center;color:#bbb}.track{display:flex;gap:3px;align-items:center}.track select{width:75px;padding:5px}.track button{padding:5px}.scroll{overflow-x:auto}.screen{background:#130d05;color:#ff9b18;padding:12px;border:2px solid #777;border-radius:6px;font-family:monospace}footer{color:#999;font-size:12px}.pad.extra{background:radial-gradient(#b8f5ff,#168ca8)}.chainitem{display:inline-flex;gap:4px;align-items:center}.chainitem.active{outline:2px solid orange}#chainlist{display:flex;flex-wrap:wrap;gap:8px} body.minimal main>h1,body.minimal main>p,body.minimal main>section:not(.transport),body.minimal footer,body.minimal .transport>:not(#play):not(#stop):not(.expand){display:none!important}body.minimal main{margin:4px;padding:6px;border-width:3px}body.minimal{padding:0!important;margin:0!important}body.minimal main{margin:0!important;padding:4px!important;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}body.minimal .visibility{display:none!important}body.minimal .sequence{padding:0!important;border:0!important;background:transparent!important}body.minimal #grid{grid-template-columns:100px repeat(16,minmax(24px,1fr));min-width:550px;gap:4px}body.minimal #grid button.pad,body.minimal #grid button:not(.rowname):not(.track button){height:30px}body.minimal #grid .rowname{height:30px}body.minimal .transport{display:flex;align-items:center;gap:6px;margin:5px 0 0!important;padding:4px 0 0!important;border:0!important;background:transparent!important}body.minimal .transport button{padding:5px 12px;font:12px Arial;background:#343434;color:#eee;border:1px solid #666;border-radius:3px;box-shadow:none}body.minimal .transport .expand{margin-left:auto}.expand{margin-left:auto!important;min-height:34px;padding:5px 12px!important;font:12px Arial!important;background:#343434!important;color:#eee!important;border:1px solid #666!important;border-radius:3px!important;box-shadow:none!important;white-space:nowrap}.transport{display:flex;flex-wrap:wrap;align-items:center}.transport .expand{order:99}body main #grid,body.minimal main #grid{display:grid;grid-template-columns:repeat(17,minmax(0,1fr))!important;min-width:0!important;width:100%!important;gap:2px!important}body main #grid>*{min-width:0!important;width:100%!important;box-sizing:border-box}body main #grid button{padding:0!important}body main #grid .num{font-size:clamp(7px,2vw,11px);overflow:hidden}body main .scroll:has(#grid){overflow:visible!important;width:100%;min-width:0}body main #grid .pad,body main #grid button[data-c]{height:30px;min-width:0!important}body main #grid .rowname{font-size:clamp(8px,2vw,12px)!important;overflow:hidden;white-space:nowrap}body main #grid .track{position:relative;display:grid!important;grid-template-rows:18px 12px;gap:0!important;height:30px!important;min-width:0!important}body main #grid .track select{width:100%!important;height:18px;min-width:0!important;opacity:0;cursor:pointer;grid-row:1;grid-column:1}body main #grid .track .shortname{grid-row:1;grid-column:1;pointer-events:none;text-align:center;font-size:11px;line-height:18px;background:#292929;border-radius:2px}body main #grid .track button{width:100%!important;height:12px!important;line-height:10px;font-size:8px!important;padding:0!important;grid-row:2;grid-column:1}:root{--pad-height:30px;--pad-gap:2px}body button:not(.knob):not(.pad):not([data-c]):not(.rowname):not(.track button),body select:not(.track select){box-sizing:border-box;min-height:var(--pad-height);height:var(--pad-height);border-radius:3px!important;font:11px Arial,sans-serif!important;padding:0 5px!important;box-shadow:none!important;white-space:nowrap;max-width:100%}body .expand{min-height:30px!important;height:30px!important;margin-left:0!important}body .transport{display:grid!important;grid-template-columns:repeat(17,minmax(0,1fr));gap:2px!important;align-items:center}body .transport>button{grid-column:span 3;min-width:0;overflow:hidden;text-overflow:ellipsis}body .transport>.expand{grid-column:15/-1;justify-self:stretch;order:99}body .transport>label,body .transport>.screen{grid-column:span 4;min-width:0}body .transport input,body .transport select{max-width:100%;min-width:0}body:not(.minimal) .transport>.expand{grid-column:span 3} @media(max-width:600px){body .transport>button{grid-column:span 5}body .transport>.expand{grid-column:12/-1}body:not(.minimal) .transport>.expand{grid-column:span 6}body .transport>label,body .transport>.screen{grid-column:span 8}}body .knob,body .range-dial,body .dial .cap{background:conic-gradient(from 45deg,#777,#eee,#999,#555,#ddd,#777)!important;border:2px solid #444!important;border-radius:50%!important;box-shadow:0 2px 3px #000!important}body .knob,body .range-dial{width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;position:relative;touch-action:none;cursor:ns-resize}body .knob:after,body .range-dial:after{content:'';position:absolute;left:12px;top:2px;width:2px;height:8px;background:#fff}body .range-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:0}body .range-wrap input{display:none!important}body .range-value{font:10px monospace;color:#e9a43c}body .range-dial:disabled{opacity:.5;cursor:default}body .range-label{display:inline-flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;font-size:10px!important;min-width:44px}body .knobval{font:10px monospace;color:#e9a43c}body main section{gap:5px;padding-block:6px}body .knob,body button.range-dial,body .dial .cap{box-sizing:border-box!important;border-radius:50%!important;aspect-ratio:1!important;background:conic-gradient(#777,#ddd,#555,#bbb,#777)!important;border:3px solid #292929!important;box-shadow:0 3px 5px #000!important}body button.knob,body button.range-dial{width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;max-height:30px!important;padding:0!important;flex:none!important}body .knob:after,body .range-dial:after{left:calc(50% - 1px)!important;top:0!important;width:2px!important;height:8px!important;background:#fff!important}body .dial{width:36px!important;height:36px!important;padding:3px!important}body .dial .cap{width:30px!important;height:30px!important}body .range-wrap{width:36px!important;flex:none!important}body #autoGrid,body #auto2Grid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr))!important;min-width:0!important;width:100%!important;gap:3px!important}body #autoGrid label,body #auto2Grid label{min-width:0!important;gap:2px!important}body #autoGrid .range-wrap,body #auto2Grid .range-wrap{width:36px!important}body #autoGrid label>span:last-child,body #auto2Grid label>span:last-child{font:10px monospace;color:#e9a43c}html body main button.range-dial,html body main button.knob,html body main .dial .cap{border-radius:50%!important;clip-path:circle(50% at 50% 50%);aspect-ratio:1!important}html body main #autoGrid,html body main #auto2Grid{grid-template-columns:repeat(16,minmax(0,1fr))!important;gap:2px!important}html body main #autoGrid .range-wrap,html body main #auto2Grid .range-wrap{width:100%!important}html body main #autoGrid button.range-dial,html body main #auto2Grid button.range-dial{width:min(30px,100%)!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:1!important}html body main button.knob,html body main button.range-dial,html body main .dial{width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;padding:3px!important;box-sizing:border-box!important;border:0!important;border-radius:50%!important;clip-path:none!important;background:repeating-conic-gradient(#aaa 0deg 1deg,transparent 1deg 30deg)!important;box-shadow:none!important;position:relative;flex:none!important}html body main button.knob:before,html body main button.range-dial:before{content:'';position:absolute;inset:3px;border-radius:50%;background:conic-gradient(#777,#ddd,#555,#bbb,#777);border:3px solid #292929;box-shadow:0 3px 5px #000;box-sizing:border-box}html body main .dial .cap{width:30px!important;height:30px!important;border-radius:50%!important;background:conic-gradient(#777,#ddd,#555,#bbb,#777)!important;border:3px solid #292929!important;box-shadow:0 3px 5px #000!important}html body main button.knob:after,html body main button.range-dial:after{content:'';position:absolute;left:calc(50% - 1px)!important;top:6px!important;width:2px!important;height:8px!important;background:white!important}html body main .dial .cap:before{left:calc(50% - 1px);top:0;width:2px;height:8px}html body main #autoGrid button.range-dial,html body main #auto2Grid button.range-dial{width:min(36px,100%)!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:1!important}html body main #autoGrid,html body main #auto2Grid{grid-template-columns:repeat(16,minmax(0,1fr))!important}html body main .knobs{display:grid!important;grid-template-columns:repeat(auto-fit,56px);justify-content:start!important;gap:4px!important;align-items:start}html body main .control,html body main #desk .strip label,html body main #desk .master label,html body main .range-label{display:grid!important;grid-template-rows:26px 36px 16px;justify-items:center;align-items:center;align-content:start;gap:2px!important;text-align:center;line-height:12px!important;margin:0!important;min-width:0!important}html body main #desk .master label{width:56px!important}html body main #desk .strip label{width:100%!important}html body main #desk .master{align-items:start!important;gap:4px!important}html body main .range-label .range-wrap{grid-row:2/4;align-self:start}html body main #desk .strip{align-items:start!important}html body main #desk .strip label input[hidden]{display:none!important}html body main #stop{display:none!important}</style><main><h1>NXTSND <span style="color:white">DRUM 909</span></h1><p><small>RHYTHM COMPOSER · 4 × 16 · ANALOG SERIES</small></p><section><div class="screen">PATTERN BROWSER<br><select id="genre"></select> <select id="preset"></select> <button id="load">LOAD</button></div><label>TEMPO <span id="bpmv">124 BPM</span><input id="bpm" type="range" min="60" max="190" value="124"></label><label>VOLUME<input id="vol" type="range" min="0" max="1" step=".01" value=".65"></label><label>SWING<input id="swing" type="range" min="0" max=".45" step=".01" value="0"></label><label>DECAY<input id="decay" type="range" min=".3" max="2" step=".05" value="1"></label><label>TUNE<input id="tune" type="range" min=".5" max="2" step=".05" value="1"></label></section><div class="scroll"><div id="grid"></div></div><section><button id="play">▶ PLAY</button><button id="stop">■ STOP</button><button id="clear">CLEAR</button><button id="random">⚄ RANDOMISE</button><label>DENSITY<input id="density" type="range" min=".05" max=".9" step=".05" value=".3"></label><label><input id="rs" type="checkbox"> Random Sounds</label><button id="save">SAVE LOCAL</button><button id="restore">RESTORE</button><span class="screen" id="status">READY</span></section><section><div class="screen">EVOLVE / NON-DESTRUCTIVE</div><label>INTENSITY <span id="evv">0%</span><input id="ev" type="range" min="0" max="100" value="0"></label><button id="reroll">NEW VARIATION</button><button id="original">ORIGINAL</button><button id="commit">KEEP VARIATION</button><small>Orange: Original · Blau: Ergänzung</small></section><section><div class="screen">SOUND LIBRARY</div><select id="kit"></select><select id="preview"></select><button id="audition">AUDITION</button></section><section><div class="screen">PATTERN MEMORY / CHAIN</div><select id="slot"></select><button id="storeSlot">STORE</button><button id="recallSlot">RECALL</button><button id="addSlot">+ CHAIN</button><button id="chainPlay">CHAIN OFF</button><button id="clearChain">CLEAR CHAIN</button><button id="saveProject">SAVE PROJECT</button><button id="loadProject">LOAD PROJECT</button><div id="chainlist"></div></section><footer>Original synthetisierte Drum-Sounds · Web Audio · lokale Speicherung</footer></main><script>
-const $=id=>document.getElementById(id), genres={House:[124,[[0,4,8,12],[4,12],[2,6,10,14],[6,14]]],DnB:[174,[[0,10],[4,12],[0,2,4,6,8,10,12,14],[7,15]]], 'Big Beat':[110,[[0,3,8,10],[4,12],[0,2,6,8,11,14],[7,15]]],Techno:[138,[[0,4,8,12],[4,12],[2,6,10,14],[3,7,11,15]]],Breaks:[130,[[0,7,10],[4,12],[0,3,6,8,11,14],[7,15]]],'Hip Hop':[92,[[0,3,10],[4,12],[0,2,4,6,8,10,12,14],[14]]],Trance:[142,[[0,4,8,12],[4,12],[2,6,10,14],[2,6,10,14]]]};let pattern=Array.from({length:4},()=>Array(16).fill(false)),sounds=['Kick','Snare','Closed Hat','Open Hat'],mute=[false,false,false,false],step=-1,timer=null,ctx,master,noise;const names=['Kick','Snare','Closed Hat','Open Hat','Clap','Tom','Rim','Cowbell'];function audio(){if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);let d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ctx.resume();master.gain.value=+$('vol').value}function hit(name,when){let spec=library[name];if(spec)return customHit(spec,when);audio();let t=when??ctx.currentTime, g=ctx.createGain(), dur=+$('decay').value, tune=+$('tune').value;g.connect(master);let osc=['Kick','Tom','Cowbell','Rim'].includes(name);let s=osc?ctx.createOscillator():ctx.createBufferSource();let length=({Kick:.25,Tom:.2,Cowbell:.12,Rim:.045,Snare:.16,Clap:.13,'Closed Hat':.045,'Open Hat':.32}[name])*dur;if(osc){s.type=name==='Cowbell'?'square':'sine';let f=({Kick:150,Tom:260,Cowbell:560,Rim:850}[name])*tune;s.frequency.setValueAtTime(f,t);s.frequency.exponentialRampToValueAtTime(name==='Kick'?45*tune:f*.65,t+length)}else{s.buffer=noise;let filter=ctx.createBiquadFilter();filter.type='highpass';filter.frequency.value=(name.includes('Hat')?6500:1100)*tune;s.connect(filter);filter.connect(g)}if(osc)s.connect(g);g.gain.setValueAtTime(osc?.8:.35,t);g.gain.exponentialRampToValueAtTime(.001,t+length);s.start(t);s.stop(t+length+.01)}function draw(){let grid=$('grid');grid.innerHTML='<span></span>'+Array.from({length:16},(_,i)=>`<span class="num">${i+1}</span>`).join('');pattern.forEach((row,r)=>{let track=document.createElement('div');track.className='track';let sel=document.createElement('select');names.forEach(n=>sel.add(new Option(n,n)));sel.value=sounds[r];const short=document.createElement('span');short.className='shortname';const label=()=>{const name=sel.value;short.textContent=(name.match(/(?:Kick|Snare|Closed Hat|Open Hat|Clap|Tom|Rim|Cowbell)$/)?.[0]||name).charAt(0);sel.title=name;sel.setAttribute('aria-label','Sound: '+name)};label();sel.onchange=()=>{sounds[r]=sel.value;label();hit(sel.value)};let m=document.createElement('button');m.textContent='M';m.className=mute[r]?'on':'';m.onclick=()=>{mute[r]=!mute[r];draw()};m.title='Mute '+sounds[r];m.setAttribute('aria-label','Mute '+sounds[r]);track.append(short,sel,m);grid.append(track);row.forEach((v,c)=>{let b=document.createElement('button');b.className='pad'+(v?' on':extra(r,c)?' extra':'')+(c===step?' cursor':'');b.setAttribute('aria-label',`Track ${r+1} Step ${c+1}`);b.onclick=()=>{pattern[r][c]=!v;if(!v)hit(sounds[r]);draw()};grid.append(b)})})}Object.keys(genres).forEach(n=>$('genre').add(new Option(n,n)));for(let i=1;i<=8;i++)$('preset').add(new Option('Pattern '+String(i).padStart(2,'0'),i));function load(){let [b,p]=genres[$('genre').value],v=+$('preset').value;$('bpm').value=b;$('bpm').oninput();pattern=p.map((a,r)=>Array.from({length:16},(_,i)=>a.includes(i)||(v>1&&((i*7+r*3+v)%17===0))));draw();$('status').textContent=$('genre').value+' '+v}let syncNext=0,syncVisuals=[];function syncDrum(){while(timer!==null&&syncNext<ctx.currentTime+.09){step=(step+1)%16;if(step===0&&chainOn)advanceChain();const col=step;pattern.forEach((r,i)=>{if((r[col]||extra(i,col))&&!mute[i])hit(sounds[i],syncNext)});syncVisuals.push(setTimeout(()=>{document.querySelectorAll('#grid .cursor').forEach(e=>e.classList.remove('cursor'));document.querySelectorAll('#grid .pad').forEach((e,i)=>{if(i%16===col)e.classList.add('cursor')})},Math.max(0,(syncNext-ctx.currentTime)*1000)));if(syncVisuals.length>100)syncVisuals=syncVisuals.slice(-50);syncNext+=15/parent.nxtMasterTempo()*(1+(col%2?-1:1)*+$('swing').value)}}function tick(){step=(step+1)%16;if(step===0&&chainOn)advanceChain();pattern.forEach((r,i)=>{if((r[step]||extra(i,step))&&!mute[i])hit(sounds[i])});draw();let ms=15000/+$('bpm').value;timer=setTimeout(tick,ms*(1+(step%2?-1:1)*+$('swing').value))}$('play').onclick=()=>{if(typeof parent.nxtMasterPlay==='function'&&parent!==window)return parent.nxtMasterPlay();audio();if(timer===null){chainPos=-1;tick();$('play').classList.add('on')}};function localStop(){clearInterval(timer);syncVisuals.forEach(clearTimeout);syncVisuals=[];clearTimeout(timer);timer=null;step=-1;draw();$('play').classList.remove('on')}window.nxtSyncStart=t=>{localStop();audio();chainPos=-1;syncNext=t;timer=setInterval(syncDrum,25);$('play').classList.add('on');syncDrum()};window.nxtSyncStop=localStop;$('stop').onclick=()=>{if(parent!==window&&typeof parent.nxtMasterStop==='function')return parent.nxtMasterStop();localStop()};$('load').onclick=load;$('genre').onchange=load;$('preset').onchange=load;$('bpm').oninput=()=>$('bpmv').textContent=$('bpm').value+' BPM';$('clear').onclick=()=>{pattern=pattern.map(r=>r.map(()=>false));draw()};$('random').onclick=()=>{pattern=pattern.map(r=>r.map(()=>Math.random()<+$('density').value));if($('rs').checked)sounds=sounds.map(()=>names[Math.floor(Math.random()*names.length)]);draw()};$('save').onclick=()=>{try{localStorage.setItem('nxtsndDrum',JSON.stringify({pattern,sounds,bpm:$('bpm').value}));$('status').textContent='SAVED'}catch(e){$('status').textContent='SAVE FAILED'}};$('restore').onclick=()=>{try{let s=JSON.parse(localStorage.getItem('nxtsndDrum'));if(s){pattern=s.pattern;sounds=s.sounds;$('bpm').value=s.bpm;$('bpm').oninput();draw()}}catch(e){$('status').textContent='RESTORE FAILED'}};
-const library={}, kits={};
-const families=[['909',1,1],['808',.72,1.65],['Analog',.9,.8],['Digital',1.45,.65],['Breakbeat',1.15,1.2],['Industrial',.65,1.35],['Percussion',1.7,.75],['Experimental',2.1,1.5]];
-for(const [family,f,d] of families){kits[family]=[];for(const [i,base] of ['Kick','Snare','Closed Hat','Open Hat','Clap','Tom','Rim','Cowbell'].entries()){let n=family+' '+base;library[n]={i,f,d};names.push(n);kits[family].push(n)}}
-function customHit({i,f,d},when){audio();let t=when??ctx.currentTime, dur=[.28,.19,.055,.35,.15,.23,.055,.13][i]*d*+$('decay').value, pitch=f*+$('tune').value;let g=ctx.createGain();g.connect(master);g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);if([0,5,6,7].includes(i)){let o=ctx.createOscillator();o.type=i===7?'square':i===6?'triangle':'sine';let hz=[155,0,0,0,0,310,920,570][i]*pitch;o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*(i===0?.28:.65),t+dur);o.connect(g);o.start(t);o.stop(t+dur)}else{let n=ctx.createBufferSource(),b=ctx.createBiquadFilter();n.buffer=noise;b.type=i===2||i===3?'highpass':'bandpass';b.frequency.value=Math.min(18000,(i===2||i===3?6500:1700)*pitch);b.Q.value=i===4?.6:1.2;n.connect(b);b.connect(g);n.start(t);n.stop(t+dur)}}
-let seeds=Array.from({length:4},()=>Array.from({length:16},Math.random));function extra(r,c){return !pattern[r][c]&&seeds[r][c]<+$('ev').value/100*[.28,.38,.85,.55][r]}
-$('ev').oninput=()=>{$('evv').textContent=$('ev').value+'%';draw()};$('reroll').onclick=()=>{seeds=seeds.map(r=>r.map(()=>Math.random()));draw()};$('original').onclick=()=>{$('ev').value=0;$('ev').oninput()};$('commit').onclick=()=>{pattern=pattern.map((row,r)=>row.map((v,c)=>v||extra(r,c)));$('original').click()};
-Object.keys(kits).forEach(n=>$('kit').add(new Option(n,n)));names.forEach(n=>$('preview').add(new Option(n,n)));$('kit').onchange=()=>{sounds=kits[$('kit').value].slice(0,4);draw()};$('audition').onclick=()=>hit($('preview').value);
-let slots={},chain=[],chainOn=false,chainPos=-1;const clone=x=>JSON.parse(JSON.stringify(x));const snapshot=()=>clone({pattern,sounds,mute});function recall(s){pattern=clone(s.pattern);sounds=clone(s.sounds);mute=clone(s.mute);draw()}
-for(let i=0;i<16;i++){let n=String.fromCharCode(65+i);$('slot').add(new Option(n,n))}function chainDraw(){$('chainlist').replaceChildren();chain.forEach((n,i)=>{let item=document.createElement('span');item.className='chainitem'+(i===chainPos&&chainOn?' active':'');let b=document.createElement('button');b.textContent=n;b.onclick=()=>{if(slots[n])recall(slots[n])};let del=document.createElement('button');del.textContent='×';del.onclick=()=>{chain.splice(i,1);chainPos=-1;chainDraw()};item.append(b,del);$('chainlist').append(item)})}
-$('storeSlot').onclick=()=>{slots[$('slot').value]=snapshot();$('status').textContent='STORED '+$('slot').value};$('recallSlot').onclick=()=>{let s=slots[$('slot').value];if(s)recall(s)};$('addSlot').onclick=()=>{let n=$('slot').value;if(!slots[n])slots[n]=snapshot();chain.push(n);chainDraw()};$('chainPlay').onclick=()=>{chainOn=!chainOn;chainPos=-1;$('chainPlay').textContent=chainOn?'CHAIN ON':'CHAIN OFF';$('chainPlay').classList.toggle('on',chainOn);chainDraw()};function advanceChain(){if(!chain.length)return;chainPos=(chainPos+1)%chain.length;recall(slots[chain[chainPos]]);chainDraw()};$('clearChain').onclick=()=>{chain=[];chainPos=-1;chainDraw()};$('saveProject').onclick=()=>{try{localStorage.setItem('nxtsndDrumProject',JSON.stringify({slots,chain,current:snapshot(),bpm:$('bpm').value,ev:$('ev').value,seeds}));$('status').textContent='PROJECT SAVED'}catch(e){$('status').textContent='SAVE FAILED'}};$('loadProject').onclick=()=>{try{let p=JSON.parse(localStorage.getItem('nxtsndDrumProject'));if(!p)return;slots=p.slots;chain=p.chain;seeds=p.seeds;$('ev').value=p.ev;$('bpm').value=p.bpm;$('bpm').oninput();recall(p.current);$('ev').oninput();chainPos=-1;chainDraw()}catch(e){$('status').textContent='LOAD FAILED'}};load();</script><script>(()=>{const play=document.getElementById('play'),bar=play.parentElement;bar.classList.add('transport');const b=document.createElement('button');b.className='expand';b.type='button';b.textContent='EXPAND ▾';b.setAttribute('aria-expanded','false');bar.append(b);document.body.classList.add('minimal');b.onclick=()=>{const m=document.body.classList.toggle('minimal');b.textContent=m?'EXPAND ▾':'MINIMAL ▴';b.setAttribute('aria-expanded',String(!m));};})();</script><script>(()=>{const controls=[];function enhance(s){if(s.closest('.range-wrap')||!s.parentElement||s.closest('#grid'))return;const label=s.closest('label');if(label)label.classList.add('range-label');const w=document.createElement('span');w.className='range-wrap';s.before(w);w.append(s);const b=document.createElement('button');b.type='button';b.className='range-dial';b.setAttribute('role','slider');b.setAttribute('aria-label',s.getAttribute('aria-label')||label?.textContent.trim()||s.id||'Value');const automation=s.closest('#autoGrid,#auto2Grid');const v=automation?w.parentElement.lastElementChild:document.createElement('span');v.classList.add('range-value');w.append(b);if(!automation)w.append(v);const min=()=>Number(s.min||0),max=()=>Number(s.max||100),step=()=>Number(s.step)||1;function sync(){b.disabled=s.disabled;b.style.transform='rotate('+((Number(s.value)-min())/(max()-min())*270-135)+'deg)';v.textContent=Number(s.value).toFixed(step()<1?Math.min(3,(String(step()).split('.')[1]||'').length):0);b.setAttribute('aria-valuemin',min());b.setAttribute('aria-valuemax',max());b.setAttribute('aria-valuenow',s.value)}function set(x){if(s.disabled)return;s.value=Math.max(min(),Math.min(max(),x));s.dispatchEvent(new Event('input',{bubbles:true}));sync()}b.onpointerdown=e=>{if(s.disabled)return;s.dispatchEvent(new Event('pointerdown',{bubbles:true}));b.setPointerCapture(e.pointerId);const y=e.clientY,x=Number(s.value);b.onpointermove=m=>set(x+(y-m.clientY)*(max()-min())/100);b.onpointerup=b.onpointercancel=()=>{b.onpointermove=null;s.dispatchEvent(new Event('change',{bubbles:true}))}};b.onkeydown=e=>{if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].includes(e.key)){e.preventDefault();set(Number(s.value)+(['ArrowUp','ArrowRight'].includes(e.key)?step():-step()));s.dispatchEvent(new Event('change',{bubbles:true}))}};s.addEventListener('input',sync);sync();controls.push({s,sync})}function scan(){document.querySelectorAll('input[type=range]').forEach(enhance)}scan();new MutationObserver(()=>scan()).observe(document.body,{childList:true,subtree:true});setInterval(()=>{for(let i=controls.length-1;i>=0;i--){if(!controls[i].s.isConnected)controls.splice(i,1);else controls[i].sync()}},250)})();</script><script>(()=>{const p=document.getElementById('play'),s=document.getElementById('stop');const start=p.onclick;function sync(){const on=p.classList.contains('on');p.textContent=on?'■ STOP':'▶ PLAY';p.setAttribute('aria-pressed',String(on))}p.onclick=function(e){if(p.classList.contains('on'))return s.click();return start.call(this,e)};new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:['class']});sync()})();</script></html>
+<!doctype html>
+<html lang="de"
+  ><script>
+    if (parent !== window && typeof parent.instrumentContext === "function") {
+      const ch = Number(new URLSearchParams(location.search).get("channel"));
+      window.AudioContext = window.webkitAudioContext = function () {
+        return parent.instrumentContext(ch);
+      };
+    }</script
+  ><meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>NXTSND DRUM</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #171717;
+      color: #eee;
+      font: 14px Arial;
+      margin: 0;
+      padding: 12px;
+    }
+    main {
+      max-width: 1400px;
+      margin: auto;
+      background: linear-gradient(120deg, #202020, #090909);
+      border-inline: 18px solid #87502b;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 40px #000;
+    }
+    h1 {
+      margin: 0;
+      color: #ff921b;
+      font-size: 32px;
+    }
+    small {
+      color: #aaa;
+    }
+    section {
+      border-top: 1px solid #666;
+      padding: 15px 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button,
+    select {
+      background: linear-gradient(#555, #252525);
+      color: white;
+      border: 1px solid #777;
+      border-radius: 4px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    button.on {
+      background: #ff9b18;
+      color: #171717;
+      box-shadow: 0 0 12px #f80a;
+    }
+    label {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #ddd;
+    }
+    input {
+      accent-color: #ff921b;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: minmax(100px, 1.5fr) repeat(16, minmax(24px, 1fr));
+      gap: 5px;
+      min-width: 650px;
+    }
+    .pad {
+      height: 45px;
+      padding: 0;
+      background: linear-gradient(#ccc, #888);
+      border: 1px solid #eee;
+    }
+    .pad.on {
+      background: radial-gradient(#ffe49b, #ff8500);
+    }
+    .cursor {
+      outline: 2px solid white;
+      outline-offset: 1px;
+    }
+    .num {
+      text-align: center;
+      color: #bbb;
+    }
+    .track {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+    .track select {
+      width: 75px;
+      padding: 5px;
+    }
+    .track button {
+      padding: 5px;
+    }
+    .scroll {
+      overflow-x: auto;
+    }
+    .screen {
+      background: #130d05;
+      color: #ff9b18;
+      padding: 12px;
+      border: 2px solid #777;
+      border-radius: 6px;
+      font-family: monospace;
+    }
+    footer {
+      color: #999;
+      font-size: 12px;
+    }
+    .pad.extra {
+      background: radial-gradient(#b8f5ff, #168ca8);
+    }
+    .chainitem {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .chainitem.active {
+      outline: 2px solid orange;
+    }
+    #chainlist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    body.minimal main > h1,
+    body.minimal main > p,
+    body.minimal main > section:not(.transport),
+    body.minimal footer,
+    body.minimal .transport > :not(#play):not(#stop):not(.expand) {
+      display: none !important;
+    }
+    body.minimal main {
+      margin: 4px;
+      padding: 6px;
+      border-width: 3px;
+    }
+    body.minimal {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    body.minimal main {
+      margin: 0 !important;
+      padding: 4px !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      max-width: none !important;
+    }
+    body.minimal .visibility {
+      display: none !important;
+    }
+    body.minimal .sequence {
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+    body.minimal #grid {
+      grid-template-columns: 100px repeat(16, minmax(24px, 1fr));
+      min-width: 550px;
+      gap: 4px;
+    }
+    body.minimal #grid button.pad,
+    body.minimal #grid button:not(.rowname):not(.track button) {
+      height: 30px;
+    }
+    body.minimal #grid .rowname {
+      height: 30px;
+    }
+    body.minimal .transport {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 5px 0 0 !important;
+      padding: 4px 0 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+    body.minimal .transport button {
+      padding: 5px 12px;
+      font: 12px Arial;
+      background: #343434;
+      color: #eee;
+      border: 1px solid #666;
+      border-radius: 3px;
+      box-shadow: none;
+    }
+    body.minimal .transport .expand {
+      margin-left: auto;
+    }
+    .expand {
+      margin-left: auto !important;
+      min-height: 34px;
+      padding: 5px 12px !important;
+      font: 12px Arial !important;
+      background: #343434 !important;
+      color: #eee !important;
+      border: 1px solid #666 !important;
+      border-radius: 3px !important;
+      box-shadow: none !important;
+      white-space: nowrap;
+    }
+    .transport {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .transport .expand {
+      order: 99;
+    }
+    body main #grid,
+    body.minimal main #grid {
+      display: grid;
+      grid-template-columns: repeat(17, minmax(0, 1fr)) !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      gap: 2px !important;
+    }
+    body main #grid > * {
+      min-width: 0 !important;
+      width: 100% !important;
+      box-sizing: border-box;
+    }
+    body main #grid button {
+      padding: 0 !important;
+    }
+    body main #grid .num {
+      font-size: clamp(7px, 2vw, 11px);
+      overflow: hidden;
+    }
+    body main .scroll:has(#grid) {
+      overflow: visible !important;
+      width: 100%;
+      min-width: 0;
+    }
+    body main #grid .pad,
+    body main #grid button[data-c] {
+      height: 30px;
+      min-width: 0 !important;
+    }
+    body main #grid .rowname {
+      font-size: clamp(8px, 2vw, 12px) !important;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    body main #grid .track {
+      position: relative;
+      display: grid !important;
+      grid-template-rows: 18px 12px;
+      gap: 0 !important;
+      height: 30px !important;
+      min-width: 0 !important;
+    }
+    body main #grid .track select {
+      width: 100% !important;
+      height: 18px;
+      min-width: 0 !important;
+      opacity: 0;
+      cursor: pointer;
+      grid-row: 1;
+      grid-column: 1;
+    }
+    body main #grid .track .shortname {
+      grid-row: 1;
+      grid-column: 1;
+      pointer-events: none;
+      text-align: center;
+      font-size: 11px;
+      line-height: 18px;
+      background: #292929;
+      border-radius: 2px;
+    }
+    body main #grid .track button {
+      width: 100% !important;
+      height: 12px !important;
+      line-height: 10px;
+      font-size: 8px !important;
+      padding: 0 !important;
+      grid-row: 2;
+      grid-column: 1;
+    }
+    :root {
+      --pad-height: 30px;
+      --pad-gap: 2px;
+    }
+    body button:not(.knob):not(.pad):not([data-c]):not(.rowname):not(.track button),
+    body select:not(.track select) {
+      box-sizing: border-box;
+      min-height: var(--pad-height);
+      height: var(--pad-height);
+      border-radius: 3px !important;
+      font:
+        11px Arial,
+        sans-serif !important;
+      padding: 0 5px !important;
+      box-shadow: none !important;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    body .expand {
+      min-height: 30px !important;
+      height: 30px !important;
+      margin-left: 0 !important;
+    }
+    body .transport {
+      display: grid !important;
+      grid-template-columns: repeat(17, minmax(0, 1fr));
+      gap: 2px !important;
+      align-items: center;
+    }
+    body .transport > button {
+      grid-column: span 3;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body .transport > .expand {
+      grid-column: 15/-1;
+      justify-self: stretch;
+      order: 99;
+    }
+    body .transport > label,
+    body .transport > .screen {
+      grid-column: span 4;
+      min-width: 0;
+    }
+    body .transport input,
+    body .transport select {
+      max-width: 100%;
+      min-width: 0;
+    }
+    body:not(.minimal) .transport > .expand {
+      grid-column: span 3;
+    }
+    @media (max-width: 600px) {
+      body .transport > button {
+        grid-column: span 5;
+      }
+      body .transport > .expand {
+        grid-column: 12/-1;
+      }
+      body:not(.minimal) .transport > .expand {
+        grid-column: span 6;
+      }
+      body .transport > label,
+      body .transport > .screen {
+        grid-column: span 8;
+      }
+    }
+    body .knob,
+    body .range-dial,
+    body .dial .cap {
+      background: conic-gradient(from 45deg, #777, #eee, #999, #555, #ddd, #777) !important;
+      border: 2px solid #444 !important;
+      border-radius: 50% !important;
+      box-shadow: 0 2px 3px #000 !important;
+    }
+    body .knob,
+    body .range-dial {
+      width: 30px !important;
+      height: 30px !important;
+      min-height: 30px !important;
+      padding: 0 !important;
+      position: relative;
+      touch-action: none;
+      cursor: ns-resize;
+    }
+    body .knob:after,
+    body .range-dial:after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 2px;
+      width: 2px;
+      height: 8px;
+      background: #fff;
+    }
+    body .range-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+    body .range-wrap input {
+      display: none !important;
+    }
+    body .range-value {
+      font: 10px monospace;
+      color: #e9a43c;
+    }
+    body .range-dial:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    body .range-label {
+      display: inline-flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 2px !important;
+      font-size: 10px !important;
+      min-width: 44px;
+    }
+    body .knobval {
+      font: 10px monospace;
+      color: #e9a43c;
+    }
+    body main section {
+      gap: 5px;
+      padding-block: 6px;
+    }
+    body .knob,
+    body button.range-dial,
+    body .dial .cap {
+      box-sizing: border-box !important;
+      border-radius: 50% !important;
+      aspect-ratio: 1 !important;
+      background: conic-gradient(#777, #ddd, #555, #bbb, #777) !important;
+      border: 3px solid #292929 !important;
+      box-shadow: 0 3px 5px #000 !important;
+    }
+    body button.knob,
+    body button.range-dial {
+      width: 30px !important;
+      min-width: 30px !important;
+      max-width: 30px !important;
+      height: 30px !important;
+      min-height: 30px !important;
+      max-height: 30px !important;
+      padding: 0 !important;
+      flex: none !important;
+    }
+    body .knob:after,
+    body .range-dial:after {
+      left: calc(50% - 1px) !important;
+      top: 0 !important;
+      width: 2px !important;
+      height: 8px !important;
+      background: #fff !important;
+    }
+    body .dial {
+      width: 36px !important;
+      height: 36px !important;
+      padding: 3px !important;
+    }
+    body .dial .cap {
+      width: 30px !important;
+      height: 30px !important;
+    }
+    body .range-wrap {
+      width: 36px !important;
+      flex: none !important;
+    }
+    body #autoGrid,
+    body #auto2Grid {
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)) !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      gap: 3px !important;
+    }
+    body #autoGrid label,
+    body #auto2Grid label {
+      min-width: 0 !important;
+      gap: 2px !important;
+    }
+    body #autoGrid .range-wrap,
+    body #auto2Grid .range-wrap {
+      width: 36px !important;
+    }
+    body #autoGrid label > span:last-child,
+    body #auto2Grid label > span:last-child {
+      font: 10px monospace;
+      color: #e9a43c;
+    }
+    html body main button.range-dial,
+    html body main button.knob,
+    html body main .dial .cap {
+      border-radius: 50% !important;
+      clip-path: circle(50% at 50% 50%);
+      aspect-ratio: 1 !important;
+    }
+    html body main #autoGrid,
+    html body main #auto2Grid {
+      grid-template-columns: repeat(16, minmax(0, 1fr)) !important;
+      gap: 2px !important;
+    }
+    html body main #autoGrid .range-wrap,
+    html body main #auto2Grid .range-wrap {
+      width: 100% !important;
+    }
+    html body main #autoGrid button.range-dial,
+    html body main #auto2Grid button.range-dial {
+      width: min(30px, 100%) !important;
+      min-width: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: 1 !important;
+    }
+    html body main button.knob,
+    html body main button.range-dial,
+    html body main .dial {
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      max-width: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      padding: 3px !important;
+      box-sizing: border-box !important;
+      border: 0 !important;
+      border-radius: 50% !important;
+      clip-path: none !important;
+      background: repeating-conic-gradient(#aaa 0deg 1deg, transparent 1deg 30deg) !important;
+      box-shadow: none !important;
+      position: relative;
+      flex: none !important;
+    }
+    html body main button.knob:before,
+    html body main button.range-dial:before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: conic-gradient(#777, #ddd, #555, #bbb, #777);
+      border: 3px solid #292929;
+      box-shadow: 0 3px 5px #000;
+      box-sizing: border-box;
+    }
+    html body main .dial .cap {
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 50% !important;
+      background: conic-gradient(#777, #ddd, #555, #bbb, #777) !important;
+      border: 3px solid #292929 !important;
+      box-shadow: 0 3px 5px #000 !important;
+    }
+    html body main button.knob:after,
+    html body main button.range-dial:after {
+      content: "";
+      position: absolute;
+      left: calc(50% - 1px) !important;
+      top: 6px !important;
+      width: 2px !important;
+      height: 8px !important;
+      background: white !important;
+    }
+    html body main .dial .cap:before {
+      left: calc(50% - 1px);
+      top: 0;
+      width: 2px;
+      height: 8px;
+    }
+    html body main #autoGrid button.range-dial,
+    html body main #auto2Grid button.range-dial {
+      width: min(36px, 100%) !important;
+      min-width: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: 1 !important;
+    }
+    html body main #autoGrid,
+    html body main #auto2Grid {
+      grid-template-columns: repeat(16, minmax(0, 1fr)) !important;
+    }
+    html body main .knobs {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, 56px);
+      justify-content: start !important;
+      gap: 4px !important;
+      align-items: start;
+    }
+    html body main .control,
+    html body main #desk .strip label,
+    html body main #desk .master label,
+    html body main .range-label {
+      display: grid !important;
+      grid-template-rows: 26px 36px 16px;
+      justify-items: center;
+      align-items: center;
+      align-content: start;
+      gap: 2px !important;
+      text-align: center;
+      line-height: 12px !important;
+      margin: 0 !important;
+      min-width: 0 !important;
+    }
+    html body main #desk .master label {
+      width: 56px !important;
+    }
+    html body main #desk .strip label {
+      width: 100% !important;
+    }
+    html body main #desk .master {
+      align-items: start !important;
+      gap: 4px !important;
+    }
+    html body main .range-label .range-wrap {
+      grid-row: 2/4;
+      align-self: start;
+    }
+    html body main #desk .strip {
+      align-items: start !important;
+    }
+    html body main #desk .strip label input[hidden] {
+      display: none !important;
+    }
+    html body main #stop {
+      display: none !important;
+    }</style
+  ><main
+    ><h1>NXTSND <span style="color: white">DRUM 909</span></h1
+    ><p><small>RHYTHM COMPOSER · 4 × 16 · ANALOG SERIES</small></p
+    ><section
+      ><div class="screen"
+        >PATTERN BROWSER<br /><select id="genre"></select>
+        <select id="preset"></select>
+        <button id="load">LOAD</button></div
+      ><label
+        >TEMPO <span id="bpmv">124 BPM</span
+        ><input id="bpm" type="range" min="60" max="190" value="124" /></label
+      ><label>VOLUME<input id="vol" type="range" min="0" max="1" step=".01" value=".65" /></label
+      ><label>SWING<input id="swing" type="range" min="0" max=".45" step=".01" value="0" /></label
+      ><label>DECAY<input id="decay" type="range" min=".3" max="2" step=".05" value="1" /></label
+      ><label
+        >TUNE<input id="tune" type="range" min=".5" max="2" step=".05" value="1" /></label></section
+    ><div class="scroll"><div id="grid"></div></div
+    ><section
+      ><button id="play">▶ PLAY</button><button id="stop">■ STOP</button
+      ><button id="clear">CLEAR</button><button id="random">⚄ RANDOMISE</button
+      ><label
+        >DENSITY<input id="density" type="range" min=".05" max=".9" step=".05" value=".3" /></label
+      ><label><input id="rs" type="checkbox" /> Random Sounds</label
+      ><button id="save">SAVE LOCAL</button><button id="restore">RESTORE</button
+      ><span class="screen" id="status">READY</span></section
+    ><section
+      ><div class="screen">EVOLVE / NON-DESTRUCTIVE</div
+      ><label
+        >INTENSITY <span id="evv">0%</span
+        ><input id="ev" type="range" min="0" max="100" value="0" /></label
+      ><button id="reroll">NEW VARIATION</button><button id="original">ORIGINAL</button
+      ><button id="commit">KEEP VARIATION</button
+      ><small>Orange: Original · Blau: Ergänzung</small></section
+    ><section
+      ><div class="screen">SOUND LIBRARY</div
+      ><select id="kit"></select
+      ><select id="preview"></select
+      ><button id="audition">AUDITION</button></section
+    ><section
+      ><div class="screen">PATTERN MEMORY / CHAIN</div
+      ><select id="slot"></select
+      ><button id="storeSlot">STORE</button><button id="recallSlot">RECALL</button
+      ><button id="addSlot">+ CHAIN</button><button id="chainPlay">CHAIN OFF</button
+      ><button id="clearChain">CLEAR CHAIN</button><button id="saveProject">SAVE PROJECT</button
+      ><button id="loadProject">LOAD PROJECT</button><div id="chainlist"></div></section
+    ><footer>Original synthetisierte Drum-Sounds · Web Audio · lokale Speicherung</footer></main
+  ><script>
+    const $ = (id) => document.getElementById(id),
+      genres = {
+        House: [
+          124,
+          [
+            [0, 4, 8, 12],
+            [4, 12],
+            [2, 6, 10, 14],
+            [6, 14],
+          ],
+        ],
+        DnB: [
+          174,
+          [
+            [0, 10],
+            [4, 12],
+            [0, 2, 4, 6, 8, 10, 12, 14],
+            [7, 15],
+          ],
+        ],
+        "Big Beat": [
+          110,
+          [
+            [0, 3, 8, 10],
+            [4, 12],
+            [0, 2, 6, 8, 11, 14],
+            [7, 15],
+          ],
+        ],
+        Techno: [
+          138,
+          [
+            [0, 4, 8, 12],
+            [4, 12],
+            [2, 6, 10, 14],
+            [3, 7, 11, 15],
+          ],
+        ],
+        Breaks: [
+          130,
+          [
+            [0, 7, 10],
+            [4, 12],
+            [0, 3, 6, 8, 11, 14],
+            [7, 15],
+          ],
+        ],
+        "Hip Hop": [92, [[0, 3, 10], [4, 12], [0, 2, 4, 6, 8, 10, 12, 14], [14]]],
+        Trance: [
+          142,
+          [
+            [0, 4, 8, 12],
+            [4, 12],
+            [2, 6, 10, 14],
+            [2, 6, 10, 14],
+          ],
+        ],
+      };
+    let pattern = Array.from({ length: 4 }, () => Array(16).fill(false)),
+      sounds = ["Kick", "Snare", "Closed Hat", "Open Hat"],
+      mute = [false, false, false, false],
+      step = -1,
+      timer = null,
+      ctx,
+      master,
+      noise;
+    const names = ["Kick", "Snare", "Closed Hat", "Open Hat", "Clap", "Tom", "Rim", "Cowbell"];
+    function audio() {
+      if (!ctx) {
+        ctx = new AudioContext();
+        master = ctx.createGain();
+        master.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        let d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      ctx.resume();
+      master.gain.value = +$("vol").value;
+    }
+    function hit(name, when) {
+      let spec = library[name];
+      if (spec) return customHit(spec, when);
+      audio();
+      let t = when ?? ctx.currentTime,
+        g = ctx.createGain(),
+        dur = +$("decay").value,
+        tune = +$("tune").value;
+      g.connect(master);
+      let osc = ["Kick", "Tom", "Cowbell", "Rim"].includes(name);
+      let s = osc ? ctx.createOscillator() : ctx.createBufferSource();
+      let length =
+        {
+          Kick: 0.25,
+          Tom: 0.2,
+          Cowbell: 0.12,
+          Rim: 0.045,
+          Snare: 0.16,
+          Clap: 0.13,
+          "Closed Hat": 0.045,
+          "Open Hat": 0.32,
+        }[name] * dur;
+      if (osc) {
+        s.type = name === "Cowbell" ? "square" : "sine";
+        let f = { Kick: 150, Tom: 260, Cowbell: 560, Rim: 850 }[name] * tune;
+        s.frequency.setValueAtTime(f, t);
+        s.frequency.exponentialRampToValueAtTime(
+          name === "Kick" ? 45 * tune : f * 0.65,
+          t + length,
+        );
+      } else {
+        s.buffer = noise;
+        let filter = ctx.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.value = (name.includes("Hat") ? 6500 : 1100) * tune;
+        s.connect(filter);
+        filter.connect(g);
+      }
+      if (osc) s.connect(g);
+      g.gain.setValueAtTime(osc ? 0.8 : 0.35, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + length);
+      s.start(t);
+      s.stop(t + length + 0.01);
+    }
+    function draw() {
+      let grid = $("grid");
+      grid.innerHTML =
+        "<span></span>" +
+        Array.from({ length: 16 }, (_, i) => `<span class="num">${i + 1}</span>`).join("");
+      pattern.forEach((row, r) => {
+        let track = document.createElement("div");
+        track.className = "track";
+        let sel = document.createElement("select");
+        names.forEach((n) => sel.add(new Option(n, n)));
+        sel.value = sounds[r];
+        const short = document.createElement("span");
+        short.className = "shortname";
+        const label = () => {
+          const name = sel.value;
+          short.textContent = (
+            name.match(/(?:Kick|Snare|Closed Hat|Open Hat|Clap|Tom|Rim|Cowbell)$/)?.[0] || name
+          ).charAt(0);
+          sel.title = name;
+          sel.setAttribute("aria-label", "Sound: " + name);
+        };
+        label();
+        sel.onchange = () => {
+          sounds[r] = sel.value;
+          label();
+          hit(sel.value);
+        };
+        let m = document.createElement("button");
+        m.textContent = "M";
+        m.className = mute[r] ? "on" : "";
+        m.onclick = () => {
+          mute[r] = !mute[r];
+          draw();
+        };
+        m.title = "Mute " + sounds[r];
+        m.setAttribute("aria-label", "Mute " + sounds[r]);
+        track.append(short, sel, m);
+        grid.append(track);
+        row.forEach((v, c) => {
+          let b = document.createElement("button");
+          b.className =
+            "pad" + (v ? " on" : extra(r, c) ? " extra" : "") + (c === step ? " cursor" : "");
+          b.setAttribute("aria-label", `Track ${r + 1} Step ${c + 1}`);
+          b.onclick = () => {
+            pattern[r][c] = !v;
+            if (!v) hit(sounds[r]);
+            draw();
+          };
+          grid.append(b);
+        });
+      });
+    }
+    Object.keys(genres).forEach((n) => $("genre").add(new Option(n, n)));
+    for (let i = 1; i <= 8; i++)
+      $("preset").add(new Option("Pattern " + String(i).padStart(2, "0"), i));
+    function load() {
+      let [b, p] = genres[$("genre").value],
+        v = +$("preset").value;
+      $("bpm").value = b;
+      $("bpm").oninput();
+      pattern = p.map((a, r) =>
+        Array.from(
+          { length: 16 },
+          (_, i) => a.includes(i) || (v > 1 && (i * 7 + r * 3 + v) % 17 === 0),
+        ),
+      );
+      draw();
+      $("status").textContent = $("genre").value + " " + v;
+    }
+    let syncNext = 0,
+      syncVisuals = [];
+    function syncDrum() {
+      while (timer !== null && syncNext < ctx.currentTime + 0.09) {
+        step = (step + 1) % 16;
+        if (step === 0 && chainOn) advanceChain();
+        const col = step;
+        pattern.forEach((r, i) => {
+          if ((r[col] || extra(i, col)) && !mute[i]) hit(sounds[i], syncNext);
+        });
+        syncVisuals.push(
+          setTimeout(
+            () => {
+              document
+                .querySelectorAll("#grid .cursor")
+                .forEach((e) => e.classList.remove("cursor"));
+              document.querySelectorAll("#grid .pad").forEach((e, i) => {
+                if (i % 16 === col) e.classList.add("cursor");
+              });
+            },
+            Math.max(0, (syncNext - ctx.currentTime) * 1000),
+          ),
+        );
+        if (syncVisuals.length > 100) syncVisuals = syncVisuals.slice(-50);
+        syncNext += (15 / parent.nxtMasterTempo()) * (1 + (col % 2 ? -1 : 1) * +$("swing").value);
+      }
+    }
+    function tick() {
+      step = (step + 1) % 16;
+      if (step === 0 && chainOn) advanceChain();
+      pattern.forEach((r, i) => {
+        if ((r[step] || extra(i, step)) && !mute[i]) hit(sounds[i]);
+      });
+      draw();
+      let ms = 15000 / +$("bpm").value;
+      timer = setTimeout(tick, ms * (1 + (step % 2 ? -1 : 1) * +$("swing").value));
+    }
+    $("play").onclick = () => {
+      if (typeof parent.nxtMasterPlay === "function" && parent !== window)
+        return parent.nxtMasterPlay();
+      audio();
+      if (timer === null) {
+        chainPos = -1;
+        tick();
+        $("play").classList.add("on");
+      }
+    };
+    function localStop() {
+      clearInterval(timer);
+      syncVisuals.forEach(clearTimeout);
+      syncVisuals = [];
+      clearTimeout(timer);
+      timer = null;
+      step = -1;
+      draw();
+      $("play").classList.remove("on");
+    }
+    window.nxtSyncStart = (t) => {
+      localStop();
+      audio();
+      chainPos = -1;
+      syncNext = t;
+      timer = setInterval(syncDrum, 25);
+      $("play").classList.add("on");
+      syncDrum();
+    };
+    window.nxtSyncStop = localStop;
+    $("stop").onclick = () => {
+      if (parent !== window && typeof parent.nxtMasterStop === "function")
+        return parent.nxtMasterStop();
+      localStop();
+    };
+    $("load").onclick = load;
+    $("genre").onchange = load;
+    $("preset").onchange = load;
+    $("bpm").oninput = () => ($("bpmv").textContent = $("bpm").value + " BPM");
+    $("clear").onclick = () => {
+      pattern = pattern.map((r) => r.map(() => false));
+      draw();
+    };
+    $("random").onclick = () => {
+      pattern = pattern.map((r) => r.map(() => Math.random() < +$("density").value));
+      if ($("rs").checked)
+        sounds = sounds.map(() => names[Math.floor(Math.random() * names.length)]);
+      draw();
+    };
+    $("save").onclick = () => {
+      try {
+        localStorage.setItem(
+          "nxtsndDrum",
+          JSON.stringify({ pattern, sounds, bpm: $("bpm").value }),
+        );
+        $("status").textContent = "SAVED";
+      } catch (e) {
+        $("status").textContent = "SAVE FAILED";
+      }
+    };
+    $("restore").onclick = () => {
+      try {
+        let s = JSON.parse(localStorage.getItem("nxtsndDrum"));
+        if (s) {
+          pattern = s.pattern;
+          sounds = s.sounds;
+          $("bpm").value = s.bpm;
+          $("bpm").oninput();
+          draw();
+        }
+      } catch (e) {
+        $("status").textContent = "RESTORE FAILED";
+      }
+    };
+    const library = {},
+      kits = {};
+    const families = [
+      ["909", 1, 1],
+      ["808", 0.72, 1.65],
+      ["Analog", 0.9, 0.8],
+      ["Digital", 1.45, 0.65],
+      ["Breakbeat", 1.15, 1.2],
+      ["Industrial", 0.65, 1.35],
+      ["Percussion", 1.7, 0.75],
+      ["Experimental", 2.1, 1.5],
+    ];
+    for (const [family, f, d] of families) {
+      kits[family] = [];
+      for (const [i, base] of [
+        "Kick",
+        "Snare",
+        "Closed Hat",
+        "Open Hat",
+        "Clap",
+        "Tom",
+        "Rim",
+        "Cowbell",
+      ].entries()) {
+        let n = family + " " + base;
+        library[n] = { i, f, d };
+        names.push(n);
+        kits[family].push(n);
+      }
+    }
+    function customHit({ i, f, d }, when) {
+      audio();
+      let t = when ?? ctx.currentTime,
+        dur = [0.28, 0.19, 0.055, 0.35, 0.15, 0.23, 0.055, 0.13][i] * d * +$("decay").value,
+        pitch = f * +$("tune").value;
+      let g = ctx.createGain();
+      g.connect(master);
+      g.gain.setValueAtTime(0.32, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      if ([0, 5, 6, 7].includes(i)) {
+        let o = ctx.createOscillator();
+        o.type = i === 7 ? "square" : i === 6 ? "triangle" : "sine";
+        let hz = [155, 0, 0, 0, 0, 310, 920, 570][i] * pitch;
+        o.frequency.setValueAtTime(hz, t);
+        o.frequency.exponentialRampToValueAtTime(hz * (i === 0 ? 0.28 : 0.65), t + dur);
+        o.connect(g);
+        o.start(t);
+        o.stop(t + dur);
+      } else {
+        let n = ctx.createBufferSource(),
+          b = ctx.createBiquadFilter();
+        n.buffer = noise;
+        b.type = i === 2 || i === 3 ? "highpass" : "bandpass";
+        b.frequency.value = Math.min(18000, (i === 2 || i === 3 ? 6500 : 1700) * pitch);
+        b.Q.value = i === 4 ? 0.6 : 1.2;
+        n.connect(b);
+        b.connect(g);
+        n.start(t);
+        n.stop(t + dur);
+      }
+    }
+    let seeds = Array.from({ length: 4 }, () => Array.from({ length: 16 }, Math.random));
+    function extra(r, c) {
+      return !pattern[r][c] && seeds[r][c] < (+$("ev").value / 100) * [0.28, 0.38, 0.85, 0.55][r];
+    }
+    $("ev").oninput = () => {
+      $("evv").textContent = $("ev").value + "%";
+      draw();
+    };
+    $("reroll").onclick = () => {
+      seeds = seeds.map((r) => r.map(() => Math.random()));
+      draw();
+    };
+    $("original").onclick = () => {
+      $("ev").value = 0;
+      $("ev").oninput();
+    };
+    $("commit").onclick = () => {
+      pattern = pattern.map((row, r) => row.map((v, c) => v || extra(r, c)));
+      $("original").click();
+    };
+    Object.keys(kits).forEach((n) => $("kit").add(new Option(n, n)));
+    names.forEach((n) => $("preview").add(new Option(n, n)));
+    $("kit").onchange = () => {
+      sounds = kits[$("kit").value].slice(0, 4);
+      draw();
+    };
+    $("audition").onclick = () => hit($("preview").value);
+    let slots = {},
+      chain = [],
+      chainOn = false,
+      chainPos = -1;
+    const clone = (x) => JSON.parse(JSON.stringify(x));
+    const snapshot = () => clone({ pattern, sounds, mute });
+    function recall(s) {
+      pattern = clone(s.pattern);
+      sounds = clone(s.sounds);
+      mute = clone(s.mute);
+      draw();
+    }
+    for (let i = 0; i < 16; i++) {
+      let n = String.fromCharCode(65 + i);
+      $("slot").add(new Option(n, n));
+    }
+    function chainDraw() {
+      $("chainlist").replaceChildren();
+      chain.forEach((n, i) => {
+        let item = document.createElement("span");
+        item.className = "chainitem" + (i === chainPos && chainOn ? " active" : "");
+        let b = document.createElement("button");
+        b.textContent = n;
+        b.onclick = () => {
+          if (slots[n]) recall(slots[n]);
+        };
+        let del = document.createElement("button");
+        del.textContent = "×";
+        del.onclick = () => {
+          chain.splice(i, 1);
+          chainPos = -1;
+          chainDraw();
+        };
+        item.append(b, del);
+        $("chainlist").append(item);
+      });
+    }
+    $("storeSlot").onclick = () => {
+      slots[$("slot").value] = snapshot();
+      $("status").textContent = "STORED " + $("slot").value;
+    };
+    $("recallSlot").onclick = () => {
+      let s = slots[$("slot").value];
+      if (s) recall(s);
+    };
+    $("addSlot").onclick = () => {
+      let n = $("slot").value;
+      if (!slots[n]) slots[n] = snapshot();
+      chain.push(n);
+      chainDraw();
+    };
+    $("chainPlay").onclick = () => {
+      chainOn = !chainOn;
+      chainPos = -1;
+      $("chainPlay").textContent = chainOn ? "CHAIN ON" : "CHAIN OFF";
+      $("chainPlay").classList.toggle("on", chainOn);
+      chainDraw();
+    };
+    function advanceChain() {
+      if (!chain.length) return;
+      chainPos = (chainPos + 1) % chain.length;
+      recall(slots[chain[chainPos]]);
+      chainDraw();
+    }
+    $("clearChain").onclick = () => {
+      chain = [];
+      chainPos = -1;
+      chainDraw();
+    };
+    $("saveProject").onclick = () => {
+      try {
+        localStorage.setItem(
+          "nxtsndDrumProject",
+          JSON.stringify({
+            slots,
+            chain,
+            current: snapshot(),
+            bpm: $("bpm").value,
+            ev: $("ev").value,
+            seeds,
+          }),
+        );
+        $("status").textContent = "PROJECT SAVED";
+      } catch (e) {
+        $("status").textContent = "SAVE FAILED";
+      }
+    };
+    $("loadProject").onclick = () => {
+      try {
+        let p = JSON.parse(localStorage.getItem("nxtsndDrumProject"));
+        if (!p) return;
+        slots = p.slots;
+        chain = p.chain;
+        seeds = p.seeds;
+        $("ev").value = p.ev;
+        $("bpm").value = p.bpm;
+        $("bpm").oninput();
+        recall(p.current);
+        $("ev").oninput();
+        chainPos = -1;
+        chainDraw();
+      } catch (e) {
+        $("status").textContent = "LOAD FAILED";
+      }
+    };
+    load();</script
+  ><script>
+    (() => {
+      const play = document.getElementById("play"),
+        bar = play.parentElement;
+      bar.classList.add("transport");
+      const b = document.createElement("button");
+      b.className = "expand";
+      b.type = "button";
+      b.textContent = "EXPAND ▾";
+      b.setAttribute("aria-expanded", "false");
+      bar.append(b);
+      document.body.classList.add("minimal");
+      b.onclick = () => {
+        const m = document.body.classList.toggle("minimal");
+        b.textContent = m ? "EXPAND ▾" : "MINIMAL ▴";
+        b.setAttribute("aria-expanded", String(!m));
+      };
+    })();</script
+  ><script>
+    (() => {
+      const controls = [];
+      function enhance(s) {
+        if (s.closest(".range-wrap") || !s.parentElement || s.closest("#grid")) return;
+        const label = s.closest("label");
+        if (label) label.classList.add("range-label");
+        const w = document.createElement("span");
+        w.className = "range-wrap";
+        s.before(w);
+        w.append(s);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "range-dial";
+        b.setAttribute("role", "slider");
+        b.setAttribute(
+          "aria-label",
+          s.getAttribute("aria-label") || label?.textContent.trim() || s.id || "Value",
+        );
+        const automation = s.closest("#autoGrid,#auto2Grid");
+        const v = automation ? w.parentElement.lastElementChild : document.createElement("span");
+        v.classList.add("range-value");
+        w.append(b);
+        if (!automation) w.append(v);
+        const min = () => Number(s.min || 0),
+          max = () => Number(s.max || 100),
+          step = () => Number(s.step) || 1;
+        function sync() {
+          b.disabled = s.disabled;
+          b.style.transform =
+            "rotate(" + (((Number(s.value) - min()) / (max() - min())) * 270 - 135) + "deg)";
+          v.textContent = Number(s.value).toFixed(
+            step() < 1 ? Math.min(3, (String(step()).split(".")[1] || "").length) : 0,
+          );
+          b.setAttribute("aria-valuemin", min());
+          b.setAttribute("aria-valuemax", max());
+          b.setAttribute("aria-valuenow", s.value);
+        }
+        function set(x) {
+          if (s.disabled) return;
+          s.value = Math.max(min(), Math.min(max(), x));
+          s.dispatchEvent(new Event("input", { bubbles: true }));
+          sync();
+        }
+        b.onpointerdown = (e) => {
+          if (s.disabled) return;
+          s.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+          b.setPointerCapture(e.pointerId);
+          const y = e.clientY,
+            x = Number(s.value);
+          b.onpointermove = (m) => set(x + ((y - m.clientY) * (max() - min())) / 100);
+          b.onpointerup = b.onpointercancel = () => {
+            b.onpointermove = null;
+            s.dispatchEvent(new Event("change", { bubbles: true }));
+          };
+        };
+        b.onkeydown = (e) => {
+          if (["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"].includes(e.key)) {
+            e.preventDefault();
+            set(Number(s.value) + (["ArrowUp", "ArrowRight"].includes(e.key) ? step() : -step()));
+            s.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        };
+        s.addEventListener("input", sync);
+        sync();
+        controls.push({ s, sync });
+      }
+      function scan() {
+        document.querySelectorAll("input[type=range]").forEach(enhance);
+      }
+      scan();
+      new MutationObserver(() => scan()).observe(document.body, { childList: true, subtree: true });
+      setInterval(() => {
+        for (let i = controls.length - 1; i >= 0; i--) {
+          if (!controls[i].s.isConnected) controls.splice(i, 1);
+          else controls[i].sync();
+        }
+      }, 250);
+    })();</script
+  ><script>
+    (() => {
+      const p = document.getElementById("play"),
+        s = document.getElementById("stop");
+      const start = p.onclick;
+      function sync() {
+        const on = p.classList.contains("on");
+        p.textContent = on ? "■ STOP" : "▶ PLAY";
+        p.setAttribute("aria-pressed", String(on));
+      }
+      p.onclick = function (e) {
+        if (p.classList.contains("on")) return s.click();
+        return start.call(this, e);
+      };
+      new MutationObserver(sync).observe(p, { attributes: true, attributeFilter: ["class"] });
+      sync();
+    })();
+  </script></html
+>
