@@ -95,7 +95,11 @@ Eine Änderung an ANALOG darf nicht dazu führen, dass DRUM oder das gesamte Stu
 
 Funktionierende Komponenten werden geschützt und vor größeren Änderungen gesichert.
 
-### Grundregel: EXPAND und MINIMAL
+### Visuelle Richtlinien – visueller Minimalismus
+
+Diese Grundregeln gelten für alle Komponenten und für jedes nächste Instrument. Wer an NXTSND arbeitet, liest sie zuerst und passt neue und bestehende Komponenten daran an.
+
+#### EXPAND und MINIMAL
 
 Jede Komponente hat eine sichtbare Taste EXPAND zum Vergrößern und eine sichtbare Taste MINIMAL zum Verkleinern, oder eine Taste, die klar zwischen beiden wechselt. Das gilt für Studio, Drum, Analog, Themes und für jede nächste Komponente.
 
@@ -107,6 +111,14 @@ Jede Komponente hat eine sichtbare Taste EXPAND zum Vergrößern und eine sichtb
 - Keine inneren Scrollbalken. Eine Komponente in Expand-Ansicht nimmt ihre volle Länge im Studio ein. Gescrollt wird nur auf der äußeren Studio-Ebene, mit einem einzigen Scrollbalken.
 - Keine horizontalen Scrollbalken. Das Step-Grid zeigt immer alle 16 Steps vollständig, auch auf schmalem Bildschirm. Das Grid passt sich der Breite an, statt seitlich zu scrollen.
 - Das Grid wird auf die volle verfügbare Breite ausgestreckt, damit es genug Platz hat. Links und rechts bleibt so wenig leerer Platz wie möglich. Die linksseitige Zuordnung (Beschriftungen) steht in einer geraden Linie, und linker und rechter Rand des Grids sind sauber ausgerichtet.
+
+#### Visuelle Synchronität
+
+Alle Komponenten teilen ein gemeinsames Raster. Die Step-Spalten sind in Drum, Analog und den Studio-Tracks gleich breit und stehen genau übereinander: Step 1 über Step 1, Step 2 über Step 2, bis Step 16. Die Kacheln im Grid sind in beiden Instrumenten gleich breit, Beschriftung links und Abstände sind überall gleich. Die Höhe der Zeilen darf sich unterscheiden. So ist die Synchronität nicht nur hörbar, sondern auch sichtbar: Der Laufbalken geht wie eine gerade Linie durch alle Instrumente.
+
+#### Eine Zeile
+
+Die obere Leiste im Studio bleibt in einer Zeile, solange Platz ist. Die Instrumente stehen direkt rechts neben NXTSND, andere Komponenten folgen rechts. Leere Channels werden nicht angezeigt und nehmen keinen Platz ein; sie erscheinen erst, wenn ein Instrument hineinkommt. Erst wenn kein Platz mehr ist, bricht die Leiste in eine zweite Zeile um.
 
 ## 7. GitHub und Online-Tests
 
