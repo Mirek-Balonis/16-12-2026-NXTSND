@@ -891,12 +891,12 @@
   ><main
     ><h1>NXTSND STUDIO</h1><small>MODULAR MIXING CONSOLE / 4 MINI TRACKS</small
     ><header
-      ><strong>NXTSND</strong><div class="bar" id="tabs"></div><button id="enable">AUDIO ON</button
+      ><strong>NXTSND</strong><div class="bar" id="tabs"></div><button id="enable" title="Audio an" aria-label="Audio an">♪</button
       ><select id="theme" aria-label="Theme"
         ><option>CLASSIC</option
         ><option>STUDIO</option></select
-      ><label
-        >BPM
+      ><label title="Tempo (BPM)"
+        >♩
         <input
           id="masterBpm"
           type="number"
@@ -904,9 +904,9 @@
           max="190"
           value="120"
           style="width: 58px" /></label
-      ><button id="playAll">PLAY ALL</button><button id="stop">STOP ALL</button
-      ><button id="save">Mixer speichern</button><button id="restore">Mixer laden</button
-      ><button id="expandMixer" class="expand" aria-expanded="false">EXPAND ▾</button
+      ><button id="playAll" title="Play / Stop">▶</button><button id="stop">STOP ALL</button
+      ><button id="save" title="Mixer speichern">SAVE</button><button id="restore" title="Mixer laden">LOAD</button
+      ><button id="expandMixer" class="expand" aria-expanded="false" title="EXPAND">▾</button
       ><span id="status" hidden>Audio aktivieren, dann Instrument wählen.</span></header
     ><div id="desk" hidden
       ><div class="mixer" id="mixer"></div
@@ -1192,7 +1192,8 @@
     for (let i = 0; i < 2; i++) {
       let c = channels[i];
       c.frame.src = c.sel.value + "?channel=" + i;
-      c.tab.textContent = c.sel.value.replace(".html", "").toUpperCase();
+      c.tab.textContent = c.sel.value.charAt(0).toUpperCase();
+      c.tab.title = c.sel.value.replace(".html", "").toUpperCase();
     }
     show(0);
     $("playAll").onclick = () => window.nxtMasterPlay();
@@ -1345,7 +1346,8 @@
       $("expandMixer").onclick = () => {
         const h = ($("desk").hidden = !$("desk").hidden);
         $("save").hidden = $("restore").hidden = h;
-        $("expandMixer").textContent = h ? "EXPAND ▾" : "MINIMAL ▴";
+        $("expandMixer").textContent = h ? "▾" : "▴";
+        $("expandMixer").title = h ? "EXPAND" : "MINIMAL";
         $("expandMixer").setAttribute("aria-expanded", String(!h));
       };
       mode();
@@ -1402,12 +1404,13 @@
           c.tab.hidden = c.el.hidden = !active;
           if (active) {
             n++;
-            c.tab.textContent = c.sel.value.replace(".html", "").toUpperCase();
+            c.tab.textContent = c.sel.value.charAt(0).toUpperCase();
+            c.tab.title = c.sel.value.replace(".html", "").toUpperCase();
           }
         });
         $("mixer").style.setProperty("--occupied", Math.max(1, n));
         add.replaceChildren(
-          new Option("+ Instrument", ""),
+          new Option("+", ""),
           ...files.map((f) => new Option(f.replace(".html", ""), f)),
         );
         add.hidden = n === channels.length;
@@ -1438,7 +1441,8 @@
       const start = p.onclick;
       function sync() {
         const on = p.classList.contains("on");
-        p.textContent = on ? "■ STOP" : "▶ PLAY";
+        p.textContent = on ? "■" : "▶";
+        p.title = on ? "Stop" : "Play";
         p.setAttribute("aria-pressed", String(on));
       }
       p.onclick = function (e) {
@@ -1455,6 +1459,8 @@
     //   Allein geöffnet behalten Drum und Analog ihre Tasten wie bisher.
     // - EXPAND oben öffnet Mixer und Instrument zusammen, MINIMAL schließt beides.
     // - Die obere Leiste bleibt beim Scrollen oben sichtbar.
+    // - Kompakte Leiste mit Symbolen: D/A = Instrumente, ♪ = Audio an, C/S = Design,
+    //   ♩ = Tempo, ▶/■ = Play/Stop, + = Instrument, ▾/▴ = EXPAND/MINIMAL. Volle Namen als Tooltip.
     (() => {
       const css = `
         .transport > #play, .transport > #stop, .transport > .expand { display: none !important; }
@@ -1485,6 +1491,49 @@
         c.frame.addEventListener("load", () => syncFrame(c));
         syncFrame(c);
       });
+      // Design-Umschalter als eine Taste: C = CLASSIC, S = STUDIO
+      const sel = $("theme");
+      const tb = document.createElement("button");
+      tb.id = "themeToggle";
+      const label = () => {
+        tb.textContent = sel.value.charAt(0);
+        tb.title = "Design: " + sel.value + " (klicken zum Wechseln)";
+      };
+      tb.onclick = () => {
+        sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
+        sel.dispatchEvent(new Event("change"));
+        label();
+      };
+      sel.after(tb);
+      sel.hidden = true;
+      label();
+      $("addInstrument").title = "Instrument hinzufügen";
+      // Einheitliche Tasten oben: 30 px hoch, mindestens 30 px breit
+      const ui = document.createElement("style");
+      ui.textContent = `
+        html body main > header { flex-wrap: wrap !important; }
+        html body main > header > button, html body main > header #tabs button,
+        html body main > header > select, html body main > header > label {
+          height: 30px !important; min-width: 30px !important; padding: 0 6px !important; margin: 0 !important; }
+        html body main > header > label { display: inline-flex !important; align-items: center; gap: 2px; font-size: 14px; padding: 0 2px !important; }
+        html body main > header > label input { width: 40px !important; height: 30px; padding: 0 !important;
+          background: #333; color: #eee; border: 1px solid #777; border-radius: 4px; text-align: center; }
+        html body main > header > #addInstrument { width: 30px !important; padding: 0 !important;
+          appearance: none; -webkit-appearance: none; text-align: center; text-align-last: center; }
+        @media (max-width: 480px) {
+          html body main > header > button, html body main > header #tabs button,
+          html body main > header > select { min-width: 28px !important; padding: 0 4px !important; }
+          html body main > header > #addInstrument { width: 28px !important; }
+          html body main > header > strong { font-size: 11px !important; }
+        }
+        html body main > header > #theme { display: none !important; }
+        html body main > header #enable.on, html body main > header #themeToggle { font-weight: bold; }`;
+      document.head.append(ui);
+      const en = $("enable"), enClick = en.onclick;
+      en.onclick = function (e) {
+        enClick.call(this, e);
+        en.classList.add("on");
+      };
       const bar = document.querySelector("main > header");
       Object.assign(bar.style, {
         position: "sticky",
