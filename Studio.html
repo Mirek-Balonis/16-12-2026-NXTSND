@@ -1647,5 +1647,62 @@
       new ResizeObserver(soon).observe(bar);
       layout();
     })();
+  </script><script>
+    // Kompakter Mixer (Claude, 16.12.2026) – erster Schritt "stückweise minimalisieren":
+    // - Kanal: oben Instrument-Auswahl + M (Mute) + S (Solo) in einer Zeile, darunter die 4 Regler.
+    // - Kurze Regler-Namen, voller Name als Info beim Darüberfahren:
+    //   PAN, DLY = Delay Send, REV = Reverb Send, VOL = Level;
+    //   Master: TIME, FDBK, DLY, REV, THR, RATIO, OUT.
+    // - Kanäle stehen auch auf dem Handy nebeneinander, Master/FX darunter in einer Zeile.
+    // Regler, Werte und Klang bleiben unverändert.
+    (() => {
+      const short = {
+        "DELAY SEND": "DLY", "REVERB SEND": "REV", LEVEL: "VOL",
+        "DELAY TIME": "TIME", FEEDBACK: "FDBK", "DELAY RETURN": "DLY", "REVERB RETURN": "REV",
+        "COMP THRESHOLD": "THR", "COMP RATIO": "RATIO", "MASTER LEVEL": "OUT",
+      };
+      document.querySelectorAll("#desk label").forEach((l) => {
+        const t = l.firstChild;
+        if (t?.nodeType !== 3) return;
+        const full = t.textContent.trim();
+        l.title = full;
+        if (short[full]) t.textContent = short[full];
+      });
+      document.querySelectorAll("#mixer .strip").forEach((s) => {
+        const [m, so] = s.querySelectorAll(":scope > button");
+        if (m) Object.assign(m, { textContent: "M", title: "Mute" });
+        if (so) Object.assign(so, { textContent: "S", title: "Solo" });
+        const sel = s.querySelector("select");
+        sel.title = "Instrument in diesem Kanal";
+        const names = () =>
+          [...sel.options].forEach((o) => (o.textContent = o.value ? o.value.replace(".html", "").toUpperCase() : "—"));
+        names();
+        sel.addEventListener("focus", names);
+      });
+      const ms = document.querySelector("#master > strong");
+      if (ms) ms.textContent = "MASTER";
+      const st = document.createElement("style");
+      st.textContent = `
+        html body main #desk { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
+        @media (min-width: 801px) {
+          html body main #desk { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important; }
+        }
+        html body main #desk .mixer { display: grid !important; gap: 4px !important; overflow: visible !important;
+          grid-template-columns: repeat(var(--occupied, 2), minmax(0, 1fr)) !important; }
+        html body main #desk .strip { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+          gap: 2px 4px !important; padding: 4px !important; align-items: start; }
+        html body main #desk .strip[hidden] { display: none !important; }
+        html body main #desk .strip > strong { display: none !important; }
+        html body main #desk .strip > select { grid-column: span 2; width: 100% !important; height: 30px; margin: 0 !important; }
+        html body main #desk .strip > button { grid-column: span 1 !important; width: 100% !important; height: 30px; padding: 0 !important; margin: 0 !important; min-width: 0; }
+        html body main #desk .strip > .meter { grid-column: 1 / -1; order: 9; height: 3px !important; margin: 0 !important; }
+        html body main #desk .strip > label { order: 10; width: auto !important; margin: 0 !important; }
+        html body main #desk .master { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+          gap: 2px !important; padding: 4px !important; margin: 0 !important; align-content: start; }
+        html body main #desk .master > strong { grid-column: 1 / -1; font-size: 11px; letter-spacing: 1px; }
+        html body main #desk .master > label { width: auto !important; margin: 0 !important; min-width: 0; }
+        html body main #desk label { font-size: 9px !important; white-space: nowrap; gap: 2px !important; }`;
+      document.head.append(st);
+    })();
   </script></html
 >
