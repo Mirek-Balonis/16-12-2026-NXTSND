@@ -153,7 +153,24 @@ Diese Möglichkeiten sind keine Aufgaben der aktuellen Entwicklungsphase.
 
 ## 11. Aktueller Entwicklungsstand
 
-Studio.html, Drum.html, Analog.html und Themes.html sind bereits im GitHub-Repo. Die ursprünglichen Instrumente sollen möglichst unverändert erhalten bleiben. Browser- und Soundtest stehen noch aus.
+**Erste Etappe erreicht (16.12.2026).**
+
+Die Struktur ist klar und eindeutig: vier HTML-Dateien, zwei eigenständige Instrumente, zwei Themes, ein Studio.
+
+Erreicht:
+- Studio.html, Drum.html, Analog.html und Themes.html sind im GitHub-Repo.
+- GitHub Pages ist aktiv: https://mirek-balonis.github.io/16-12-2026-NXTSND/Studio.html
+- Drum und Analog funktionieren eigenständig und gemeinsam im Studio.
+- Browser-Test durch Helga am 16.12.2026: AUDIO ON, PLAY ALL, laufende Playheads, Steps setzen, Pattern laden, Mixer/FX und Designwechsel CLASSIC/STUDIO im Studio funktionieren. Audio startet, ohne Fehlermeldung.
+- README.md und AGENTS.md beschreiben Projekt, Regeln und Team. Helga ist erste Projektpartnerin und Koordination, ChatGPT technischer KI-Partner.
+
+Noch offen, in dieser Reihenfolge:
+1. Synchronität im Studio: ein gemeinsames Master-BPM und ein gemeinsamer Transport für Drum und Analog. Hörtest durch Mirek.
+2. Alle 16 Steps immer vollständig sichtbar, auch auf schmalem Bildschirm.
+3. Themes.html als echte kleine Design-Vorschau.
+4. Kleine Startseite index.html.
+
+Aktuelle Arbeitsrichtung: technische Präzision und Minimalismus. Virtuelle Komponenten sind ein späterer Schritt.
 
 ## 12. Erstes Entwicklungsziel
 
