@@ -1464,7 +1464,9 @@
     (() => {
       const css = `
         .transport > #play, .transport > #stop, .transport > .expand { display: none !important; }
-        body.minimal .transport { display: none !important; }`;
+        body.minimal .transport { display: none !important; }
+        /* 4 px Versatz: auch in MINIMAL ohne seitlichen Innenabstand, wie in EXPAND */
+        html body.minimal main { padding-left: 0 !important; padding-right: 0 !important; }`;
       const top = $("expandMixer");
       const expanded = () => !$("desk").hidden;
       function syncFrame(c) {
@@ -1565,6 +1567,85 @@
         zIndex: "10",
         background: getComputedStyle(document.querySelector("main")).backgroundColor,
       });
+    })();
+  </script><script>
+    // Obere Leiste im Noten-Raster (Claude, 16.12.2026):
+    // Die Leiste nutzt dieselben 17 Spalten und 2 px Abstand wie das Step-Grid.
+    // Jede Taste ist so groß wie ein Noten-Button (1 Spalte, 30 px hoch), rechtsbündig.
+    // Ist eine Spalte zu schmal (z. B. Handy), nimmt jede Taste 2 Spalten.
+    // NXTSND steht links, das Tempo-Feld nimmt immer doppelt so viel Platz wie eine Taste.
+    // Leiste, Studio-Tracks (D/A/E/E) und Noten-Raster haben dieselben Kanten (vorher 4 px Versatz).
+    (() => {
+      const bar = document.querySelector("main > header");
+      const COLS = 17, GAP = 2, MIN = 28;
+      const st = document.createElement("style");
+      st.textContent = `
+        html body main > header { display: grid !important; grid-template-columns: repeat(${COLS}, minmax(0, 1fr)) !important;
+          gap: ${GAP}px !important; margin-inline: 0 !important; align-items: center; }
+        html body main > header > button, html body main > header #tabs button,
+        html body main > header > select, html body main > header > label {
+          width: 100% !important; min-width: 0 !important; height: 30px !important; margin: 0 !important; }
+        html body main > header > label input { width: 100% !important; min-width: 0; }
+        html body main > header > #addInstrument { width: 100% !important; }
+        html body main > header > strong { overflow: hidden; white-space: nowrap; }
+`;
+      document.head.append(st);
+      const visible = (e) => e.offsetParent !== null && getComputedStyle(e).display !== "none";
+      function layout() {
+        const items = [...bar.querySelectorAll(":scope > *, #tabs > *")].filter(
+          (e) => e.id !== "tabs" && e.id !== "status" && e.tagName !== "STRONG" && visible(e),
+        );
+        const logo = bar.querySelector(":scope > strong");
+        const cell = (bar.clientWidth - GAP * (COLS - 1)) / COLS;
+        const unit = cell >= MIN ? 1 : 2;
+        const range = document.createRange();
+        range.selectNodeContents(logo);
+        const logoW = range.getBoundingClientRect().width + 4;
+        const logoSpan = Math.min(COLS, Math.ceil((logoW + GAP) / (cell + GAP)));
+        // Tasten der Reihe nach in Zeilen packen, jede Zeile rechtsbündig
+        const rows = [[]];
+        let free = COLS - logoSpan;
+        for (const e of items) {
+          const span = e.tagName === "LABEL" ? unit * 2 : unit;
+          if (span > free) {
+            rows.push([]);
+            free = COLS;
+          }
+          rows[rows.length - 1].push([e, span]);
+          free -= span;
+        }
+        logo.style.gridColumn = `1 / span ${logoSpan}`;
+        logo.style.gridRow = "1";
+        rows.forEach((row, r) => {
+          let end = COLS + 1;
+          for (let k = row.length - 1; k >= 0; k--) {
+            const [e, span] = row[k];
+            e.style.gridColumn = `${end - span} / span ${span}`;
+            e.style.gridRow = String(r + 1);
+            end -= span;
+          }
+        });
+        const status = $("status");
+        status.style.gridColumn = "1 / -1";
+        status.style.gridRow = String(rows.length + 1);
+      }
+      let queued = false;
+      const soon = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          layout();
+        });
+      };
+      new MutationObserver(soon).observe(bar, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["hidden", "class"],
+      });
+      new ResizeObserver(soon).observe(bar);
+      layout();
     })();
   </script></html
 >
