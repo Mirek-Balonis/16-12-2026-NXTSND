@@ -122,7 +122,7 @@ Die obere Leiste im Studio bleibt in einer Zeile, solange Platz ist. Die Instrum
 
 #### Holzrahmen und eine Masse
 
-NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Außen gibt es einen etwas dickeren Holzrahmen, in CLASSIC und in STUDIO gleich, mit starken Holzseiten links und rechts wie bei einem alten Synthesizer; oben und unten schmaler. Die Instrumente haben keinen eigenen Rahmen und keine eigene Farbe. Sie sind farblich in das Innere eingepasst, ohne sichtbaren Sprung. Studiomodul und Instrumente wirken als eine Masse. Nur der äußere Rahmen ist aus Holz.
+NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprüngliche Holzrahmen vom Analog ist einfach schön und wird auf das Gehäuse vom Studio übertragen, in CLASSIC und in STUDIO gleich. Wenn Analog im Studio drinnen ist, hat Analog natürlich keinen eigenen Rahmen und keine eigene Farbe. Die Instrumente sind farblich in das Innere eingepasst, ohne sichtbaren Sprung. Studiomodul und Instrumente wirken als eine Masse. Nur der äußere Rahmen ist aus Holz.
 
 ## 7. GitHub und Online-Tests
 
