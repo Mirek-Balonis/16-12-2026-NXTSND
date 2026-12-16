@@ -1460,7 +1460,7 @@
     // - EXPAND oben öffnet Mixer und Instrument zusammen, MINIMAL schließt beides.
     // - Die obere Leiste bleibt beim Scrollen oben sichtbar.
     // - Kompakte Leiste mit Symbolen: D/A = Instrumente, ♪ = Audio an, C/S = Design,
-    //   ♩ = Tempo, ▶/■ = Play/Stop, + = Instrument, ▾/▴ = EXPAND/MINIMAL. Volle Namen als Tooltip.
+    //   ♩ = Tempo, ▶/■ = Play/Stop, + = Instrument, ▾/▴ = EXPAND/MINIMAL, ⛶ = Vollbild. Volle Namen als Tooltip.
     (() => {
       const css = `
         .transport > #play, .transport > #stop, .transport > .expand { display: none !important; }
@@ -1508,6 +1508,27 @@
       sel.hidden = true;
       label();
       $("addInstrument").title = "Instrument hinzufügen";
+      // Vollbild-Taste ⛶ (nur wenn der Browser Vollbild kann; iPhone-Safari z. B. nicht)
+      const root = document.documentElement;
+      const canFull = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+      if (canFull) {
+        const fs = document.createElement("button");
+        fs.id = "fullscreen";
+        const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+        const fsLabel = () => {
+          fs.textContent = isFull() ? "✕" : "⛶";
+          fs.title = isFull() ? "Vollbild beenden" : "Vollbild";
+          fs.setAttribute("aria-label", fs.title);
+        };
+        fs.onclick = () => {
+          if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+          else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+        };
+        document.addEventListener("fullscreenchange", fsLabel);
+        document.addEventListener("webkitfullscreenchange", fsLabel);
+        top.after(fs);
+        fsLabel();
+      }
       // Einheitliche Tasten oben: 30 px hoch, mindestens 30 px breit
       const ui = document.createElement("style");
       ui.textContent = `
@@ -1522,9 +1543,12 @@
           appearance: none; -webkit-appearance: none; text-align: center; text-align-last: center; }
         @media (max-width: 480px) {
           html body main > header > button, html body main > header #tabs button,
-          html body main > header > select { min-width: 28px !important; padding: 0 4px !important; }
-          html body main > header > #addInstrument { width: 28px !important; }
+          html body main > header > select { min-width: 27px !important; padding: 0 3px !important; }
+          html body main > header > #addInstrument { width: 27px !important; }
           html body main > header > strong { font-size: 11px !important; }
+          html body main > header { margin-inline: 0 !important; }
+          html body main > header > label { font-size: 0 !important; padding: 0 !important; }
+          html body main > header > label input { width: 36px !important; font-size: 13px; }
         }
         html body main > header > #theme { display: none !important; }
         html body main > header #enable.on, html body main > header #themeToggle { font-weight: bold; }`;
