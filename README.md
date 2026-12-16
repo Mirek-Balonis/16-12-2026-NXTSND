@@ -81,7 +81,7 @@ Die Studio-Bedienelemente und Audio-Routings werden schrittweise praktisch getes
 
 ### Grundregel für den Designwechsel
 
-Der warme CLASSIC-Farbton gilt verbindlich auch in STUDIO und Themes.html. Kein kaltes Grau oder Blau als alternatives Farbschema; STUDIO darf nicht als „Matte grey / neutral“ bezeichnet werden. Der Farbton verändert sich beim Wechsel zwischen CLASSIC und STUDIO nicht. Es bleibt der warme, angenehme CLASSIC-Farbton. Der Wechsel auf STUDIO verändert nur die Anordnung: Es kommen zusätzlich die horizontalen Tracks hinzu (Drum, Analog, Empty, Empty).
+Der warme CLASSIC-Farbton gilt verbindlich auch in STUDIO und Themes.html. Kein kaltes Grau oder Blau als alternatives Farbschema; STUDIO darf nicht als „Matte grey / neutral“ bezeichnet werden. Der warme CLASSIC-Farbton gilt zwingend auch in STUDIO. Kaltes Grau oder Blau als alternative Gehäusefarbe ist ausgeschlossen. Auch Themes.html darf STUDIO nicht als „Matte grey / neutral“ bezeichnen. Der Farbton verändert sich beim Wechsel zwischen CLASSIC und STUDIO nicht. Es bleibt der warme, angenehme CLASSIC-Farbton. Der Wechsel auf STUDIO verändert nur die Anordnung: Es kommen zusätzlich die horizontalen Tracks hinzu (Drum, Analog, Empty, Empty).
 
 Die vorhandenen Instrumentenregler und ihre Anordnung bleiben erhalten.
 
@@ -232,7 +232,7 @@ Erreicht:
 
 Die letzten visuellen Änderungen sind in Studio.html, Drum.html, Analog.html und Themes.html auf GitHub gespeichert. Mirek hat die runden Regler visuell bestätigt. Die neue Automation mit Schiebereglern und die vollständige Bedienung sind noch nicht abschließend getestet. Die Audio-Engines und die bestätigte Master-Clock wurden bei diesen visuellen Arbeiten nicht umgebaut.
 
-Nächste Schritte: Funktionstest abschließen, danach Schritt 4 und 5 vervollständigen und anschließend eine kleine Startseite index.html erstellen. Keine weiteren Architekturänderungen ohne Abstimmung.
+Helgas erneuter Test bestätigt EXPAND/MINIMAL in beide Richtungen, 17 Spalten, alle 16 Steps sichtbar, keine inneren oder horizontalen Scrollbalken und silberne Drehregler. Die musikalische Synchronität ist bestätigt. Noch offen: identischer warmer Farbton, gemeinsamer originaler Holzrahmen, einzeilige Bedienleiste ohne leere Mixerkanäle und exakt ausgerichtete Step-Spalten. Diese vier Regeln werden nacheinander umgesetzt und getestet. Danach folgen Themes-Vorschau und index.html. Keine weiteren Architekturänderungen ohne Abstimmung.
 
 Aktuelle Arbeitsrichtung: technische Präzision und Minimalismus. Virtuelle Komponenten sind ein späterer Schritt.
 
