@@ -81,7 +81,7 @@ Die Studio-Bedienelemente und Audio-Routings werden schrittweise praktisch getes
 
 ### Grundregel für den Designwechsel
 
-Der Farbton verändert sich beim Wechsel zwischen CLASSIC und STUDIO nicht. Es bleibt der warme, angenehme CLASSIC-Farbton. Der Wechsel auf STUDIO verändert nur die Anordnung: Es kommen zusätzlich die horizontalen Tracks hinzu (Drum, Analog, Empty, Empty).
+Der warme CLASSIC-Farbton gilt verbindlich auch in STUDIO und Themes.html. Kein kaltes Grau oder Blau als alternatives Farbschema; STUDIO darf nicht als „Matte grey / neutral“ bezeichnet werden. Der Farbton verändert sich beim Wechsel zwischen CLASSIC und STUDIO nicht. Es bleibt der warme, angenehme CLASSIC-Farbton. Der Wechsel auf STUDIO verändert nur die Anordnung: Es kommen zusätzlich die horizontalen Tracks hinzu (Drum, Analog, Empty, Empty).
 
 Die vorhandenen Instrumentenregler und ihre Anordnung bleiben erhalten.
 
@@ -115,7 +115,7 @@ Jede Komponente hat eine sichtbare Taste EXPAND zum Vergrößern und eine sichtb
 #### Visuelle Synchronität und gemeinsames Raster
 
 - 17 gleich breite Spalten: eine Beschriftungszelle und 16 Step-Zellen. Die Beschriftungszelle ist genauso breit wie ein Step.
-- Studio-Tracks, Drum-Pads und Analog-Notenraster verwenden dieselbe Zeilenhöhe von 30 px und einen Rasterabstand von 2 px. Step 1 steht über Step 1 bis Step 16; die linke und rechte Rasterkante sollen übereinstimmen.
+- Studio-Tracks, Drum-Pads und Analog-Notenraster verwenden dieselbe Zeilenhöhe von 30 px und einen Rasterabstand von 2 px. Step 1 steht über Step 1 bis Step 16; die linke und rechte Rasterkante müssen exakt übereinstimmen. Alle Step-Spalten beginnen an exakt derselben Position und sind gleich breit; kein Versatz.
 - Kurze Beschriftungen sparen Platz: D = DRUM, A = ANALOG, E = EMPTY; K = Kick, S = Snare, C = Closed Hat, O = Open Hat. Analog zeigt kompakte Notennamen, z. B. C statt C4. Vollständige Bezeichnungen und vorhandene Auswahlmöglichkeiten bleiben zugänglich.
 - Die visuelle Ausrichtung des Playheads ist ein Ziel; die bestätigte musikalische Master-Clock-Synchronität darf dafür nicht umgebaut werden. Das Studio-Track-Raster ist derzeit eine Übersicht, keine Arrangement-Engine.
 - Alle 16 Steps bleiben sichtbar; die Breite passt sich dem Bildschirm an. Exakte Ausrichtung und mobile Bedienbarkeit werden praktisch geprüft.
@@ -125,7 +125,7 @@ Jede Komponente hat eine sichtbare Taste EXPAND zum Vergrößern und eine sichtb
 - Normale Tasten bleiben rechteckig mit leicht gerundeten Ecken, 30 px Höhe, kompakter Schrift und einheitlichen Abständen.
 - Kurze Tasten orientieren sich an einer Rasterzelle, längere an zwei oder mehreren Rasterzellen. Die oberen und unteren Bedienleisten folgen demselben Raster.
 - Keine unnötigen Leerflächen. OSC, FILTER, AMP, ADSR, FX und Mixer werden kompakt angeordnet; möglichst viele Regler stehen nebeneinander, ohne die Bedienbarkeit zu beeinträchtigen.
-- Die obere Studio-Leiste bleibt möglichst einzeilig; Instrumente stehen direkt neben NXTSND, weitere Bedienelemente folgen. Umbruch erst bei Platzmangel. Leere Kanäle belegen in der oberen Instrumentenleiste möglichst keinen Platz; im vierzeiligen Studio-Track-Raster bleiben die beiden freien Spuren als E sichtbar.
+- Die obere Studio-Leiste bleibt in einer Zeile, solange Platz ist. Instrumente stehen direkt rechts neben NXTSND, weitere Bedienelemente folgen rechts. Umbruch erst bei Platzmangel. Leere Kanäle werden weder in der oberen Leiste noch im Mixer angezeigt und nehmen dort keinen Platz ein. Nur in der horizontalen STUDIO-Track-Übersicht bleiben die freien Spuren als E sichtbar.
 
 #### Verbindlicher Drehregler-Standard
 
@@ -148,7 +148,7 @@ AUTO 1 und AUTO 2 verwenden für die eigentliche Automationskurve kompakte verti
 
 #### Holzrahmen und eine Masse
 
-NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprüngliche Holzrahmen vom Analog ist einfach schön und wird auf das Gehäuse vom Studio übertragen, in CLASSIC und in STUDIO gleich. Wenn Analog im Studio drinnen ist, hat Analog natürlich keinen eigenen Rahmen und keine eigene Farbe. Die Instrumente sind farblich in das Innere eingepasst, ohne sichtbaren Sprung. Studiomodul und Instrumente wirken als eine Masse. Nur der äußere Rahmen ist aus Holz.
+NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprüngliche Holzrahmen vom Analog ist einfach schön und wird auf das Gehäuse vom Studio übertragen, in CLASSIC und in STUDIO gleich. Wenn Analog im Studio drinnen ist, hat Analog natürlich keinen eigenen Rahmen, kein eigenes schwarzes Gehäuse und keine eigene Farbe. Das gilt auch für Drum und zukünftige eingebettete Instrumente. Die Instrumente sind farblich in das Innere eingepasst, ohne sichtbaren Sprung. Studiomodul und Instrumente wirken als eine Masse. Nur der äußere Rahmen ist aus Holz.
 
 ## 7. GitHub und Online-Tests
 
@@ -225,9 +225,9 @@ Erreicht:
 | Schritt | Stand |
 | --- | --- |
 | 1. EXPAND / MINIMAL | Umgesetzt und von Mirek bestätigt. |
-| 2. Responsive 16-Step-Grids | Umgesetzt; mobile Prüfung offen. |
-| 3. Visuelle Ausrichtung | Gemeinsames Raster, kompakte Tasten und einheitliche silberne Drehregler umgesetzt; letzte Automation-Ausnahme gespeichert. Vollständiger Funktionstest durch Mirek läuft. |
-| 4. Holzrahmen und warme Farben | Teilweise umgesetzt; einheitliches äußeres Gehäuse und Farbton abschließend prüfen. |
+| 2. Responsive 16-Step-Grids | Von Helga bestätigt: 17 Spalten, alle 16 Steps sichtbar, keine inneren oder horizontalen Scrollbalken. |
+| 3. Visuelle Ausrichtung | Gemeinsames Raster, kompakte Tasten und einheitliche silberne Drehregler umgesetzt; letzte Automation-Ausnahme gespeichert. Helga bestätigt EXPAND/MINIMAL und silberne Regler. Exakte Rasterausrichtung und einzeilige Leiste ohne leere Mixerkanäle noch nicht erfüllt. |
+| 4. Holzrahmen und warme Farben | Noch nicht erfüllt laut Helgas Test; verbindliche Korrektur ausstehend. |
 | 5. Themes.html als interaktive Design-Vorschau | Noch offen. |
 
 Die letzten visuellen Änderungen sind in Studio.html, Drum.html, Analog.html und Themes.html auf GitHub gespeichert. Mirek hat die runden Regler visuell bestätigt. Die neue Automation mit Schiebereglern und die vollständige Bedienung sind noch nicht abschließend getestet. Die Audio-Engines und die bestätigte Master-Clock wurden bei diesen visuellen Arbeiten nicht umgebaut.
