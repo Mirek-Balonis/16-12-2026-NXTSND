@@ -1448,5 +1448,50 @@
       new MutationObserver(sync).observe(p, { attributes: true, attributeFilter: ["class"] });
       sync();
     })();
+  </script><script>
+    // Eine Bedienleiste oben (Claude, 16.12.2026):
+    // - Im Studio steuern nur die Tasten oben: PLAY/STOP und EXPAND/MINIMAL.
+    // - Die eigenen PLAY-, STOP- und EXPAND-Tasten der Instrumente werden im Studio ausgeblendet.
+    //   Allein geöffnet behalten Drum und Analog ihre Tasten wie bisher.
+    // - EXPAND oben öffnet Mixer und Instrument zusammen, MINIMAL schließt beides.
+    // - Die obere Leiste bleibt beim Scrollen oben sichtbar.
+    (() => {
+      const css = `
+        .transport > #play, .transport > #stop, .transport > .expand { display: none !important; }
+        body.minimal .transport { display: none !important; }`;
+      const top = $("expandMixer");
+      const expanded = () => !$("desk").hidden;
+      function syncFrame(c) {
+        try {
+          const doc = c.frame.contentDocument;
+          if (!doc?.head) return;
+          if (!doc.getElementById("nxt-one-bar")) {
+            const st = doc.createElement("style");
+            st.id = "nxt-one-bar";
+            st.textContent = css;
+            doc.head.append(st);
+          }
+          const own = doc.querySelector(".transport > .expand");
+          const minimal = doc.body.classList.contains("minimal");
+          if (own && minimal === expanded()) own.click();
+        } catch (e) {}
+      }
+      const toggle = top.onclick;
+      top.onclick = function (e) {
+        toggle.call(this, e);
+        channels.forEach(syncFrame);
+      };
+      channels.forEach((c) => {
+        c.frame.addEventListener("load", () => syncFrame(c));
+        syncFrame(c);
+      });
+      const bar = document.querySelector("main > header");
+      Object.assign(bar.style, {
+        position: "sticky",
+        top: "0",
+        zIndex: "10",
+        background: getComputedStyle(document.querySelector("main")).backgroundColor,
+      });
+    })();
   </script></html
 >
