@@ -1876,13 +1876,13 @@
         html body main > header { margin-bottom: 0 !important; padding-bottom: 0 !important; }
         html body main > #desk { margin: 4px 0 0 !important; }
         html body main #desk label { ${NAMES} letter-spacing: 0 !important; }
-        html body main > #frames { margin-top: 4px !important; }`;
+`;
       document.head.append(st);
       // Instrumente
       const css = `
         html body main :is(label, button, select, input, h3, .screen, small) { font-family: Arial, sans-serif !important; }
         html body main label:has(#bpm) { display: none !important; }
-        html body main .nxt-name { ${TITLE} padding: 0 0 4px 5px !important; color: ${ORANGE} !important; }
+        html body main .nxt-name { ${TITLE} margin: 4px 0 0 !important; padding: 0 0 4px 5px !important; color: ${ORANGE} !important; }
         html body main .nxt-name b { color: ${LIGHT} !important; font-weight: 700; }
         html body main .nxt-name i { color: #999 !important; font-weight: 400; letter-spacing: 2px; }
         html body:not(.minimal) main > section > label:not(.range-label) { ${NAMES} }`;
