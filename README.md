@@ -158,6 +158,48 @@ AUTO 1 und AUTO 2 verwenden für die eigentliche Automationskurve kompakte verti
 
 NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprüngliche Holzrahmen vom Analog ist einfach schön und wird auf das Gehäuse vom Studio übertragen, in CLASSIC und in STUDIO gleich. Wenn Analog im Studio drinnen ist, hat Analog natürlich keinen eigenen Rahmen, kein eigenes schwarzes Gehäuse und keine eigene Farbe. Das gilt auch für Drum und zukünftige eingebettete Instrumente. Die Instrumente sind farblich in das Innere eingepasst, ohne sichtbaren Sprung. Studiomodul und Instrumente wirken als eine Masse. Nur der äußere Rahmen ist aus Holz.
 
+#### Studio-Bedienleiste oben (verbindlich)
+
+- Im Studio gibt es **genau eine** Bedienleiste, oben. Nur dort sitzen PLAY/STOP und EXPAND/MINIMAL. Die eigenen PLAY-, STOP- und EXPAND-Tasten der Instrumente werden im Studio ausgeblendet; allein geöffnet behalten die Instrumente ihre Tasten.
+- EXPAND oben öffnet Mixer **und** Instrument zusammen, MINIMAL schließt beides.
+- Die Leiste bleibt beim Scrollen oben sichtbar. Man muss nie nach unten suchen.
+- Die Leiste liegt auf dem gemeinsamen 17er-Raster: Jede Taste ist genau so breit wie ein Noten-Button (eine Spalte) und 30 px hoch, rechtsbündig. NXTSND steht links. Das Tempo-Feld nimmt 2 Spalten. Ist eine Spalte schmaler als 28 px (Handy), nimmt jede Taste 2 Spalten; die Leiste bricht dann rechtsbündig in eine zweite Zeile um.
+- Symbole statt Wörter, der volle Name erscheint als Info beim Darüberfahren:
+
+| Symbol | Bedeutung |
+| --- | --- |
+| D / A | Instrument DRUM / ANALOG anzeigen (erster Buchstabe des Instruments) |
+| ♪ | Audio an |
+| C / S | Design CLASSIC / STUDIO wechseln |
+| ♩ 120 | Tempo (BPM) |
+| ▶ / ■ | Play / Stop für alle Instrumente |
+| SAVE / LOAD | Mixer speichern / laden (nur in EXPAND sichtbar) |
+| + | Instrument hinzufügen |
+| ▾ / ▴ | EXPAND / MINIMAL |
+| ⛶ / ✕ | Vollbild an / aus (nur wo der Browser Vollbild kann) |
+
+#### Mixer (verbindlich)
+
+- Pro Kanal eine Kopfzeile: Instrument-Auswahl (Name ohne „.html“, z. B. DRUM), **M** (Mute), **S** (Solo). Darunter die 4 Regler PAN, DLY (Delay Send), REV (Reverb Send), VOL (Level).
+- Master/FX in einer Zeile: TIME, FDBK, DLY, REV, THR, RATIO, OUT.
+- Kurze Namen, voller Name als Info beim Darüberfahren. Die Kanäle stehen auch auf dem Handy nebeneinander.
+
+#### Instrumente im Studio – gleiche Ordnung für alle (verbindlich)
+
+Diese Regeln gelten für Drum, Analog und **jedes künftige Instrument**, sobald es im Studio läuft. Allein geöffnet behält jedes Instrument sein eigenes Aussehen.
+
+1. **Namenskopf:** Ganz oben eine Zeile, bei allen Instrumenten gleich groß (12 px, fett, Großbuchstaben): **NXTSND** (orange) + **Name** (hell) + **· Zusatzname** (grau). Beispiele: „NXTSND DRUM 909 · RHYTHM COMPOSER“, „NXTSND ANALOG · MODULAR SYNTHESIZER“. Keine Versionsnummer. Der große eigene Titel, Untertitel, Statusanzeigen wie READY und die Fußzeile werden im Studio ausgeblendet.
+2. **Raster zuerst:** Direkt unter dem Namenskopf steht das Noten-/Step-Raster, genau wie in MINIMAL. Beim Aufklappen springt nichts.
+3. **Danach die übrigen Bereiche** in ihrer bisherigen Reihenfolge.
+4. **Gleicher Rand:** Alle Bereiche liegen bündig mit dem Raster, ohne eigene Kästen und ohne seitlichen Innenabstand. Bereiche werden nur durch eine feine Linie oben getrennt. Kleine Module (z. B. OSC, FILTER) dürfen als Karten nebeneinander stehen, ihre Außenkanten bleiben bündig mit dem Raster.
+5. **Bereichsnamen** (z. B. PATTERN BROWSER, RIFF GENERATOR) einheitlich: 10 px, orange, linksbündig, gleiche Schrift.
+6. **Tasten und Auswahllisten** 30 px hoch, nur so breit wie nötig, eng nebeneinander (4 px Abstand).
+7. Es wird nichts entfernt: Jede Funktion bleibt im Studio erreichbar.
+
+#### Gleiche Kanten
+
+Obere Leiste, Studio-Tracks (D/A/E/E) und Noten-Raster der Instrumente haben in allen Ansichten (CLASSIC/STUDIO, MINIMAL/EXPAND, Desktop/Handy) exakt dieselben linken und rechten Kanten. Gemessen am 16.12.2026: 0,0 px Abweichung.
+
 ## 7. GitHub und Online-Tests
 
 GitHub ist die zentrale Projektplattform.
@@ -254,11 +296,15 @@ Alle vier Seiten in Chrome geladen (Desktop 1400 px, Handy 390 px), Abstände ge
 
 Bestätigt: keine Programmfehler, keine horizontalen oder inneren Scrollbalken, 17 Spalten mit allen 16 Steps, 30 px Zeilen, leere Kanäle ausgeblendet, Holzrahmen ums Studio in CLASSIC und STUDIO.
 
+Umgesetzt am 16.12.2026 (Details in Abschnitt 6; Leiste, Raster, Mixer und Drum von Mirek online getestet, Analog-Kompaktansicht noch zu testen):
+- Eine Bedienleiste oben mit Symbolen und Vollbild-Taste; keine doppelten PLAY- und EXPAND-Tasten mehr.
+- Leiste im Noten-Raster; 4 px Versatz zwischen Studio-Tracks und Instrument-Raster behoben.
+- Kompakter Mixer; Drum und Analog im Studio kompakt und einheitlich.
+
 Noch offen:
-- Studio-Track-Raster und Drum-/Analog-Raster sind links und rechts um 4 px versetzt.
 - Analog.html zeigt allein geöffnet keinen Holzrahmen.
-- Im Studio sind zwei PLAY-Tasten und zwei EXPAND/MINIMAL-Tasten an verschiedenen Stellen sichtbar.
-- Auf dem Handy ist die Bedienung etwas klein.
+- Schwarzer Rand neben dem Holzrahmen: Variante ohne Rand liegt als Vorschlag vor.
+- Alle Trennlinien einheitlich und klar definieren (nächster Schritt, wenn das Gröbste einheitlich ist).
 - Der warme Farbton kann später in Varianten weiterentwickelt werden; der jetzige Stand ist von Mirek abgenommen.
 
 Lesbarkeit: Studio.html, Drum.html, Analog.html und Themes.html wurden nur neu formatiert. Vorher/Nachher-Bildschirmfotos in allen geprüften Zuständen sind pixelgleich; Funktionen und Audio wurden nicht verändert.
