@@ -13,11 +13,11 @@
 #grid button.evolved{background:#2f8f8b;color:#fff}
 #slotbar{margin-top:6px}button:disabled{opacity:.45;cursor:default}#slotbar button.now{outline:2px solid #eee;outline-offset:-2px}
 .muted{color:#b7a992;font-size:12px}
-</style></head><body class="minimal"><main><h1>NXT ACOUSTIC <small>V0.11</small></h1><p>MULTISAMPLING INSTRUMENT</p>
+</style></head><body class="minimal"><main><h1>NXT ACOUSTIC <small>V0.12</small></h1><p>MULTISAMPLING INSTRUMENT</p>
 <div class="bar"><button id="play">▶ PLAY</button><button id="stop" hidden>STOP</button><label>BPM <input id="bpm" type="number" min="30" max="240" value="120"></label><label>SPEED <select id="speed" title="Notenwert pro Step"><option value="1">1/16</option><option value="2" selected>1/8</option><option value="4">1/4</option></select></label><button class="expand" id="expand">EXPAND ▾</button><select id="preset"><option>LEGATO</option><option>OSTINATO</option><option>MELODIC</option></select><label>ROOT <select id="root"></select></label><label>SCALE <select id="scale"></select></label><button id="generate">GENERATE</button><select id="length" title="Länge neu gesetzter Noten in Steps"><option value="1" selected>1 STEP</option><option value="2">2 STEPS</option><option value="4">4 STEPS</option><option value="8">8 STEPS</option></select></div>
 <div id="grid"></div><div class="bar" id="slotbar"><button id="keep" title="Aktuelles Pattern im nächsten freien Platz ablegen">KEEP</button><button id="p1">P1 —</button><button id="p2">P2 —</button><button id="p3">P3 —</button><button id="chain" title="Gespeicherte Patterns nacheinander spielen">CHAIN OFF</button><button id="resetPatterns">RESET P1/P2/P3</button><span id="chainStatus" class="muted" role="status"></span></div><section class="modules"><div><h3>EVOLVE</h3><div class="bar"><span class="knob" id="evIntensity"></span><button id="evGo">EVOLVE</button><button id="evOriginal">ORIGINAL</button><button id="evKeep" title="Variation fest übernehmen">KEEP VARIATION</button><button id="evAuto" class="on" title="Neue Variation automatisch beim Wiederholen">AUTO ON</button><label>EVERY <select id="evEvery"><option value="1">1 PATTERN</option><option value="2" selected>2 PATTERNS</option><option value="3">3 PATTERNS</option><option value="4">4 PATTERNS</option></select></label></div></div><div><h3>REVERB</h3><span class="knob" id="reverb"></span></div></section><section><h3>KEYBOARD</h3><div class="bar"><button id="arp" class="on">ARP ON</button><label>TYPE <select id="arpType"><option value="up">UP</option><option value="down">DOWN</option><option value="updown">UP &amp; DOWN</option><option value="order">ORDER PLAYED</option><option value="chord">CHORD</option><option value="random">RANDOM</option></select></label><label>RATE <select id="rate"><option value="16">1/1</option><option value="8">1/2</option><option value="4">1/4</option><option value="3">1/8 D</option><option value="2" selected>1/8</option><option value="1.5">1/16 D</option><option value="1.3333333333333333">1/8 T</option><option value="1">1/16</option><option value="0.6666666666666666">1/16 T</option><option value="0.5">1/32</option></select></label><label>OCTAVES <select id="octaves"><option>1</option><option>2</option><option>3</option></select></label><button id="hold" title="Arpeggio läuft nach dem Loslassen weiter">HOLD</button><span class="knob" id="gate"></span><span class="knob" id="swing"></span><span class="knob" id="human"></span></div><div class="muted" id="arpMode" role="status"></div><div class="bar" id="audition"><span>DYNAMICS TEST</span><button data-vel="25">PP</button><button data-vel="55">P</button><button data-vel="90">F</button><button data-vel="120">FF</button></div><div id="keys"></div></section>
 <section><h3>INSTRUMENT</h3><div class="bar" id="instruments"></div><progress id="progress" max="1" value="0"></progress><p id="status" role="status"></p></section>
-<section><h3>LIBRARY · QUICK TEST</h3><div class="bar"><button id="prehear">▶ PREHEAR</button><div id="banks" class="bar"><button class="on" data-bank="Strings">STRINGS</button><button data-bank="Woodwind">WOODWIND</button><button data-bank="Brass">BRASS</button><button data-bank="Percussion">PERCUSSION</button></div><button id="download">↓ DOWNLOAD STRINGS</button><select id="quality"><option>QUICK TEST</option><option>OPTIMIZED</option><option>HIGH QUALITY</option></select><select id="layer"><option value="0">LAYER 1</option><option value="1">LAYER 2</option></select><button id="pick">IMPORT AUDIO</button><input id="files" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac" multiple hidden><button id="cancel">CANCEL</button><button id="retry">RETRY</button></div><button id="save">★ SAVE FAVORITE</button><button id="restore">LOAD FAVORITE</button><p class="muted">SALAMANDER PIANO: Yamaha-C5-Flügel, aufgenommen von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, gekürzte Auswahl. CELLO (Cello-Gruppe) und HARP (Konzertharfe): Versilian Studios, gemeinfrei (CC0), bearbeitet. LOCAL PIANO (Reserve) ist ein lokal erzeugtes, klavierähnliches Sample-Instrument, keine akustische Originalaufnahme. DOWNLOAD versucht das gewählte offizielle Archiv direkt zu laden; bei Server- oder Browserfehler erscheint eine Meldung. ZIP lokal entpacken.</p></section>
+<section><h3>LIBRARY · QUICK TEST</h3><div class="bar"><button id="prehear">▶ PREHEAR</button></div><div class="bar extra"><span class="muted">DOWNLOAD (in Arbeit, funktioniert noch nicht)</span><div id="banks" class="bar"><button class="on" data-bank="Strings">STRINGS</button><button data-bank="Woodwind">WOODWIND</button><button data-bank="Brass">BRASS</button><button data-bank="Percussion">PERCUSSION</button></div><button id="download">↓ DOWNLOAD STRINGS</button></div><div class="bar"><select id="quality"><option>QUICK TEST</option><option>OPTIMIZED</option><option>HIGH QUALITY</option></select><select id="layer"><option value="0">LAYER 1</option><option value="1">LAYER 2</option></select><button id="pick">IMPORT AUDIO</button><input id="files" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac" multiple hidden><button id="cancel">CANCEL</button><button id="retry">RETRY</button><button id="save">★ SAVE FAVORITE</button><button id="restore">LOAD FAVORITE</button></div><p class="muted">SALAMANDER PIANO: Yamaha-C5-Flügel, aufgenommen von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, gekürzte Auswahl. CELLO (Cello-Gruppe) und HARP (Konzertharfe): Versilian Studios, gemeinfrei (CC0), bearbeitet. LOCAL PIANO (Reserve) ist ein lokal erzeugtes, klavierähnliches Sample-Instrument, keine akustische Originalaufnahme. DOWNLOAD versucht das gewählte offizielle Archiv direkt zu laden; bei Server- oder Browserfehler erscheint eine Meldung. ZIP lokal entpacken.</p></section>
 <section class="extra"><h3>LAYERS / MAPPING</h3><label>Layer 1 <input id="vol0" type="range" min="0" max="100" value="75"></label><label>Layer 2 <input id="vol1" type="range" min="0" max="100" value="35"></label><div id="mapping"></div></section></main>
 <script>
 "use strict";
@@ -151,16 +151,35 @@ function setSource(name){
  source=name;
  document.querySelectorAll("[data-instrument]").forEach(b=>b.classList.toggle("on",b.dataset.instrument===name));
 }
+let loadError="";
+// Nach dem Start alle übrigen Instrumente im Hintergrund holen, damit das Umschalten sofort geht.
+async function prefetchInstruments(){
+ for(const x of Object.values(INSTRUMENTS)){
+ for(const [name] of x.notes)for(const [level] of x.levels){
+ const file=name+"v"+level+".mp3",url=x.path+file;
+ if(x.loading||prefetched.has(url)||x.samples.some(s=>s.name===file))continue;
+ try{prefetched.set(url,await libraryBytes(url))}catch(e){return}
+ }
+ }
+}
 const LIBRARY_CACHE="nxt-acoustic-salamander-1";
+// Schon im Hintergrund geholte Dateien (noch nicht dekodiert, damit das Handy wenig Speicher braucht).
+const prefetched=new Map();
 async function libraryBytes(url){
+ const ready=prefetched.get(url);
+ if(ready){prefetched.delete(url);return ready}
  let cache=null;
  try{
  cache=await caches.open(LIBRARY_CACHE);
  const hit=await cache.match(url);
  if(hit)return await hit.arrayBuffer();
  }catch(e){cache=null}
- const response=await fetch(url);
- if(!response.ok)throw Error("HTTP "+response.status);
+ let response=null;
+ for(let attempt=0;attempt<3&&!response?.ok;attempt++){
+ if(attempt)await new Promise(done=>setTimeout(done,600*attempt));
+ try{response=await fetch(url)}catch(e){loadError="keine Verbindung"}
+ }
+ if(!response?.ok){if(response)loadError="Fehler "+response.status;throw Error(loadError)}
  if(cache)try{await cache.put(url,response.clone())}catch(e){}
  return response.arrayBuffer();
 }
@@ -187,7 +206,11 @@ async function loadInstrument(id){
  try{
  const buffer=await decoder.decodeAudioData(await libraryBytes(x.path+file));
  x.samples.push({note,vel,buffer,name:file,known:true,recorded:true,offset:onset(buffer),attack:x.attack,damp:x.damp});
- }catch(e){x.missing++}
+ }catch(e){
+ x.missing++;
+ // Noch gar nichts geladen: nicht alle Dateien einzeln versuchen, sondern gleich melden.
+ if(!x.samples.length){x.missing+=jobs.length;jobs.length=0}
+ }
  if(source===id){
  // Bis genug Töne da sind, klingt das vorherige Instrument weiter.
  if(x.samples.length>=6)layers=[x.samples,[]];
@@ -202,7 +225,7 @@ async function loadInstrument(id){
  if(!x.samples.length){
  const back=lastPlayable;
  if(back==="local")useLocal();else useInstrument(back);
- $("status").textContent=x.label+" nicht erreichbar · "+(INSTRUMENTS[back]?.label||"Reserve LOCAL PIANO")+" aktiv · RETRY lädt erneut";
+ $("status").textContent=x.label+" nicht geladen ("+loadError+") · "+(INSTRUMENTS[back]?.label||"Reserve LOCAL PIANO")+" aktiv · Seite neu laden oder Instrument noch einmal antippen";
  retryId=id;
  return;
  }
@@ -217,12 +240,12 @@ function showInstrument(id){
  retryId=x.missing?id:null;
  mapping();
 }
-function useInstrument(id){
+async function useInstrument(id){
  const x=INSTRUMENTS[id];
  importToken++;demo=false;
  setSource(id);
  if(x.samples.length===x.total)showInstrument(id);
- else{$("status").textContent=x.label+" wird geladen …";loadInstrument(id)}
+ else{$("status").textContent=x.label+" wird geladen …";await loadInstrument(id)}
 }
 function useLocal(){
  importToken++;
@@ -490,5 +513,5 @@ $("evKeep").onclick=()=>{notes.push(...evolved);evolved=[];draw()};
 $("evAuto").onclick=()=>{$("evAuto").textContent="AUTO "+($("evAuto").classList.toggle("on")?"ON":"OFF")};
 preset();
 refreshChain();
-useInstrument("salamander");
+useInstrument("salamander").then(prefetchInstruments);
 </script></body></html>

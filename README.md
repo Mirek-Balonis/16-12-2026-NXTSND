@@ -404,6 +404,12 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - REVERB Default 40 %.
 - Technisch in Chromium geprüft. **Hörtest von Cello, Harfe und CHAIN durch Mirek steht aus.** V0.10 hat Mirek auf dem Handy gehört: klingt akustisch.
 
+### Laden der Instrumente – 17.12.2026 (V0.12, Claude)
+
+- Nach dem Start holt Acoustic.html Cello und Harfe im Hintergrund; das Umschalten geht danach auch ohne Verbindung. Fehlgeschlagene Dateien werden bis zu dreimal versucht, die Meldung nennt den Grund.
+- Anlass: Mirek konnte Cello und Harfe zeitweise nicht laden, kurz darauf ging es. Ursache nicht sicher geklärt.
+- Die Philharmonia-Tasten (STRINGS, WOODWIND, BRASS, PERCUSSION, DOWNLOAD) funktionieren noch nicht und stehen deshalb als „in Arbeit“ nur in EXPAND.
+
 ## Projektteam
 
 - Mirek Balonis – Projektinhaber, kreative Leitung und Musikproduktion.
