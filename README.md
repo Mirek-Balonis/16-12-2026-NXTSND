@@ -26,6 +26,7 @@ Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Or
 Dazu kommen:
 
 - **index.html** – Startseite des Online-Links, leitet direkt zu Studio.html weiter.
+- **library/** – Klangbibliothek: alle Klangdateien, ein Unterordner je Instrument. Übersicht und Regeln in `library/README.md`.
 - **archiv/** – ältere Projektstände, die nicht mehr benutzt werden (z. B. `archiv/src.zip`, ein früheres React-Projekt). Nichts darin wird vom Studio geladen.
 
 Zusätzliche Dateien werden nur ergänzt, wenn sie technisch notwendig sind und gemeinsam besprochen wurden.
@@ -370,7 +371,7 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 
 ### SALAMANDER PIANO – 17.12.2026 (V0.8, Claude)
 
-- Neuer Standardklang in Acoustic.html: echte Aufnahmen eines Yamaha-C5-Flügels von Alexander Holm (CC BY 3.0). Quelle, Lizenz und Änderungen stehen in `samples/salamander/LIZENZ.md`. Diese Lizenz erlaubt die Weitergabe mit Namensnennung; die Regel „Keine Samples auf GitHub veröffentlichen“ gilt weiter für Philharmonia.
+- Neuer Standardklang in Acoustic.html: echte Aufnahmen eines Yamaha-C5-Flügels von Alexander Holm (CC BY 3.0). Quelle, Lizenz und Änderungen stehen in `library/salamander-piano/LIZENZ.md`. Diese Lizenz erlaubt die Weitergabe mit Namensnennung; die Regel „Keine Samples auf GitHub veröffentlichen“ gilt weiter für Philharmonia.
 - 44 Aufnahmen (4,1 MB): 11 Töne von C3 bis C6, je vier echte Dynamikstufen. Die Tasten PP/P/F/FF spielen genau diese Stufen. Idee, Tonzonen und Stufenauswahl stammen aus dem alten Projekt (`archiv/src.zip`, akoustikPianoEngine.ts); Filz, Hall und Pedal sind bewusst noch nicht dabei.
 - Töne klingen mit Dämpfer weich aus. Ohne ARP klingt eine Taste, solange sie gehalten wird.
 - Der Browser speichert die Aufnahmen nach dem ersten Laden. Sind sie nicht erreichbar, übernimmt LOCAL PIANO als Reserve; RETRY lädt erneut.
