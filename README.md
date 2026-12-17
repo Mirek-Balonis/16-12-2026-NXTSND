@@ -341,6 +341,28 @@ Erst wenn diese Grundlage zuverlässig funktioniert und verständlich aufgebaut 
 
 ## 13. NXT ACOUSTIC
 
+### 13.0 Erledigt und offen (17.12.2026)
+
+**Heute erledigt, V0.8 bis V0.16, alles online**
+
+- Echte Instrumente statt künstlichem Klavier: PIANO, CELLO, HARP; zum Herunterladen MARIMBA, VIBRAPHONE, CONTRABASS
+- Download direkt in der App mit Hörprobe, Fortschritt und Löschen (Abschnitt 13.2)
+- Gemeinsame Klangbibliothek `library/` mit Lizenzen und Anleitung
+- Tonleitern, EVOLVE, Pattern-Speicher P1–P3 mit CHAIN, Zurück-Taste, Oktavenwechsel
+- Note Repeat bei einer Taste, Arpeggio ab zwei Tasten; Human Dynamics; Reverb; genaues Timing
+- Einfacher erster Blick: zwei Klappbereiche PATTERN und SOUND, Auswahl mit Pfeilen
+
+**Noch zu tun**
+
+| Aufgabe | Issue |
+| --- | --- |
+| Einbindung ins Studio mit Master-Clock | [Nr. 17](https://github.com/Mirek-Balonis/16-12-2026-NXTSND/issues/17) |
+| Arpeggiator-Rhythmen (Sequence) | [Nr. 18](https://github.com/Mirek-Balonis/16-12-2026-NXTSND/issues/18) |
+| Weitere Instrumente im Katalog; alte Philharmonia-Tasten entfernen? (Entscheidung Mirek) | [Nr. 14](https://github.com/Mirek-Balonis/16-12-2026-NXTSND/issues/14) |
+| Knackser der Harfe über Bluetooth: Rückmeldung von Mirek | [Nr. 13](https://github.com/Mirek-Balonis/16-12-2026-NXTSND/issues/13) |
+| Installierbare Version, die ohne Internet öffnet? (Entscheidung Mirek) | [Nr. 19](https://github.com/Mirek-Balonis/16-12-2026-NXTSND/issues/19) |
+| Freie Libraries von Native Instruments prüfen | [Nr. 11](https://github.com/Mirek-Balonis/16-12-2026-NXTSND/issues/11) |
+
 ### 13.1 Aktueller Stand – V0.16 (17.12.2026)
 
 Online: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html
@@ -381,14 +403,6 @@ So geht es: Auf **+** neben den Instrumenten tippen (oder DOWNLOAD im Bereich SO
 - Gespeichert wird im Browser-Speicher (IndexedDB) des Geräts. Der Browser kann ihn bei Platzmangel oder beim Löschen der Websitedaten leeren; dann lädt man das Instrument neu.
 - Nach einem Abbruch oder Fehler wird nichts Halbes gespeichert.
 - Nur Klänge mit einer Lizenz, die die Weitergabe erlaubt. **Philharmonia gehört nicht in den Katalog**; eigene Dateien gehen weiter über IMPORT AUDIO.
-
-**Nächste Schritte**
-
-1. Entscheiden, ob die alten, nicht funktionierenden Philharmonia-Tasten entfernt werden.
-2. Weitere Instrumente im Katalog ergänzen.
-3. Entscheiden, ob es eine installierbare Version geben soll. Die gespeicherten Klänge brauchen kein Internet, die Seite selbst zum Öffnen aber schon.
-
-**Danach vorgesehen:** Arpeggiator-Rhythmen (Sequence), Einbindung ins Studio mit Master-Clock.
 
 ### 13.3 Ursprüngliches Konzept
 
