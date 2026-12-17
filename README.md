@@ -345,7 +345,7 @@ NXT ACOUSTIC verbindet akustische Originalaufnahmen mit elektronischer Musikprod
 - Download-Fortschritt, Größe, Geschwindigkeit, Restzeit soweit verfügbar, CANCEL und RETRY; PAUSE/RESUME soweit unterstützt. Externe Downloads können vom Browser verwaltet werden.
 - QUICK TEST ist Default (Ziel 3–5 Samples); OPTIMIZED ist eine musikalisch sinnvolle Auswahl; HIGH QUALITY nutzt alle verfügbaren Samples des Instruments. Bei vollständigen Archiven betrifft die Auswahl den Import. Qualitätswechsel ohne Verlust der Patterns.
 - SMART IMPORT erkennt Tonhöhe, Dynamik, Artikulation und Dauer soweit aus den Originaldaten ableitbar. Automatisches Keyboard-Mapping, Multisampling, Multilayering, lokale Favorites und Presets.
-- 16-Step-Raster, variable Notenlängen und Pausen. Instrumententypische Patterns und Musical Random. Viertelnoten als rhythmischer Default, ohne Änderung des Master-Tempos.
+- 16-Step-Raster, variable Notenlängen und Pausen. Instrumententypische Patterns und Musical Random. Sechzehntel-Grundraster, variable Notenlängen, Sequencer SPEED 1:1 als Default, ohne Änderung des Master-Tempos.
 - Keyboard-Arpeggiator standardmäßig ON, sanfter CLASSIC-Stil, 1/4, eine Oktave. Einstellbare Richtung und Rate. Einzelne Taste kann eine harmonische Figur erzeugen, mehrere Tasten liefern Akkordtöne.
 - HUMAN DYNAMICS global standardmäßig ON (25 % als Startwert), insbesondere für generierte Patterns, außerdem Keyboard, Arpeggio und Sequencer. Sanfte musikalische Velocity-Variation, automatische Dynamik-Layer-Auswahl soweit vorhanden; sonst Lautstärkevariation. 0 % deaktiviert die Variation. Timing bleibt präzise.
 - Warme Farben, Holzrahmen, gemeinsames Raster, silberne Regler, EXPAND/MINIMAL gemäß Abschnitt 6.
@@ -357,6 +357,16 @@ Acoustic.html: Cello als erstes Ziel, lokale Originalsamples, Keyboard, zwei Kla
 Erst hören und spielen, danach erweitern. Studio, Drum, Analog und Master-Clock bleiben unverändert. Integration erst nach erfolgreichem Einzeltest.
 
 Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-Klang, lokalen Audio-Dateiimport, einfache Tonhöhen-/Dynamikerkennung aus Dateinamen, zwei Layer, Keyboard-Arpeggiator, drei Patterns, Human Dynamics, variable Notenlängen und einen lokalen Favorite. Importfortschritt, CANCEL und RETRY vorhanden; externe Downloads über Anbieterlinks und Browser. ZIP muss noch lokal entpackt werden; direkte Preview, Download-Automatik, vollständige Artikulationsanalyse und Studio-Integration offen. Browser- und Hörtest stehen aus. Testlink: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html
+
+### Aktueller Stand – 17.12.2026 (V0.7)
+
+- Eigenständiges Acoustic.html; Studio, Drum, Analog und Master-Clock unverändert.
+- LOCAL PIANO erzeugt lokal 40 synthetische Samples: fünf Tonhöhen, vier Dynamikstufen PP/P/F/FF, zwei Klangschichten Hammer/Strings und Resonance. Klangfarben unterscheiden sich durch Obertöne, Anschlag und Hammergeräusch. Mireks Hörurteil: noch zu synthetisch; echte Klavieraufnahmen sind nächstes Ziel.
+- Sequencer SPEED 1:1 als Default, 1:2 und 1:4 optional; 16-Step-Raster mit Sechzehntel-Grundraster und variablen Notenlängen in LEGATO, OSTINATO, MELODIC und Musical Random. Arpeggiator separat regelbar, Default-Speed 1.
+- Human Dynamics, lokaler Audioimport und Bibliotheksauswahl vorhanden. PP/P/F/FF-Vergleichstasten implementiert; vollständiger Browser- und Hörtest der letzten Änderungen offen.
+- Philharmonia-Auswahl und Downloadversuch implementiert, aber Download nicht erfolgreich bestätigt. Allgemeiner Bibliotheksdownload, echte PREHEAR-Vorschau und ZIP-Automatik werden zurückgestellt, nicht aufgegeben.
+- Nächste Priorität: Salamander Grand Piano V3 (Yamaha C5, CC BY 3.0 laut Anbieter; konkrete Dateien und Lizenzhinweise vor Integration prüfen). Kleine Auswahl echter Samples mit vier deutlich unterschiedlichen Dynamikstufen als Default, automatische Erstladung und lokale Speicherung; synthetisches Piano als Offline-Reserve. Später vollständige Bibliothek mit bis zu 16 Dynamikstufen. Dynamikstufen und unabhängig regelbare Klangschichten sind unterschiedliche Funktionen; Resonanzsamples separat prüfen. Keine bloße Lautstärkevariation als Ersatz für echte Klangfarben.
+- Testlink: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html?v=7
 
 ## Projektteam
 
