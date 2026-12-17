@@ -336,6 +336,28 @@ Ein übersichtliches Browser-Musikstudio mit zwei eigenständigen Instrumenten u
 
 Erst wenn diese Grundlage zuverlässig funktioniert und verständlich aufgebaut ist, wird das Projekt erweitert.
 
+## 13. NXT ACOUSTIC – Konzept und Prototyp
+
+NXT ACOUSTIC verbindet akustische Originalaufnahmen mit elektronischer Musikproduktion. Maximale musikalische Möglichkeiten bei minimaler Bedienungskomplexität.
+
+- Erste Bibliothek: Philharmonia Orchestra. Universelle Anbindung weiterer Anbieter. PREHEAR vor Download über verfügbare Original-Tonproben oder Anbieter-Demonstrationen.
+- Einzeldateien nutzen, sofern verfügbar und erlaubt; sonst Originalpakete. Originaldateien unverändert lokal speichern und wiederverwenden. Keine Weiterverbreitung ohne Erlaubnis.
+- Download-Fortschritt, Größe, Geschwindigkeit, Restzeit soweit verfügbar, CANCEL und RETRY; PAUSE/RESUME soweit unterstützt. Externe Downloads können vom Browser verwaltet werden.
+- QUICK TEST ist Default (Ziel 3–5 Samples); OPTIMIZED ist eine musikalisch sinnvolle Auswahl; HIGH QUALITY nutzt alle verfügbaren Samples des Instruments. Bei vollständigen Archiven betrifft die Auswahl den Import. Qualitätswechsel ohne Verlust der Patterns.
+- SMART IMPORT erkennt Tonhöhe, Dynamik, Artikulation und Dauer soweit aus den Originaldaten ableitbar. Automatisches Keyboard-Mapping, Multisampling, Multilayering, lokale Favorites und Presets.
+- 16-Step-Raster, variable Notenlängen und Pausen. Instrumententypische Patterns und Musical Random. Viertelnoten als rhythmischer Default, ohne Änderung des Master-Tempos.
+- Keyboard-Arpeggiator standardmäßig ON, sanfter CLASSIC-Stil, 1/4, eine Oktave. Einstellbare Richtung und Rate. Einzelne Taste kann eine harmonische Figur erzeugen, mehrere Tasten liefern Akkordtöne.
+- HUMAN DYNAMICS global standardmäßig ON (25 % als Startwert), insbesondere für generierte Patterns, außerdem Keyboard, Arpeggio und Sequencer. Sanfte musikalische Velocity-Variation, automatische Dynamik-Layer-Auswahl soweit vorhanden; sonst Lautstärkevariation. 0 % deaktiviert die Variation. Timing bleibt präzise.
+- Warme Farben, Holzrahmen, gemeinsames Raster, silberne Regler, EXPAND/MINIMAL gemäß Abschnitt 6.
+
+### V0.1 – erster eigenständiger Test
+
+Acoustic.html: Cello als erstes Ziel, lokale Originalsamples, Keyboard, zwei Klangschichten, drei Patterns, variable Notenlängen, einfacher Musical Random und Arpeggiator, Human Dynamics, Favorites. Anbieterlinks und lokaler Import als sichere erste Stufe; direkter Download und ZIP-Automatik abhängig von Anbieter, Browser und Nutzungsrechten. Keine Samples auf GitHub veröffentlichen.
+
+Erst hören und spielen, danach erweitern. Studio, Drum, Analog und Master-Clock bleiben unverändert. Integration erst nach erfolgreichem Einzeltest.
+
+Status: Konzept von Mirek freigegeben; Prototyp in Entwicklung. Browser- und Hörtest stehen aus.
+
 ## Projektteam
 
 - Mirek Balonis – Projektinhaber, kreative Leitung und Musikproduktion.
