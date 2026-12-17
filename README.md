@@ -356,7 +356,7 @@ Acoustic.html: Cello als erstes Ziel, lokale Originalsamples, Keyboard, zwei Kla
 
 Erst hören und spielen, danach erweitern. Studio, Drum, Analog und Master-Clock bleiben unverändert. Integration erst nach erfolgreichem Einzeltest.
 
-Status: Konzept von Mirek freigegeben; Prototyp in Entwicklung. Browser- und Hörtest stehen aus.
+Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-Klang, lokalen Audio-Dateiimport, einfache Tonhöhen-/Dynamikerkennung aus Dateinamen, zwei Layer, Keyboard-Arpeggiator, drei Patterns, Human Dynamics, variable Notenlängen und einen lokalen Favorite. Importfortschritt, CANCEL und RETRY vorhanden; externe Downloads über Anbieterlinks und Browser. ZIP muss noch lokal entpackt werden; direkte Preview, Download-Automatik, vollständige Artikulationsanalyse und Studio-Integration offen. Browser- und Hörtest stehen aus. Testlink: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html
 
 ## Projektteam
 
