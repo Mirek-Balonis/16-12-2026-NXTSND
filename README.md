@@ -373,7 +373,7 @@ Mireks Hörurteil: Das Piano klingt akustisch und sehr menschlich, auch auf dem 
 
 ### 13.2 Instrumente direkt in der App herunterladen (V0.16)
 
-**Umgesetzt, technisch geprüft. Mireks Test auf dem Handy steht aus.**
+**Umgesetzt und von Mirek freigegeben (17.12.2026): „Wirklich alles. Genial.“**
 
 So geht es: Auf **+** neben den Instrumenten tippen (oder DOWNLOAD im Bereich SOUND). In der App öffnet sich eine Liste mit Name, Gruppe, Größe, Dynamikstufen, Quelle und Lizenz. **PREHEAR** spielt eine Hörprobe, **LADEN** holt das Instrument mit Fortschrittsbalken und Abbruch. Danach steht es neben PIANO, CELLO und HARP, bleibt auf dem Gerät gespeichert und lässt sich in derselben Liste wieder **LÖSCHEN**.
 
@@ -384,10 +384,9 @@ So geht es: Auf **+** neben den Instrumenten tippen (oder DOWNLOAD im Bereich SO
 
 **Nächste Schritte**
 
-1. Hörtest von Marimba, Vibraphon und Kontrabass durch Mirek.
-2. Entscheiden, ob die alten, nicht funktionierenden Philharmonia-Tasten entfernt werden.
-3. Weitere Instrumente im Katalog ergänzen.
-4. Entscheiden, ob es eine installierbare Version geben soll. Die gespeicherten Klänge brauchen kein Internet, die Seite selbst zum Öffnen aber schon.
+1. Entscheiden, ob die alten, nicht funktionierenden Philharmonia-Tasten entfernt werden.
+2. Weitere Instrumente im Katalog ergänzen.
+3. Entscheiden, ob es eine installierbare Version geben soll. Die gespeicherten Klänge brauchen kein Internet, die Seite selbst zum Öffnen aber schon.
 
 **Danach vorgesehen:** Arpeggiator-Rhythmen (Sequence), Einbindung ins Studio mit Master-Clock.
 
