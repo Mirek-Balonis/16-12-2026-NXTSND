@@ -13,6 +13,7 @@
 #grid button.evolved{background:#2f8f8b;color:#fff}
 header{justify-content:space-between}#subtitle{margin:2px 0 10px}
 .transport,#instruments{margin-bottom:6px}#instruments button{flex:1;max-width:160px;min-height:38px}
+#undo{min-width:40px;font-size:18px}
 #status{margin:2px 0 8px;font-size:12px;color:#b7a992}progress[value="1"]{display:none}
 .panelhead{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:40px;padding:0 12px}
 .panelhead b{color:#d9a365}.panelhead span{flex:1;color:#b7a992;font-size:12px}.panelhead:after{content:"▾";color:#d9a365}
@@ -22,16 +23,19 @@ header{justify-content:space-between}#subtitle{margin:2px 0 10px}
 .step select,.step output,.step input{border-radius:0;border-left:0;border-right:0;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;color:#ff9d3c;padding:0 6px;font-size:13px}
 .step output{display:grid;place-items:center;min-width:92px;background:#39342d;border:solid #77654c;border-width:1px 0}.step input{width:48px;-moz-appearance:textfield}.step input::-webkit-inner-spin-button{appearance:none}
 #octbar{margin:2px 0 6px;justify-content:space-between}details{margin:8px 0;color:#b7a992;font-size:12px}summary{cursor:pointer;padding:6px 0}.credit{margin:10px 0 0}
+#grid button{min-height:30px!important}
+@media(max-width:480px){.transport{flex-wrap:nowrap}.transport>button{padding:0 5px;font-size:12px;white-space:nowrap}.transport .step{flex:1;min-width:0}.transport .step select{flex:1;min-width:0;width:100%;font-size:12px;padding:0 2px}.transport .step button{width:30px!important;flex:none}#undo{min-width:36px}}
 @media(pointer:coarse){button,select,input,.step output{min-height:38px}.step button{width:40px}#keys{height:120px}#keys button.black{height:72px}}
 #slotbar{margin-top:6px}button:disabled{opacity:.45;cursor:default}#slotbar button.now{outline:2px solid #eee;outline-offset:-2px}
 .muted{color:#b7a992;font-size:12px}
 </style></head><body class="minimal"><main>
-<header class="bar"><h1>NXT ACOUSTIC <small>V0.14</small></h1><button class="expand" id="expand">EXPAND ▾</button></header>
+<header class="bar"><h1>NXT ACOUSTIC <small>V0.15</small></h1><button class="expand" id="expand">EXPAND ▾</button></header>
 <p class="muted" id="subtitle">PIANO · CELLO · HARP</p>
 <div class="bar transport">
  <button id="play">▶ PLAY</button><button id="stop" hidden>STOP</button>
  <select id="preset"><option>LEGATO</option><option>OSTINATO</option><option>MELODIC</option></select>
  <button id="generate">GENERATE</button>
+ <button id="undo" title="Zurück zum vorherigen Pattern" aria-label="Zurück zum vorherigen Pattern" disabled>↶</button>
 </div>
 <div class="bar" id="instruments"></div>
 <p id="status" role="status"></p><progress id="progress" max="1" value="0"></progress>
@@ -116,6 +120,7 @@ function markKeys(){
 }
 // Tonleiterwechsel: vorhandene Noten behalten ihre Stufe und werden mitgenommen.
 function changeScale(){
+ remember();
  const before=pitches;
  pitches=scalePitches();
  const move=n=>({...n,note:pitches[before.indexOf(n.note)]??snap(n.note)});
@@ -413,7 +418,26 @@ function voice(note,dur,v,when){audio();const t=Math.max(when??0,ctx.currentTime
  if(!used&&demo){dur??=.7;const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type="triangle";o.frequency.value=440*2**((note-69)/12);f.frequency.value=1300;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18*v/127,t+.045);g.gain.setTargetAtTime(0,t+dur,.06);o.connect(f).connect(g).connect(master);voices.add(o);o.onended=()=>voices.delete(o);o.start(t);o.stop(t+dur+.25)}
  return ()=>releases.forEach(f=>f(ctx.currentTime));
 }
-function draw(){const g=$("grid");g.replaceChildren();for(let r=-1;r<8;r++){const label=document.createElement("span");label.textContent=r<0?"":NAMES[pitches[r]%12];g.append(label);for(let i=0;i<16;i++){const b=document.createElement(r<0?"span":"button");if(r<0)b.textContent=i+1;else{b.dataset.step=i;const n=notes.find(n=>n.note===pitches[r]&&i>=n.start&&i<n.start+n.len);if(n){b.className="active";b.textContent=i===n.start?"●":"–"}else if(evolved.some(e=>e.note===pitches[r]&&e.start===i)){b.className="evolved";b.textContent="●"}b.onclick=()=>{evolved=evolved.filter(e=>e.note!==pitches[r]||e.start!==i);if(n)notes=notes.filter(x=>x!==n);else notes.push({note:pitches[r],start:i,len:Math.min(16-i,+$("length").value)});draw()}}g.append(b)}}}
+// ZURÜCK: merkt sich bis zu 50 frühere Zustände des Patterns samt Tonleiter und Oktave.
+const FIELDS=["preset","root","scale","patternOct"];
+let past=[],shown=null;
+function remember(){
+ past.push({notes:notes.map(n=>({...n})),evolved:evolved.map(n=>({...n})),fields:shown});
+ if(past.length>50)past.shift();
+ $("undo").disabled=false;
+}
+$("undo").onclick=()=>{
+ const x=past.pop();
+ if(!x)return;
+ FIELDS.forEach((id,i)=>$(id).value=x.fields[i]);
+ pitches=scalePitches();markKeys();
+ notes=x.notes;evolved=x.evolved;
+ // Das zurückgeholte Pattern soll auch zu hören sein, deshalb CHAIN anhalten.
+ chainOn=false;playingSlot=null;loops=1;
+ refreshChain();draw();
+ $("undo").disabled=!past.length;
+};
+function draw(){shown=FIELDS.map(id=>$(id).value);const g=$("grid");g.replaceChildren();for(let r=-1;r<8;r++){const label=document.createElement("span");label.textContent=r<0?"":NAMES[pitches[r]%12];g.append(label);for(let i=0;i<16;i++){const b=document.createElement(r<0?"span":"button");if(r<0)b.textContent=i+1;else{b.dataset.step=i;const n=notes.find(n=>n.note===pitches[r]&&i>=n.start&&i<n.start+n.len);if(n){b.className="active";b.textContent=i===n.start?"●":"–"}else if(evolved.some(e=>e.note===pitches[r]&&e.start===i)){b.className="evolved";b.textContent="●"}b.onclick=()=>{remember();evolved=evolved.filter(e=>e.note!==pitches[r]||e.start!==i);if(n)notes=notes.filter(x=>x!==n);else notes.push({note:pitches[r],start:i,len:Math.min(16-i,+$("length").value)});draw()}}g.append(b)}}}
 function preset(random=false){const p=$("preset").value;notes=[];evolved=[];let i=0;while(i<16){const lengths=p==="OSTINATO"?[1,1,2,1,1,2]:p==="LEGATO"?[4,2,2,4,4]:[2,1,1,4,2,2,4];const len=random?[1,2,4][Math.floor(Math.random()*3)]:lengths[notes.length%lengths.length];const seq=(p==="OSTINATO"?[0,4,2,4]:[0,2,4,3,1]).map(degree);notes.push({start:i,len:Math.min(len,16-i),note:random?pitches[Math.floor(Math.random()*pitches.length)]:seq[notes.length%seq.length]});i+=len}draw()}
 // Die Töne werden im Voraus exakt an der Audio-Uhr geplant; der Browser-Timer sorgt nur für Nachschub.
 let nextTime=0;
@@ -441,6 +465,7 @@ $("keep").onclick=()=>{
 [0,1,2].forEach(i=>$("p"+(i+1)).onclick=()=>{
  const x=slots[i];
  if(!x)return;
+ remember();
  $("root").value=x.root;$("scale").value=x.scale;$("patternOct").value=x.oct||0;pitches=scalePitches();markKeys();
  notes=x.notes.map(n=>({...n}));evolved=x.evolved.map(n=>({...n}));
  chainOn=false;playingSlot=null;loops=1;
@@ -508,7 +533,7 @@ function addArrows(el,move){
 }
 document.querySelectorAll("main select").forEach(el=>addArrows(el,d=>{el.selectedIndex=(el.selectedIndex+d+el.options.length)%el.options.length}));
 addArrows($("bpm"),d=>{$("bpm").value=Math.max(30,Math.min(240,(+$("bpm").value||120)+d*5))});
-$("preset").onchange=()=>preset();$("generate").onclick=()=>preset(true);
+$("preset").onchange=()=>{remember();preset()};$("generate").onclick=()=>{remember();preset(true)};
 // NOTE REPEAT / ARPEGGIATOR nach dem Vorbild von Maschine:
 // 1 Taste = der Ton wird wiederholt, ab 2 Tasten = Arpeggio aus den gedrückten Tönen.
 const pressed=new Map(),sounding=new Map(),keyButtons=new Map();
@@ -633,9 +658,9 @@ const swingKnob=makeKnob("swing","SWING",100,0,()=>{});
 $("root").onchange=$("scale").onchange=changeScale;
 $("patternOct").onchange=()=>{changeScale();wantLow()};
 markKeys();showArpMode();
-$("evGo").onclick=evolve;
-$("evOriginal").onclick=()=>{evolved=[];$("evAuto").classList.remove("on");$("evAuto").textContent="AUTO OFF";draw()};
-$("evKeep").onclick=()=>{notes.push(...evolved);evolved=[];draw()};
+$("evGo").onclick=()=>{remember();evolve()};
+$("evOriginal").onclick=()=>{remember();evolved=[];$("evAuto").classList.remove("on");$("evAuto").textContent="AUTO OFF";draw()};
+$("evKeep").onclick=()=>{remember();notes.push(...evolved);evolved=[];draw()};
 $("evAuto").onclick=()=>{$("evAuto").textContent="AUTO "+($("evAuto").classList.toggle("on")?"ON":"OFF")};
 preset();
 refreshChain();
