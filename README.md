@@ -22,10 +22,13 @@ Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Or
 - **Drum.html** – eigenständige Drum Machine
 - **Analog.html** – eigenständiger Analog-Synthesizer
 - **Themes.html** – zentrale Designverwaltung
+- **Acoustic.html** – eigenständiges akustisches Instrument (Piano, Cello, Harp), noch nicht im Studio eingebunden
 
 Dazu kommen:
 
 - **index.html** – Startseite des Online-Links, leitet direkt zu Studio.html weiter.
+- **library/** – Klangbibliothek: alle Klangdateien, ein Unterordner je Instrument. Übersicht und Regeln in `library/README.md`.
+- **buch/** – deutsche Ausgabe des Buchs (Word) und Kapitel 2 als Audio.
 - **archiv/** – ältere Projektstände, die nicht mehr benutzt werden (z. B. `archiv/src.zip`, ein früheres React-Projekt). Nichts darin wird vom Studio geladen.
 
 Zusätzliche Dateien werden nur ergänzt, wenn sie technisch notwendig sind und gemeinsam besprochen wurden.
@@ -336,7 +339,78 @@ Ein übersichtliches Browser-Musikstudio mit zwei eigenständigen Instrumenten u
 
 Erst wenn diese Grundlage zuverlässig funktioniert und verständlich aufgebaut ist, wird das Projekt erweitert.
 
-## 13. NXT ACOUSTIC – Konzept und Prototyp
+## 13. NXT ACOUSTIC
+
+### 13.1 Aktueller Stand – V0.15 (17.12.2026)
+
+Online: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html
+
+Mireks Hörurteil: Das Piano klingt akustisch und sehr menschlich, auch auf dem Handy. Bedienung und Gesamteindruck von V0.14: „alles perfekt“.
+
+**Was beim Öffnen sichtbar ist:** PLAY, Pattern-Auswahl, GENERATE, Zurück (↶), drei Instrumente, Raster, Keyboard mit Oktavenwechsel. Alles Weitere liegt in den Klappbereichen PATTERN und SOUND.
+
+**Standardwerte beim Start (nur nach Absprache mit Mirek ändern)**
+
+| Bereich | Standard | Möglich |
+| --- | --- | --- |
+| Instrument | PIANO (Salamander) | CELLO, HARP, LOCAL PIANO als Reserve |
+| Pattern | LEGATO | OSTINATO, MELODIC, GENERATE |
+| Tempo | 120 BPM | 30–240 |
+| SPEED pro Step | 1/8 | 1/16, 1/4 |
+| Tonleiter | C Major | 12 Grundtöne, 7 Tonleitern |
+| Oktave Pattern / Keyboard | 0 / 0 (C3–C5) | −1 bis +1 |
+| EVOLVE | 50 %, AUTO an, alle 2 Patterns | 0–100 %, 1–4 Patterns |
+| HUMAN DYNAMICS | 50 % | 0–100 % |
+| REVERB | 40 % | 0–100 % |
+| Arpeggiator | an, UP, 1/8, 1 Oktave, GATE 100 %, SWING 0 % | 6 Typen, 1/1 bis 1/32, 3 Oktaven, HOLD |
+| Tasten | 1 Taste = Note Repeat, ab 2 Tasten = Arpeggio | ARP OFF = Ton klingt, solange gehalten |
+| Speicher | P1–P3 leer, CHAIN aus | KEEP füllt, ab 2 Plätzen startet CHAIN |
+| Bereiche | PATTERN und SOUND zugeklappt | EXPAND öffnet beide |
+
+**Zurück (↶):** holt das vorherige Pattern samt Tonleiter und Oktave zurück, bis zu 50 Schritte.
+
+**Bekannte Grenzen:** Cello und Harfe haben zwei Dynamikstufen, das Piano vier. Ob die Knackser der Harfe über Bluetooth weg sind, ist noch nicht ausdrücklich bestätigt. Acoustic ist noch nicht im Studio eingebunden (keine Master-Clock).
+
+### 13.2 NÄCHSTE AUFGABE – Instrumente direkt in der App herunterladen
+
+**Ziel in einem Satz:** Man drückt DOWNLOAD, sieht eine Auswahl von Instrumenten, tippt eines an und kann es kurz darauf spielen – ohne eine Internetseite zu öffnen, ohne ZIP-Dateien und ohne etwas zu entpacken.
+
+**So soll es sich anfühlen**
+
+1. **DOWNLOAD** im Bereich SOUND / LIBRARY antippen. In der App öffnet sich eine Liste.
+2. Jeder Eintrag zeigt: Name, Gruppe (Streicher, Bläser, Tasten, Schlagwerk …), Größe in MB, Anzahl der Dynamikstufen, Quelle und Lizenz.
+3. **PREHEAR** spielt eine kurze Hörprobe, bevor etwas geladen wird.
+4. **LADEN** zeigt einen Fortschrittsbalken und eine Taste zum Abbrechen.
+5. Danach steht das Instrument neben PIANO, CELLO und HARP und bleibt auf diesem Gerät gespeichert, auch ohne Internet.
+6. In derselben Liste lässt es sich wieder **LÖSCHEN**; der belegte Speicher wird angezeigt.
+
+**So wird es gebaut (Vorschlag, einfachste Lösung)**
+
+- Eine Datei `library/katalog.json` beschreibt alle Instrumente mit den Angaben, die heute in `INSTRUMENTS` in Acoustic.html stehen (Ordner, Töne, Stufen, Größe, Lizenz, Hörprobe). Die Liste in der App entsteht aus dieser Datei.
+- Die Klänge werden einmal vorbereitet wie bei Cello und Harfe (geschnitten, gleich laut, MP3, Tonhöhe gemessen) und liegen als Unterordner in `library/`. Die App lädt sie von unserer eigenen Seite. Das vermeidet die Sperre, an der der Philharmonia-Download im Browser bisher scheitert.
+- Gespeichert wird im Browser-Speicher des Geräts. Laden, Wiederholen bei Fehlern und Umschalten gibt es bereits (`loadInstrument`, `libraryBytes`) und werden weiterverwendet.
+- Ein neues Instrument braucht dann nur einen Ordner, eine `LIZENZ.md` und einen Eintrag im Katalog, keine Änderung am Programm.
+
+**Regeln**
+
+- Nur Klänge, deren Lizenz die Weitergabe erlaubt (z. B. CC0, CC BY mit Namensnennung). Gute Quellen: VSCO 2 Community Edition und Versilian Community Sample Library, beide CC0.
+- **Philharmonia gehört nicht in den Katalog:** Die Samples dürfen für Musik genutzt, aber nicht als Samples weitergegeben werden. Wer sie schon hat, kann sie weiter über IMPORT AUDIO laden. Die alten Download-Tasten werden entfernt, sobald der neue Download funktioniert und Mirek zustimmt.
+- Beim Start wird nur geladen, was man braucht. Neue Instrumente kommen nicht ungefragt auf das Gerät.
+
+**In kleinen Schritten**
+
+1. Katalogdatei anlegen und die Liste in der App zeigen, zuerst mit den vorhandenen drei Instrumenten.
+2. Ein neues Instrument vollständig durchspielen (Vorschlag: Solo-Violine oder Marimba): Hörprobe, Laden, Spielen, Löschen.
+3. Nach Mireks Hörtest weitere Instrumente ergänzen.
+
+**Fertig ist die Aufgabe, wenn** Mirek auf dem Handy ein neues Instrument auswählen, vorhören, laden, spielen, die App ohne Internet erneut öffnen bzw. weiterspielen und das Instrument wieder löschen kann, ohne die App zu verlassen.
+
+Hinweis zum letzten Punkt: Die Seite selbst ist heute ohne Internet nicht abrufbar. Ob dafür eine installierbare Version nötig ist, wird bei Schritt 2 gemeinsam entschieden.
+
+**Danach vorgesehen:** Arpeggiator-Rhythmen (Sequence), Einbindung ins Studio mit Master-Clock.
+
+### 13.3 Ursprüngliches Konzept
+
 
 NXT ACOUSTIC verbindet akustische Originalaufnahmen mit elektronischer Musikproduktion. Maximale musikalische Möglichkeiten bei minimaler Bedienungskomplexität.
 
@@ -345,12 +419,14 @@ NXT ACOUSTIC verbindet akustische Originalaufnahmen mit elektronischer Musikprod
 - Download-Fortschritt, Größe, Geschwindigkeit, Restzeit soweit verfügbar, CANCEL und RETRY; PAUSE/RESUME soweit unterstützt. Externe Downloads können vom Browser verwaltet werden.
 - QUICK TEST ist Default (Ziel 3–5 Samples); OPTIMIZED ist eine musikalisch sinnvolle Auswahl; HIGH QUALITY nutzt alle verfügbaren Samples des Instruments. Bei vollständigen Archiven betrifft die Auswahl den Import. Qualitätswechsel ohne Verlust der Patterns.
 - SMART IMPORT erkennt Tonhöhe, Dynamik, Artikulation und Dauer soweit aus den Originaldaten ableitbar. Automatisches Keyboard-Mapping, Multisampling, Multilayering, lokale Favorites und Presets.
-- 16-Step-Raster, variable Notenlängen und Pausen. Instrumententypische Patterns und Musical Random. Sechzehntel-Grundraster, variable Notenlängen, Sequencer SPEED 1:1 als Default, ohne Änderung des Master-Tempos.
-- Keyboard-Arpeggiator standardmäßig ON, sanfter CLASSIC-Stil, 1/4, eine Oktave. Einstellbare Richtung und Rate. Einzelne Taste kann eine harmonische Figur erzeugen, mehrere Tasten liefern Akkordtöne.
-- HUMAN DYNAMICS global standardmäßig ON (25 % als Startwert), insbesondere für generierte Patterns, außerdem Keyboard, Arpeggio und Sequencer. Sanfte musikalische Velocity-Variation, automatische Dynamik-Layer-Auswahl soweit vorhanden; sonst Lautstärkevariation. 0 % deaktiviert die Variation. Timing bleibt präzise.
+- 16-Step-Raster, variable Notenlängen und Pausen. Instrumententypische Patterns und Musical Random. Variable Notenlängen, Sequencer SPEED 1/16, 1/8 (Default) oder 1/4 pro Step, ohne Änderung des Master-Tempos.
+- Keyboard-Arpeggiator standardmäßig ON, UP, 1/8, eine Oktave. Einzelne Taste = Note Repeat, ab zwei Tasten Arpeggio aus den gedrückten Tönen.
+- HUMAN DYNAMICS global standardmäßig ON (50 % als Startwert), insbesondere für generierte Patterns, außerdem Keyboard, Arpeggio und Sequencer. Sanfte musikalische Velocity-Variation, automatische Dynamik-Layer-Auswahl soweit vorhanden; sonst Lautstärkevariation. 0 % deaktiviert die Variation. Timing bleibt präzise.
 - Warme Farben, Holzrahmen, gemeinsames Raster, silberne Regler, EXPAND/MINIMAL gemäß Abschnitt 6.
 
-### V0.1 – erster eigenständiger Test
+### 13.4 Verlauf (ältere Stände, nur zum Nachlesen)
+
+#### V0.1 – erster eigenständiger Test
 
 Acoustic.html: Cello als erstes Ziel, lokale Originalsamples, Keyboard, zwei Klangschichten, drei Patterns, variable Notenlängen, einfacher Musical Random und Arpeggiator, Human Dynamics, Favorites. Anbieterlinks und lokaler Import als sichere erste Stufe; direkter Download und ZIP-Automatik abhängig von Anbieter, Browser und Nutzungsrechten. Keine Samples auf GitHub veröffentlichen.
 
@@ -358,7 +434,7 @@ Erst hören und spielen, danach erweitern. Studio, Drum, Analog und Master-Clock
 
 Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-Klang, lokalen Audio-Dateiimport, einfache Tonhöhen-/Dynamikerkennung aus Dateinamen, zwei Layer, Keyboard-Arpeggiator, drei Patterns, Human Dynamics, variable Notenlängen und einen lokalen Favorite. Importfortschritt, CANCEL und RETRY vorhanden; externe Downloads über Anbieterlinks und Browser. ZIP muss noch lokal entpackt werden; direkte Preview, Download-Automatik, vollständige Artikulationsanalyse und Studio-Integration offen. Browser- und Hörtest stehen aus. Testlink: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html
 
-### Aktueller Stand – 17.12.2026 (V0.7)
+#### Stand V0.7 – 17.12.2026
 
 - Eigenständiges Acoustic.html; Studio, Drum, Analog und Master-Clock unverändert.
 - LOCAL PIANO erzeugt lokal 40 synthetische Samples: fünf Tonhöhen, vier Dynamikstufen PP/P/F/FF, zwei Klangschichten Hammer/Strings und Resonance. Klangfarben unterscheiden sich durch Obertöne, Anschlag und Hammergeräusch. Mireks Hörurteil: noch zu synthetisch; echte Klavieraufnahmen sind nächstes Ziel.
@@ -367,6 +443,54 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - Philharmonia-Auswahl und Downloadversuch implementiert, aber Download nicht erfolgreich bestätigt. Allgemeiner Bibliotheksdownload, echte PREHEAR-Vorschau und ZIP-Automatik werden zurückgestellt, nicht aufgegeben.
 - Nächste Priorität: Salamander Grand Piano V3 (Yamaha C5, CC BY 3.0 laut Anbieter; konkrete Dateien und Lizenzhinweise vor Integration prüfen). Kleine Auswahl echter Samples mit vier deutlich unterschiedlichen Dynamikstufen als Default, automatische Erstladung und lokale Speicherung; synthetisches Piano als Offline-Reserve. Später vollständige Bibliothek mit bis zu 16 Dynamikstufen. Dynamikstufen und unabhängig regelbare Klangschichten sind unterschiedliche Funktionen; Resonanzsamples separat prüfen. Keine bloße Lautstärkevariation als Ersatz für echte Klangfarben.
 - Testlink: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html?v=7
+
+#### SALAMANDER PIANO – 17.12.2026 (V0.8, Claude)
+
+- Neuer Standardklang in Acoustic.html: echte Aufnahmen eines Yamaha-C5-Flügels von Alexander Holm (CC BY 3.0). Quelle, Lizenz und Änderungen stehen in `library/salamander-piano/LIZENZ.md`. Diese Lizenz erlaubt die Weitergabe mit Namensnennung; die Regel „Keine Samples auf GitHub veröffentlichen“ gilt weiter für Philharmonia.
+- 44 Aufnahmen (4,1 MB): 11 Töne von C3 bis C6, je vier echte Dynamikstufen. Die Tasten PP/P/F/FF spielen genau diese Stufen. Idee, Tonzonen und Stufenauswahl stammen aus dem alten Projekt (`archiv/src.zip`, akoustikPianoEngine.ts); Filz, Hall und Pedal sind bewusst noch nicht dabei.
+- Töne klingen mit Dämpfer weich aus. Ohne ARP klingt eine Taste, solange sie gehalten wird.
+- Der Browser speichert die Aufnahmen nach dem ersten Laden. Sind sie nicht erreichbar, übernimmt LOCAL PIANO als Reserve; RETRY lädt erneut.
+- Technisch geprüft in Chromium (Desktop 1200 px, Handy 390 px): Laden, vier Stufen, PLAY/STOP, Halten/Loslassen, Favorite, Reserve, keine Programmfehler. **Hörtest durch Mirek steht aus.**
+- Nächster Schritt nach bestandenem Hörtest: Download weiterer Instrumente.
+
+#### REVERB, EVOLVE, SPEED – 17.12.2026 (V0.9, Claude)
+
+- **REVERB:** silberner Drehregler, 0–100 %, Start 40 % (seit V0.11). Warmer Holzraum aus dem alten Projekt (akoustikPianoEngine.ts).
+- **EVOLVE** wie in ANALOG: INTENSITY (Start 25 %), EVOLVE, ORIGINAL, KEEP, AUTO (Start an) und EVERY 1–4 Patterns (Start 2). Zusatznoten erscheinen türkis und etwas leiser; das eigene Pattern bleibt unverändert. Unterschied zu ANALOG: Zusatznoten dürfen auch über liegenden Noten erklingen und werden dann nach harmonierenden Intervallen ausgewählt.
+- **SPEED** ist jetzt der Notenwert pro Step wie RATE in ANALOG: 1/16, 1/8 (Default), 1/4. Ersetzt 1:1, 1:2, 1:4. Die Notenlänge wird deshalb in Steps angegeben.
+- **Timing:** Der Sequencer plant die Töne im Voraus an der Audio-Uhr und wackelt nicht mehr. Master-Clock und Studio sind unverändert.
+- Technisch in Chromium geprüft (Desktop und Handy). **Hörtest durch Mirek steht aus.**
+
+#### SCALES, NOTE REPEAT, ARPEGGIATOR – 17.12.2026 (V0.10, Claude)
+
+- **ROOT / SCALE:** dieselben 7 Tonleitern wie in ANALOG, Default C Major. Gelten für Raster, Patterns, GENERATE, EVOLVE, PREHEAR und Keyboard. Beim Wechsel behalten vorhandene Noten ihre Stufe. Tasten außerhalb der Tonleiter sind abgedunkelt und spielen den nächsten passenden Ton; mit Chromatic sind alle 12 Töne frei.
+- **Arpeggiator nach dem Vorbild von Maschine (Native Instruments):** 1 Taste = NOTE REPEAT, ab 2 Tasten = ARPEGGIO. TYPE: Up, Down, Up & Down, Order Played, Chord, dazu Random. RATE 1/1 bis 1/32 mit Triolen und Punktierten (Default 1/8), OCTAVES 1–3, GATE 0–200 %, SWING, HOLD. Läuft der Sequencer, steigt der Arpeggiator im Takt ein. Von Maschine noch nicht enthalten: Sequence, Retrigger, Repeat, Offset, Inversion, Dynamic.
+- ARP SPEED entfällt, weil RATE den ganzen Bereich abdeckt.
+- **HUMAN DYNAMICS** und **EVOLVE INTENSITY:** Default 50 %, bis 100 %. Beide als silberne Drehregler.
+- Computertastatur: A W S E D F T G Z H U J K spielt C bis C.
+- Technisch in Chromium geprüft. **Hörtest durch Mirek steht aus.** Klangurteil Mirek zu V0.9: klingt akustisch, gefällt.
+
+#### PATTERNS P1–P3 UND DREI INSTRUMENTE – 17.12.2026 (V0.11, Claude)
+
+- **KEEP / P1 / P2 / P3 / CHAIN / RESET** wie in ANALOG: KEEP legt das Pattern samt Tonleiter und türkisen EVOLVE-Noten im nächsten freien Platz ab. Ab zwei Plätzen startet CHAIN: jedes Pattern läuft zweimal, Reihenfolge P1-P2 bzw. P1-P2-P1-P3. Antippen von P1–P3 lädt das Pattern und beendet CHAIN. Abweichung zu ANALOG: CHAIN beginnt immer am Pattern-Anfang.
+- **INSTRUMENT:** SALAMANDER PIANO (beim Start aktiv), CELLO, HARP und LOCAL PIANO als Reserve, umschaltbar auch während der Wiedergabe. Cello und Harfe werden erst beim ersten Antippen geladen. Quellen: Versilian Studios, CC0.
+- Cello und Harfe haben zwei echte Dynamikstufen (Salamander: vier). PP/P nutzen die leise, F/FF die laute Aufnahme.
+- **Neues Instrument hinzufügen:** Unterordner in `library/` anlegen und einen Eintrag in `INSTRUMENTS` in Acoustic.html ergänzen.
+- REVERB Default 40 %.
+- Technisch in Chromium geprüft. **Hörtest von Cello, Harfe und CHAIN durch Mirek steht aus.** V0.10 hat Mirek auf dem Handy gehört: klingt akustisch.
+
+#### Laden der Instrumente – 17.12.2026 (V0.12, Claude)
+
+- Nach dem Start holt Acoustic.html Cello und Harfe im Hintergrund; das Umschalten geht danach auch ohne Verbindung. Fehlgeschlagene Dateien werden bis zu dreimal versucht, die Meldung nennt den Grund.
+- Anlass: Mirek konnte Cello und Harfe zeitweise nicht laden, kurz darauf ging es. Ursache nicht sicher geklärt.
+- Die Philharmonia-Tasten (STRINGS, WOODWIND, BRASS, PERCUSSION, DOWNLOAD) funktionieren noch nicht und stehen deshalb als „in Arbeit“ nur in EXPAND.
+
+#### EINFACHER EINSTIEG, OKTAVEN, WENIGER KNACKSER – 17.12.2026 (V0.14, Claude)
+
+- **Erster Blick (Wunsch Mirek):** sichtbar sind nur PLAY, Pattern-Auswahl, GENERATE, die drei Instrumente, Raster und Keyboard. Alles Weitere liegt in zwei Klappbereichen: **PATTERN** (Tempo, Tonleiter, Speicher, Evolve) und **SOUND** (Reverb, Dynamik, Arpeggiator, Test, Library). EXPAND öffnet beide, MINIMAL schließt beide. Es wurde nichts entfernt.
+- **Pfeile ‹ ›** an jeder Auswahl und an BPM: ein Tipp wechselt zum nächsten Wert, die Mitte öffnet weiterhin die Liste. Auf Touch-Geräten sind Tasten und Keyboard größer.
+- **Oktaven:** Keyboard −1 / 0 / +1 (C2 bis C6) direkt über den Tasten, Pattern-Oktave OCT im Bereich PATTERN. Dafür 30 zusätzliche tiefe Aufnahmen, die erst bei Oktave −1 geladen werden.
+- **Knackser bei der Harfe** (Mirek, Handy über Bluetooth): In den Harfenaufnahmen kein hörbarer Fehler gefunden; die Harfe hielt aber viele Töne lange und rechnete rund 50 % mehr als das Piano. Entlastung: kürzerer Nachklang, höchstens 20 Töne gleichzeitig, größere Audiopuffer auf Handys, mehr Vorausplanung, weiches Ausblenden bei STOP, Limiter für Spitzen. **Wirkung auf dem Handy noch nicht bestätigt.**
 
 ## Projektteam
 
