@@ -410,6 +410,13 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - Anlass: Mirek konnte Cello und Harfe zeitweise nicht laden, kurz darauf ging es. Ursache nicht sicher geklärt.
 - Die Philharmonia-Tasten (STRINGS, WOODWIND, BRASS, PERCUSSION, DOWNLOAD) funktionieren noch nicht und stehen deshalb als „in Arbeit“ nur in EXPAND.
 
+### EINFACHER EINSTIEG, OKTAVEN, WENIGER KNACKSER – 17.12.2026 (V0.14, Claude)
+
+- **Erster Blick (Wunsch Mirek):** sichtbar sind nur PLAY, Pattern-Auswahl, GENERATE, die drei Instrumente, Raster und Keyboard. Alles Weitere liegt in zwei Klappbereichen: **PATTERN** (Tempo, Tonleiter, Speicher, Evolve) und **SOUND** (Reverb, Dynamik, Arpeggiator, Test, Library). EXPAND öffnet beide, MINIMAL schließt beide. Es wurde nichts entfernt.
+- **Pfeile ‹ ›** an jeder Auswahl und an BPM: ein Tipp wechselt zum nächsten Wert, die Mitte öffnet weiterhin die Liste. Auf Touch-Geräten sind Tasten und Keyboard größer.
+- **Oktaven:** Keyboard −1 / 0 / +1 (C2 bis C6) direkt über den Tasten, Pattern-Oktave OCT im Bereich PATTERN. Dafür 30 zusätzliche tiefe Aufnahmen, die erst bei Oktave −1 geladen werden.
+- **Knackser bei der Harfe** (Mirek, Handy über Bluetooth): In den Harfenaufnahmen kein hörbarer Fehler gefunden; die Harfe hielt aber viele Töne lange und rechnete rund 50 % mehr als das Piano. Entlastung: kürzerer Nachklang, höchstens 20 Töne gleichzeitig, größere Audiopuffer auf Handys, mehr Vorausplanung, weiches Ausblenden bei STOP, Limiter für Spitzen. **Wirkung auf dem Handy noch nicht bestätigt.**
+
 ## Projektteam
 
 - Mirek Balonis – Projektinhaber, kreative Leitung und Musikproduktion.
