@@ -368,6 +368,16 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - Nächste Priorität: Salamander Grand Piano V3 (Yamaha C5, CC BY 3.0 laut Anbieter; konkrete Dateien und Lizenzhinweise vor Integration prüfen). Kleine Auswahl echter Samples mit vier deutlich unterschiedlichen Dynamikstufen als Default, automatische Erstladung und lokale Speicherung; synthetisches Piano als Offline-Reserve. Später vollständige Bibliothek mit bis zu 16 Dynamikstufen. Dynamikstufen und unabhängig regelbare Klangschichten sind unterschiedliche Funktionen; Resonanzsamples separat prüfen. Keine bloße Lautstärkevariation als Ersatz für echte Klangfarben.
 - Testlink: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html?v=7
 
+### SALAMANDER PIANO – 17.12.2026 (V0.8, Claude)
+
+- Neuer Standardklang in Acoustic.html: echte Aufnahmen eines Yamaha-C5-Flügels von Alexander Holm (CC BY 3.0). Quelle, Lizenz und Änderungen stehen in `samples/salamander/LIZENZ.md`. Diese Lizenz erlaubt die Weitergabe mit Namensnennung; die Regel „Keine Samples auf GitHub veröffentlichen“ gilt weiter für Philharmonia.
+- 44 Aufnahmen (4,1 MB): 11 Töne von C3 bis C6, je vier echte Dynamikstufen. Die Tasten PP/P/F/FF spielen genau diese Stufen. Idee, Tonzonen und Stufenauswahl stammen aus dem alten Projekt (`archiv/src.zip`, akoustikPianoEngine.ts); Filz, Hall und Pedal sind bewusst noch nicht dabei.
+- Töne klingen mit Dämpfer weich aus. Ohne ARP klingt eine Taste, solange sie gehalten wird.
+- Der Browser speichert die Aufnahmen nach dem ersten Laden. Sind sie nicht erreichbar, übernimmt LOCAL PIANO als Reserve; RETRY lädt erneut.
+- Technisch geprüft in Chromium (Desktop 1200 px, Handy 390 px): Laden, vier Stufen, PLAY/STOP, Halten/Loslassen, Favorite, Reserve, keine Programmfehler. **Hörtest durch Mirek steht aus.**
+- Nächster Schritt nach bestandenem Hörtest: Download weiterer Instrumente.
+- Noch offen: genaueres Sequencer-Timing; der Arpeggiator spielt bei einer Einzeltaste immer Moll.
+
 ## Projektteam
 
 - Mirek Balonis – Projektinhaber, kreative Leitung und Musikproduktion.
