@@ -346,7 +346,7 @@ NXT ACOUSTIC verbindet akustische Originalaufnahmen mit elektronischer Musikprod
 - Download-Fortschritt, Größe, Geschwindigkeit, Restzeit soweit verfügbar, CANCEL und RETRY; PAUSE/RESUME soweit unterstützt. Externe Downloads können vom Browser verwaltet werden.
 - QUICK TEST ist Default (Ziel 3–5 Samples); OPTIMIZED ist eine musikalisch sinnvolle Auswahl; HIGH QUALITY nutzt alle verfügbaren Samples des Instruments. Bei vollständigen Archiven betrifft die Auswahl den Import. Qualitätswechsel ohne Verlust der Patterns.
 - SMART IMPORT erkennt Tonhöhe, Dynamik, Artikulation und Dauer soweit aus den Originaldaten ableitbar. Automatisches Keyboard-Mapping, Multisampling, Multilayering, lokale Favorites und Presets.
-- 16-Step-Raster, variable Notenlängen und Pausen. Instrumententypische Patterns und Musical Random. Sechzehntel-Grundraster, variable Notenlängen, Sequencer SPEED 1:1 als Default, ohne Änderung des Master-Tempos.
+- 16-Step-Raster, variable Notenlängen und Pausen. Instrumententypische Patterns und Musical Random. Variable Notenlängen, Sequencer SPEED 1/16, 1/8 (Default) oder 1/4 pro Step, ohne Änderung des Master-Tempos.
 - Keyboard-Arpeggiator standardmäßig ON, sanfter CLASSIC-Stil, 1/4, eine Oktave. Einstellbare Richtung und Rate. Einzelne Taste kann eine harmonische Figur erzeugen, mehrere Tasten liefern Akkordtöne.
 - HUMAN DYNAMICS global standardmäßig ON (25 % als Startwert), insbesondere für generierte Patterns, außerdem Keyboard, Arpeggio und Sequencer. Sanfte musikalische Velocity-Variation, automatische Dynamik-Layer-Auswahl soweit vorhanden; sonst Lautstärkevariation. 0 % deaktiviert die Variation. Timing bleibt präzise.
 - Warme Farben, Holzrahmen, gemeinsames Raster, silberne Regler, EXPAND/MINIMAL gemäß Abschnitt 6.
@@ -377,7 +377,15 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - Der Browser speichert die Aufnahmen nach dem ersten Laden. Sind sie nicht erreichbar, übernimmt LOCAL PIANO als Reserve; RETRY lädt erneut.
 - Technisch geprüft in Chromium (Desktop 1200 px, Handy 390 px): Laden, vier Stufen, PLAY/STOP, Halten/Loslassen, Favorite, Reserve, keine Programmfehler. **Hörtest durch Mirek steht aus.**
 - Nächster Schritt nach bestandenem Hörtest: Download weiterer Instrumente.
-- Noch offen: genaueres Sequencer-Timing; der Arpeggiator spielt bei einer Einzeltaste immer Moll.
+- Noch offen: Der Arpeggiator spielt bei einer Einzeltaste immer Moll.
+
+### REVERB, EVOLVE, SPEED – 17.12.2026 (V0.9, Claude)
+
+- **REVERB:** silberner Drehregler, 0–100 %, Start 20 %. Warmer Holzraum aus dem alten Projekt (akoustikPianoEngine.ts).
+- **EVOLVE** wie in ANALOG: INTENSITY (Start 25 %), EVOLVE, ORIGINAL, KEEP, AUTO (Start an) und EVERY 1–4 Patterns (Start 2). Zusatznoten erscheinen türkis und etwas leiser; das eigene Pattern bleibt unverändert. Unterschied zu ANALOG: Zusatznoten dürfen auch über liegenden Noten erklingen und werden dann nach harmonierenden Intervallen ausgewählt.
+- **SPEED** ist jetzt der Notenwert pro Step wie RATE in ANALOG: 1/16, 1/8 (Default), 1/4. Ersetzt 1:1, 1:2, 1:4. Die Notenlänge wird deshalb in Steps angegeben.
+- **Timing:** Der Sequencer plant die Töne im Voraus an der Audio-Uhr und wackelt nicht mehr. Master-Clock und Studio sind unverändert.
+- Technisch in Chromium geprüft (Desktop und Handy). **Hörtest durch Mirek steht aus.**
 
 ## Projektteam
 

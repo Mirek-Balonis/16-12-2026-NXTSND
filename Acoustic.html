@@ -1,10 +1,19 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NXT ACOUSTIC</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111;color:#e8dfc7;font:14px system-ui}main{max-width:1200px;margin:auto;padding:12px;border:12px solid #86502c;border-image:repeating-linear-gradient(5deg,#4b2514,#a86a36 5px,#74401e 9px) 12;background:#211f1b}h1{font-size:22px;margin:0;color:#d9a365}h3{font-size:12px;color:#d9a365}section{border-top:1px solid #655c49;margin-top:10px;padding-top:8px}button,select,input{font:inherit;color:inherit;background:#39342d;border:1px solid #77654c;border-radius:3px;min-height:30px}button{cursor:pointer}button.on{background:#a16e38}a{color:#e1b77e} .bar{display:flex;gap:4px;flex-wrap:wrap;align-items:center}#grid{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:2px}#grid>*{min-width:0;height:30px;padding:0;text-align:center;font-size:11px}#grid button.active{background:#b8894e}#grid button.head{outline:2px solid #eee;outline-offset:-2px}#keys{display:flex;position:relative;height:90px;touch-action:none}#keys button{flex:1;min-width:0;background:#e2ded5;color:#222;border-color:#333;align-self:stretch;padding:0;font-size:10px}#keys button.black{position:absolute;height:55px;background:#24211e;color:white;z-index:2}#keys button.held{background:#c18b49}body.minimal .extra{display:none}progress{width:100%;accent-color:#b8894e}label{display:inline-flex;gap:5px;align-items:center}input[type=number]{width:65px}input[type=range]{max-width:110px}#status{overflow-wrap:anywhere} .muted{color:#b7a992;font-size:12px}
-</style></head><body class="minimal"><main><h1>NXT ACOUSTIC <small>V0.8</small></h1><p>SALAMANDER PIANO · MULTISAMPLING</p>
-<div class="bar"><button id="play">▶ PLAY</button><button id="stop" hidden>STOP</button><label>BPM <input id="bpm" type="number" min="30" max="240" value="120"></label><label>SEQUENCER SPEED <select id="speed"><option value="1" selected>1:1</option><option value="2">1:2</option><option value="4">1:4</option></select></label><button class="expand" id="expand">EXPAND ▾</button><select id="preset"><option>LEGATO</option><option>OSTINATO</option><option>MELODIC</option></select><button id="generate">GENERATE</button><select id="length" title="Notenlänge"><option value="1" selected>1/16</option><option value="2">1/8</option><option value="4">1/4</option><option value="8">1/2</option></select></div>
-<div id="grid"></div><section><h3>KEYBOARD</h3><div class="bar"><button id="arp" class="on">ARP ON</button><select id="rate"><option value="4">1/4</option><option value="8">1/2</option><option value="2">1/8</option><option value="1">1/16</option></select><label>ARP SPEED <select id="arpSpeed"><option value="1">1</option><option value="2">1/2</option><option value="4">1/4</option></select></label><select id="direction"><option>CLASSIC</option><option>UP</option><option>DOWN</option><option>RANDOM</option></select><label>HUMAN DYNAMICS <input id="human" type="range" min="0" max="45" value="25"><output id="hv">25%</output></label></div><div class="bar" id="audition"><span>DYNAMICS TEST</span><button data-vel="25">PP</button><button data-vel="55">P</button><button data-vel="90">F</button><button data-vel="120">FF</button></div><div id="keys"></div></section>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#e8dfc7;font:14px system-ui}main{max-width:1200px;margin:auto;padding:12px;border:12px solid #86502c;border-image:repeating-linear-gradient(5deg,#4b2514,#a86a36 5px,#74401e 9px) 12;background:#211f1b}h1{font-size:22px;margin:0;color:#d9a365}h3{font-size:12px;color:#d9a365}section{border-top:1px solid #655c49;margin-top:10px;padding-top:8px}button,select,input{font:inherit;color:inherit;background:#39342d;border:1px solid #77654c;border-radius:3px;min-height:30px}button{cursor:pointer}button.on{background:#a16e38}a{color:#e1b77e} .bar{display:flex;gap:4px;flex-wrap:wrap;align-items:center}#grid{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:2px}#grid>*{min-width:0;height:30px;padding:0;text-align:center;font-size:11px}#grid button.active{background:#b8894e}#grid button.head{outline:2px solid #eee;outline-offset:-2px}#keys{display:flex;position:relative;height:90px;touch-action:none}#keys button{flex:1;min-width:0;background:#e2ded5;color:#222;border-color:#333;align-self:stretch;padding:0;font-size:10px}#keys button.black{position:absolute;height:55px;background:#24211e;color:white;z-index:2}#keys button.held{background:#c18b49}body.minimal .extra{display:none}progress{width:100%;accent-color:#b8894e}label{display:inline-flex;gap:5px;align-items:center}input[type=number]{width:65px}input[type=range]{max-width:110px}#status{overflow-wrap:anywhere}
+.knob{width:54px;display:inline-flex;flex-direction:column;align-items:center;font-size:10px;gap:3px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+.knob i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:repeating-conic-gradient(from -135deg,#8b8069 0 2deg,transparent 2deg 27deg);}
+.knob b{width:30px;height:30px;border-radius:50%;background:conic-gradient(#f4f4f2,#8d8d8b,#e2e2e0,#7d7d7b,#f4f4f2);border:1px solid #2b2926;position:relative}
+.knob b:after{content:"";position:absolute;left:calc(50% - 1.5px);top:2px;width:3px;height:11px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #3a3732}
+.knob output{color:#ff9d3c;font-size:11px}
+.knob:focus-visible{outline:2px solid #e1b77e;outline-offset:2px}
+.modules{display:flex;gap:8px 28px;flex-wrap:wrap}.modules h3{margin:4px 0 8px}
+#grid button.evolved{background:#2f8f8b;color:#fff}
+.muted{color:#b7a992;font-size:12px}
+</style></head><body class="minimal"><main><h1>NXT ACOUSTIC <small>V0.9</small></h1><p>SALAMANDER PIANO · MULTISAMPLING</p>
+<div class="bar"><button id="play">▶ PLAY</button><button id="stop" hidden>STOP</button><label>BPM <input id="bpm" type="number" min="30" max="240" value="120"></label><label>SPEED <select id="speed" title="Notenwert pro Step"><option value="1">1/16</option><option value="2" selected>1/8</option><option value="4">1/4</option></select></label><button class="expand" id="expand">EXPAND ▾</button><select id="preset"><option>LEGATO</option><option>OSTINATO</option><option>MELODIC</option></select><button id="generate">GENERATE</button><select id="length" title="Länge neu gesetzter Noten in Steps"><option value="1" selected>1 STEP</option><option value="2">2 STEPS</option><option value="4">4 STEPS</option><option value="8">8 STEPS</option></select></div>
+<div id="grid"></div><section class="modules"><div><h3>EVOLVE</h3><div class="bar"><span class="knob" id="evIntensity"></span><button id="evGo">EVOLVE</button><button id="evOriginal">ORIGINAL</button><button id="evKeep" title="Variation fest übernehmen">KEEP</button><button id="evAuto" class="on" title="Neue Variation automatisch beim Wiederholen">AUTO ON</button><label>EVERY <select id="evEvery"><option value="1">1 PATTERN</option><option value="2" selected>2 PATTERNS</option><option value="3">3 PATTERNS</option><option value="4">4 PATTERNS</option></select></label></div></div><div><h3>REVERB</h3><span class="knob" id="reverb"></span></div></section><section><h3>KEYBOARD</h3><div class="bar"><button id="arp" class="on">ARP ON</button><select id="rate"><option value="4">1/4</option><option value="8">1/2</option><option value="2">1/8</option><option value="1">1/16</option></select><label>ARP SPEED <select id="arpSpeed"><option value="1">1</option><option value="2">1/2</option><option value="4">1/4</option></select></label><select id="direction"><option>CLASSIC</option><option>UP</option><option>DOWN</option><option>RANDOM</option></select><label>HUMAN DYNAMICS <input id="human" type="range" min="0" max="45" value="25"><output id="hv">25%</output></label></div><div class="bar" id="audition"><span>DYNAMICS TEST</span><button data-vel="25">PP</button><button data-vel="55">P</button><button data-vel="90">F</button><button data-vel="120">FF</button></div><div id="keys"></div></section>
 <section><h3>LIBRARY · QUICK TEST</h3><div class="bar"><button id="prehear">▶ PREHEAR</button><div id="banks" class="bar"><button class="on" data-bank="Strings">STRINGS</button><button data-bank="Woodwind">WOODWIND</button><button data-bank="Brass">BRASS</button><button data-bank="Percussion">PERCUSSION</button></div><button id="download">↓ DOWNLOAD STRINGS</button><select id="quality"><option>QUICK TEST</option><option>OPTIMIZED</option><option>HIGH QUALITY</option></select><select id="layer"><option value="0">LAYER 1</option><option value="1">LAYER 2</option></select><button id="pick">IMPORT AUDIO</button><input id="files" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac" multiple hidden><button id="cancel">CANCEL</button><button id="retry">RETRY</button></div><progress id="progress" max="1" value="0"></progress><p id="status" role="status">SALAMANDER PIANO wird geladen …</p><button id="grand" class="on">SALAMANDER PIANO</button><button id="demo">LOCAL PIANO</button><button id="save">★ SAVE FAVORITE</button><button id="restore">LOAD FAVORITE</button><p class="muted">SALAMANDER PIANO: echte Aufnahmen eines Yamaha-C5-Flügels von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, gekürzte Auswahl. LOCAL PIANO (Reserve) ist ein lokal erzeugtes, klavierähnliches Sample-Instrument, keine akustische Originalaufnahme. DOWNLOAD versucht das gewählte offizielle Archiv direkt zu laden; bei Server- oder Browserfehler erscheint eine Meldung. ZIP lokal entpacken.</p></section>
 <section class="extra"><h3>LAYERS / MAPPING</h3><label>Layer 1 <input id="vol0" type="range" min="0" max="100" value="75"></label><label>Layer 2 <input id="vol1" type="range" min="0" max="100" value="35"></label><div id="mapping"></div></section></main>
 <script>
@@ -12,9 +21,71 @@
 const $=id=>document.getElementById(id);
 let ctx,master,playing=false,timer,arpTimer,step=0,notes=[],layers=[[],[]],held=new Set(),arpIndex=0,importToken=0,lastFiles=[],voices=new Set(),demo=true;
 const pitches=[72,71,69,67,65,64,62,60],names=["C","B","A","G","F","E","D","C"];
+// Silberner Drehregler nach dem Drehregler-Standard (README, Abschnitt 6).
+// Ziehen nach oben/unten, Pfeiltasten oder Doppelklick für den Startwert.
+function makeKnob(id,name,max,start,onChange){
+ const el=$(id),cap=document.createElement("b"),ring=document.createElement("i"),out=document.createElement("output"),label=document.createElement("span");
+ label.textContent=name;ring.append(cap);el.append(label,ring,out);
+ el.tabIndex=0;el.setAttribute("role","slider");el.setAttribute("aria-label",name);
+ el.setAttribute("aria-valuemin",0);el.setAttribute("aria-valuemax",max);
+ const knob={value:start,set(v){
+ knob.value=Math.round(Math.max(0,Math.min(max,v)));
+ cap.style.transform="rotate("+(-135+270*knob.value/max)+"deg)";
+ out.textContent=knob.value+"%";el.setAttribute("aria-valuenow",knob.value);
+ onChange(knob.value);
+ }};
+ let drag=null;
+ el.onpointerdown=e=>{drag={y:e.clientY,value:knob.value};el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{if(drag)knob.set(drag.value+(drag.y-e.clientY)*max/150)};
+ el.onpointerup=el.onpointercancel=()=>{drag=null};
+ el.ondblclick=()=>knob.set(start);
+ el.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();knob.set(knob.value+d*5)}};
+ knob.set(start);
+ return knob;
+}
+// REVERB: warmer Holzraum, übernommen aus dem alten Projekt (akoustikPianoEngine.ts).
+let wet=null;
+function roomImpulse(){
+ const sr=ctx.sampleRate,length=Math.floor(sr*2.15),impulse=ctx.createBuffer(2,length,sr);
+ const reflections=[[.011,.55],[.019,-.42],[.029,.34],[.043,-.25]].map(([t,a])=>[Math.floor(sr*t),a]);
+ for(let c=0;c<2;c++){
+ const a=impulse.getChannelData(c);
+ let low=0;
+ for(let i=0;i<length;i++){
+ const t=i/sr,decay=Math.exp(-t*2.55)*(1-i/length);
+ low+=Math.max(.06,.34*Math.exp(-t*1.4))*((Math.random()*2-1)*decay-low);
+ a[i]=low*.54;
+ }
+ for(const [i,amp] of reflections)a[i]+=amp*(c?-.28:.34);
+ }
+ return impulse;
+}
+function setupReverb(){
+ const room=ctx.createConvolver();
+ wet=ctx.createGain();
+ room.buffer=roomImpulse();
+ wet.gain.value=reverbGain();
+ master.connect(ctx.destination);
+ master.connect(room).connect(wet).connect(ctx.destination);
+}
+function reverbGain(){return reverbKnob.value/100*2}
+// EVOLVE wie in ANALOG: Zusatznoten in Türkis, das eigene Pattern bleibt unverändert.
+let evolved=[],loops=0;
+function evolve(){
+ evolved=[];
+ const chance=evolveKnob.value/100;
+ for(let i=0;i<16;i++){
+ if(Math.random()>=chance)continue;
+ const sounding=notes.filter(n=>i>=n.start&&i<n.start+n.len).map(n=>n.note);
+ // Nur Töne, die mit den gerade klingenden Noten harmonieren (Terz, Quarte, Quinte, Sexte, Oktave).
+ const fits=pitches.filter(p=>sounding.every(n=>[3,4,5,7,8,9,12].includes(Math.abs(p-n))));
+ if(fits.length)evolved.push({note:fits[Math.floor(Math.random()*fits.length)],start:i,len:1});
+ }
+ draw();
+}
 // Aktive Klangquelle: "salamander" (Standard), "local" (Reserve) oder "import".
 let source="salamander";
-function audio(){if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.65;master.connect(ctx.destination);if(source==="local")makePiano()}ctx.resume();return ctx}
+function audio(){if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.65;setupReverb();if(source==="local")makePiano()}ctx.resume();return ctx}
 function setSource(name){
  source=name;
  $("grand").classList.toggle("on",name==="salamander");
@@ -147,11 +218,31 @@ function voice(note,dur,v,when){audio();const t=when??ctx.currentTime;let used=s
  if(!used&&demo){dur??=.7;const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type="triangle";o.frequency.value=440*2**((note-69)/12);f.frequency.value=1300;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18*v/127,t+.045);g.gain.setTargetAtTime(0,t+dur,.06);o.connect(f).connect(g).connect(master);voices.add(o);o.onended=()=>voices.delete(o);o.start(t);o.stop(t+dur+.25)}
  return ()=>releases.forEach(f=>f(ctx.currentTime));
 }
-function draw(){const g=$("grid");g.replaceChildren();for(let r=-1;r<8;r++){const label=document.createElement("span");label.textContent=r<0?"NOTE":names[r];g.append(label);for(let i=0;i<16;i++){const b=document.createElement(r<0?"span":"button");if(r<0)b.textContent=i+1;else{b.dataset.step=i;const n=notes.find(n=>n.note===pitches[r]&&i>=n.start&&i<n.start+n.len);if(n){b.className="active";b.textContent=i===n.start?"●":"–"}b.onclick=()=>{if(n)notes=notes.filter(x=>x!==n);else notes.push({note:pitches[r],start:i,len:Math.min(16-i,+$("length").value)});draw()}}g.append(b)}}}
-function preset(random=false){const p=$("preset").value;notes=[];let i=0;while(i<16){const lengths=p==="OSTINATO"?[1,1,2,1,1,2]:p==="LEGATO"?[4,2,2,4,4]:[2,1,1,4,2,2,4];const len=random?[1,2,4][Math.floor(Math.random()*3)]:lengths[notes.length%lengths.length];const seq=p==="OSTINATO"?[60,67,64,67]:[60,64,67,65,62];notes.push({start:i,len:Math.min(len,16-i),note:random?pitches[Math.floor(Math.random()*pitches.length)]:seq[notes.length%seq.length]});i+=len}draw()}
-function tick(){document.querySelectorAll("#grid .head").forEach(x=>x.classList.remove("head"));document.querySelectorAll('#grid [data-step="'+step+'"]').forEach(x=>x.classList.add("head"));notes.filter(n=>n.start===step).forEach(n=>voice(n.note,n.len*gridSeconds(),velocity(step)));step=(step+1)%16;timer=setTimeout(tick,gridSeconds()*1000)}
-function stop(){playing=false;clearTimeout(timer);$("play").textContent="▶ PLAY";$("play").classList.remove("on");document.querySelectorAll(".head").forEach(x=>x.classList.remove("head"));voices.forEach(v=>{try{v.stop()}catch{}})}
-$("play").onclick=()=>{if(playing)return stop();audio();playing=true;step=0;$("play").textContent="■ STOP";$("play").classList.add("on");tick()};$("stop").onclick=stop;
+function draw(){const g=$("grid");g.replaceChildren();for(let r=-1;r<8;r++){const label=document.createElement("span");label.textContent=r<0?"NOTE":names[r];g.append(label);for(let i=0;i<16;i++){const b=document.createElement(r<0?"span":"button");if(r<0)b.textContent=i+1;else{b.dataset.step=i;const n=notes.find(n=>n.note===pitches[r]&&i>=n.start&&i<n.start+n.len);if(n){b.className="active";b.textContent=i===n.start?"●":"–"}else if(evolved.some(e=>e.note===pitches[r]&&e.start===i)){b.className="evolved";b.textContent="●"}b.onclick=()=>{evolved=evolved.filter(e=>e.note!==pitches[r]||e.start!==i);if(n)notes=notes.filter(x=>x!==n);else notes.push({note:pitches[r],start:i,len:Math.min(16-i,+$("length").value)});draw()}}g.append(b)}}}
+function preset(random=false){const p=$("preset").value;notes=[];evolved=[];let i=0;while(i<16){const lengths=p==="OSTINATO"?[1,1,2,1,1,2]:p==="LEGATO"?[4,2,2,4,4]:[2,1,1,4,2,2,4];const len=random?[1,2,4][Math.floor(Math.random()*3)]:lengths[notes.length%lengths.length];const seq=p==="OSTINATO"?[60,67,64,67]:[60,64,67,65,62];notes.push({start:i,len:Math.min(len,16-i),note:random?pitches[Math.floor(Math.random()*pitches.length)]:seq[notes.length%seq.length]});i+=len}draw()}
+// Die Töne werden im Voraus exakt an der Audio-Uhr geplant; der Browser-Timer sorgt nur für Nachschub.
+let nextTime=0;
+function tick(){
+ if(nextTime<ctx.currentTime-.2)nextTime=ctx.currentTime+.06;
+ while(nextTime<ctx.currentTime+.12){
+ playStep(step,nextTime);
+ nextTime+=gridSeconds();
+ step=(step+1)%16;
+ }
+ timer=setTimeout(tick,25);
+}
+function playStep(i,time){
+ if(i===0&&loops++&&$("evAuto").classList.contains("on")&&(loops-1)%+$("evEvery").value===0)evolve();
+ notes.filter(n=>n.start===i).forEach(n=>voice(n.note,n.len*gridSeconds(),velocity(i),time));
+ evolved.filter(n=>n.start===i).forEach(n=>voice(n.note,n.len*gridSeconds(),velocity(i)*.75,time));
+ setTimeout(()=>{
+ if(!playing)return;
+ document.querySelectorAll("#grid .head").forEach(x=>x.classList.remove("head"));
+ document.querySelectorAll('#grid [data-step="'+i+'"]').forEach(x=>x.classList.add("head"));
+ },Math.max(0,(time-ctx.currentTime)*1000));
+}
+function stop(){playing=false;clearTimeout(timer);$("play").textContent="▶ PLAY";$("play").classList.remove("on");document.querySelectorAll(".head").forEach(x=>x.classList.remove("head"));voices.forEach(v=>{try{v.stop()}catch{}});voices.clear()}
+$("play").onclick=()=>{if(playing)return stop();audio();playing=true;step=0;loops=0;nextTime=ctx.currentTime+.06;$("play").textContent="■ STOP";$("play").classList.add("on");tick()};$("stop").onclick=stop;
 $("expand").onclick=()=>{$("expand").textContent=document.body.classList.toggle("minimal")?"EXPAND ▾":"MINIMAL ▴"};$("preset").onchange=()=>preset();$("generate").onclick=()=>preset(true);$("human").oninput=()=>$("hv").value=$("human").value+"%";
 function arpTick(){if(!held.size||!$("arp").classList.contains("on"))return;let a=[...held].sort((a,b)=>a-b);if(a.length===1)a=[a[0],a[0]+3,a[0]+7,a[0]+12];if($("direction").value==="DOWN")a.reverse();let n=$("direction").value==="RANDOM"?a[Math.floor(Math.random()*a.length)]:a[arpIndex%a.length];voice(n,seconds()*+$("rate").value*+$("arpSpeed").value*.9,velocity(arpIndex++));arpTimer=setTimeout(arpTick,seconds()*+$("rate").value*+$("arpSpeed").value*1000)}
 $("arp").onclick=()=>{const on=$("arp").classList.toggle("on");$("arp").textContent="ARP "+(on?"ON":"OFF");clearTimeout(arpTimer);if(on&&held.size)arpTick()};
@@ -162,8 +253,8 @@ function mapping(){const el=$("mapping");el.replaceChildren();layers.forEach((ba
 async function load(files){if(!files.length)return;lastFiles=files;const token=++importToken,l=+$("layer").value;let chosen=[...files].sort((a,b)=>metadata(a.name).note-metadata(b.name).note);const limit=$("quality").value==="QUICK TEST"?5:$("quality").value==="OPTIMIZED"?24:chosen.length;if(chosen.length>limit)chosen=Array.from({length:limit},(_,i)=>chosen[Math.round(i*(chosen.length-1)/(limit-1))]);const bank=[];audio();$("progress").value=0;for(let i=0;i<chosen.length;i++){if(token!==importToken)return;const f=chosen[i];$("status").textContent="IMPORT "+(i+1)+"/"+chosen.length+" · "+f.name;try{const bytes=await f.arrayBuffer();const buffer=await ctx.decodeAudioData(bytes.slice(0));if(token!==importToken)return;bank.push({...metadata(f.name),name:f.name,bytes,buffer})}catch(e){$("status").textContent="Datei nicht lesbar: "+f.name} $("progress").value=(i+1)/chosen.length}if(token!==importToken)return;if(bank.length){setSource("import");layers[l]=bank;demo=false;mapping()}$("status").textContent=bank.length+" Samples importiert · "+(chosen.length-bank.length)+" Fehler"}
 $("pick").onclick=()=>$("files").click();$("files").onchange=()=>load([...$("files").files]);$("cancel").onclick=()=>{importToken++;$("status").textContent="Import abgebrochen; bisherige Layer bleiben erhalten."};$("grand").onclick=()=>{audio();useGrand()};$("demo").onclick=()=>{audio();setSource("local");makePiano();$("status").textContent="LOCAL PIANO · 2 Layer · 40 erzeugte Samples"};
 function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open("nxt-acoustic",1);r.onupgradeneeded=()=>r.result.createObjectStore("favorites");r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-$("save").onclick=async()=>{try{const d=await db(),t=d.transaction("favorites","readwrite");t.objectStore("favorites").put({source,layers:layers.map(b=>b.filter(s=>s.bytes).map(({buffer,...s})=>s)),notes,human:$("human").value,demo},"default");t.oncomplete=()=>{$("status").textContent="Favorite lokal gespeichert";d.close()};t.onerror=()=>{$("status").textContent="Speichern fehlgeschlagen";d.close()}}catch(e){$("status").textContent="Speicherfehler: "+e.message}};
-$("restore").onclick=async()=>{try{audio();const d=await db(),r=d.transaction("favorites").objectStore("favorites").get("default");r.onsuccess=async()=>{try{const f=r.result;if(!f){$("status").textContent="Kein Favorite vorhanden";return}const b=await Promise.all(f.layers.map(bank=>Promise.all(bank.map(async s=>({...s,buffer:await ctx.decodeAudioData(s.bytes.slice(0))})))));const saved=f.source||(f.builtin?"local":"import");if(saved==="salamander")useGrand();else{importToken++;setSource(saved);if(saved==="local")makePiano();else layers=b;}notes=f.notes;demo=saved==="import"&&f.demo;$("human").value=f.human;$("human").oninput();mapping();draw();$("status").textContent="Favorite geladen"}catch(e){$("status").textContent="Ladefehler: "+e.message}finally{d.close()}}}catch(e){$("status").textContent="Ladefehler: "+e.message}};
+$("save").onclick=async()=>{try{const d=await db(),t=d.transaction("favorites","readwrite");t.objectStore("favorites").put({source,layers:layers.map(b=>b.filter(s=>s.bytes).map(({buffer,...s})=>s)),notes,evolved,reverb:reverbKnob.value,human:$("human").value,demo},"default");t.oncomplete=()=>{$("status").textContent="Favorite lokal gespeichert";d.close()};t.onerror=()=>{$("status").textContent="Speichern fehlgeschlagen";d.close()}}catch(e){$("status").textContent="Speicherfehler: "+e.message}};
+$("restore").onclick=async()=>{try{audio();const d=await db(),r=d.transaction("favorites").objectStore("favorites").get("default");r.onsuccess=async()=>{try{const f=r.result;if(!f){$("status").textContent="Kein Favorite vorhanden";return}const b=await Promise.all(f.layers.map(bank=>Promise.all(bank.map(async s=>({...s,buffer:await ctx.decodeAudioData(s.bytes.slice(0))})))));const saved=f.source||(f.builtin?"local":"import");if(saved==="salamander")useGrand();else{importToken++;setSource(saved);if(saved==="local")makePiano();else layers=b;}notes=f.notes;evolved=f.evolved||[];if(f.reverb!==undefined)reverbKnob.set(f.reverb);demo=saved==="import"&&f.demo;$("human").value=f.human;$("human").oninput();mapping();draw();$("status").textContent="Favorite geladen"}catch(e){$("status").textContent="Ladefehler: "+e.message}finally{d.close()}}}catch(e){$("status").textContent="Ladefehler: "+e.message}};
 $("prehear").onclick=()=>{audio();$("status").textContent={salamander:"PREHEAR · SALAMANDER PIANO, echte Aufnahmen",local:"PREHEAR · LOCAL PIANO (keine Originalaufnahme)",import:"PREHEAR · importierte Samples"}[source];[60,64,67,60].forEach((n,i)=>voice(n,.42,velocity(i),ctx.currentTime+.03+i*.5))};
 let bank="Strings",downloadController=null;
 document.querySelectorAll("[data-bank]").forEach(b=>b.onclick=()=>{bank=b.dataset.bank;document.querySelectorAll("[data-bank]").forEach(x=>x.classList.toggle("on",x===b));$("download").textContent="↓ DOWNLOAD "+bank.toUpperCase()});
@@ -182,8 +273,14 @@ $("download").onclick=async()=>{
 };
 $("cancel").addEventListener("click",()=>downloadController?.abort());
 $("retry").onclick=()=>{if(source!=="import"&&grand.length<GRAND_NOTES.length*GRAND_LEVELS.length)useGrand();else if(lastFiles.length)load(lastFiles);else $("download").click()};
-$("speed").value="1";$("arpSpeed").value="1";
+$("speed").value="2";$("arpSpeed").value="1";
 document.querySelectorAll("[data-vel]").forEach(b=>b.onclick=()=>voice(60,1.3,+b.dataset.vel));
+const reverbKnob=makeKnob("reverb","REVERB",100,20,()=>{if(wet)wet.gain.setTargetAtTime(reverbGain(),ctx.currentTime,.03)});
+const evolveKnob=makeKnob("evIntensity","INTENSITY",100,25,()=>{});
+$("evGo").onclick=evolve;
+$("evOriginal").onclick=()=>{evolved=[];$("evAuto").classList.remove("on");$("evAuto").textContent="AUTO OFF";draw()};
+$("evKeep").onclick=()=>{notes.push(...evolved);evolved=[];draw()};
+$("evAuto").onclick=()=>{$("evAuto").textContent="AUTO "+($("evAuto").classList.toggle("on")?"ON":"OFF")};
 preset();
 useGrand();
 </script></body></html>
