@@ -13,6 +13,9 @@
 #grid button.evolved{background:#2f8f8b;color:#fff}
 header{justify-content:space-between}#subtitle{margin:2px 0 10px}
 .transport,#instruments{margin-bottom:6px}#instruments button{flex:1;max-width:160px;min-height:38px}
+#instruments{flex-wrap:wrap}#instruments button{flex:1 1 84px;padding:0 6px}#instruments #shopPlus{flex:0 0 44px;font-size:20px;padding:0}
+#shop{border:1px solid #77654c;border-radius:4px;padding:8px 10px;margin:6px 0;background:#2a2722}.shophead{justify-content:space-between}.shophead h3{margin:0}#shopClose{min-width:38px}
+.offer{border-top:1px solid #4b4335;padding:9px 0}.offer .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.offer b{color:#d9a365}.offer .muted{margin:2px 0 6px;display:block}.offer progress{margin:6px 0 0}.offer progress[value="1"]{display:block}.offer button.warn{background:#7b2d22}
 #undo{min-width:40px;font-size:18px}
 #status{margin:2px 0 8px;font-size:12px;color:#b7a992}progress[value="1"]{display:none}
 .panelhead{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:40px;padding:0 12px}
@@ -29,8 +32,8 @@ header{justify-content:space-between}#subtitle{margin:2px 0 10px}
 #slotbar{margin-top:6px}button:disabled{opacity:.45;cursor:default}#slotbar button.now{outline:2px solid #eee;outline-offset:-2px}
 .muted{color:#b7a992;font-size:12px}
 </style></head><body class="minimal"><main>
-<header class="bar"><h1>NXT ACOUSTIC <small>V0.15</small></h1><button class="expand" id="expand">EXPAND ▾</button></header>
-<p class="muted" id="subtitle">PIANO · CELLO · HARP</p>
+<header class="bar"><h1>NXT ACOUSTIC <small>V0.16</small></h1><button class="expand" id="expand">EXPAND ▾</button></header>
+<p class="muted" id="subtitle">ECHTE AUFNAHMEN · MULTISAMPLING</p>
 <div class="bar transport">
  <button id="play">▶ PLAY</button><button id="stop" hidden>STOP</button>
  <select id="preset"><option>LEGATO</option><option>OSTINATO</option><option>MELODIC</option></select>
@@ -38,6 +41,7 @@ header{justify-content:space-between}#subtitle{margin:2px 0 10px}
  <button id="undo" title="Zurück zum vorherigen Pattern" aria-label="Zurück zum vorherigen Pattern" disabled>↶</button>
 </div>
 <div class="bar" id="instruments"></div>
+<div id="shop" hidden><div class="bar shophead"><h3>INSTRUMENTE HERUNTERLADEN</h3><button id="shopClose" aria-label="Liste schließen">✕</button></div><div id="shopList"></div><p class="muted" id="shopInfo"></p></div>
 <p id="status" role="status"></p><progress id="progress" max="1" value="0"></progress>
 <div id="grid"></div>
 
@@ -75,7 +79,7 @@ header{justify-content:space-between}#subtitle{margin:2px 0 10px}
  <h3>TEST</h3>
  <div class="bar" id="audition"><button id="prehear">▶ PREHEAR</button><button data-vel="25">PP</button><button data-vel="55">P</button><button data-vel="90">F</button><button data-vel="120">FF</button></div>
  <h3>LIBRARY</h3>
- <div class="bar"><button id="save">★ SAVE FAVORITE</button><button id="restore">LOAD FAVORITE</button><span id="localbar"></span></div>
+ <div class="bar"><button id="save">★ SAVE FAVORITE</button><button id="restore">LOAD FAVORITE</button><button id="shopOpen">↓ DOWNLOAD</button><span id="localbar"></span></div>
  <div class="bar"><button id="pick">IMPORT AUDIO</button><input id="files" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac" multiple hidden><select id="quality"><option>QUICK TEST</option><option>OPTIMIZED</option><option>HIGH QUALITY</option></select><select id="layer"><option value="0">LAYER 1</option><option value="1">LAYER 2</option></select><button id="cancel">CANCEL</button><button id="retry">RETRY</button></div>
  <div class="bar"><label>LAYER 1 <input id="vol0" type="range" min="0" max="100" value="75"></label><label>LAYER 2 <input id="vol1" type="range" min="0" max="100" value="35"></label></div>
  <details><summary>In Arbeit: Philharmonia-Download (funktioniert noch nicht)</summary><div id="banks" class="bar"><button class="on" data-bank="Strings">STRINGS</button><button data-bank="Woodwind">WOODWIND</button><button data-bank="Brass">BRASS</button><button data-bank="Percussion">PERCUSSION</button><button id="download">↓ DOWNLOAD STRINGS</button></div></details>
@@ -83,7 +87,7 @@ header{justify-content:space-between}#subtitle{margin:2px 0 10px}
  <p class="muted">SALAMANDER PIANO: Yamaha-C5-Flügel, aufgenommen von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, gekürzte Auswahl. CELLO (Cello-Gruppe) und HARP (Konzertharfe): Versilian Studios, gemeinfrei (CC0), bearbeitet. LOCAL PIANO (Reserve) ist ein lokal erzeugtes, klavierähnliches Sample-Instrument, keine akustische Originalaufnahme. </p>
  </div>
 </section>
-<p class="muted credit">Piano: Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · Cello, Harp: Versilian Studios, CC0</p>
+<p class="muted credit">Piano: Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · Weitere Instrumente: Versilian Studios, CC0</p>
 </main>
 <script>
 "use strict";
@@ -216,7 +220,7 @@ let keyboardOct=0,lowWanted=false;
 function wantLow(){
  if(lowWanted||(keyboardOct>=0&&+$("patternOct").value>=0))return;
  lowWanted=true;
- for(const x of Object.values(INSTRUMENTS)){x.notes.push(...x.low);x.total=x.notes.length*x.levels.length}
+ for(const x of Object.values(INSTRUMENTS)){x.notes.push(...(x.low||[]));x.low=[];x.total=filesOf(x).length}
  if(source in INSTRUMENTS)loadMissing(source);
 }
 async function loadMissing(id){
@@ -232,15 +236,27 @@ function setKeyboardOct(value){
 }
 $("octDown").onclick=()=>setKeyboardOct(keyboardOct-1);
 $("octUp").onclick=()=>setKeyboardOct(keyboardOct+1);
-for(const instrument of Object.values(INSTRUMENTS))Object.assign(instrument,{samples:[],loading:false,missing:0,total:instrument.notes.length*instrument.levels.length});
+// Alle Dateien eines Instruments. Ein Ton kann als dritten Wert die vorhandenen Stufen nennen, z. B. ["B3",59,[1]].
+function filesOf(x){
+ return x.notes.flatMap(([name,note,only])=>x.levels.filter(([level])=>!only||only.includes(level)).map(([level,vel])=>({file:name+"v"+level+".mp3",note,vel})));
+}
+function prepare(x){return Object.assign(x,{samples:[],loading:false,missing:0,total:filesOf(x).length})}
+Object.values(INSTRUMENTS).forEach(prepare);
 // Aktive Klangquelle: ein Name aus INSTRUMENTS, "local" (Reserve) oder "import".
 let source="salamander",lastPlayable="local";
-for(const [id,label] of [...Object.entries(INSTRUMENTS).map(([id,x])=>[id,x.short||x.label]),["local","LOCAL PIANO"]]){
+function addInstrumentButton(id,label){
  const b=document.createElement("button");
  b.textContent=label;b.dataset.instrument=id;
  b.onclick=()=>{audio();if(id==="local")useLocal();else useInstrument(id)};
- $(id==="local"?"localbar":"instruments").append(b);
+ if(id==="local")$("localbar").append(b);else $("instruments").insertBefore(b,$("shopPlus"));
 }
+{
+ const plus=document.createElement("button");
+ plus.id="shopPlus";plus.textContent="+";plus.title="Weitere Instrumente herunterladen";plus.setAttribute("aria-label",plus.title);
+ $("instruments").append(plus);
+}
+for(const [id,x] of Object.entries(INSTRUMENTS))addInstrumentButton(id,x.short||x.label);
+addInstrumentButton("local","LOCAL PIANO");
 function audio(){if(!ctx){
  // Auf Handys größere Audiopuffer: etwas träger, dafür weniger Knackser.
  ctx=new AudioContext({latencyHint:matchMedia("(pointer:coarse)").matches?"balanced":"interactive"});master=ctx.createGain();master.gain.value=.65;setupReverb();if(source==="local")makePiano()}ctx.resume();return ctx}
@@ -252,8 +268,8 @@ let loadError="";
 // Nach dem Start alle übrigen Instrumente im Hintergrund holen, damit das Umschalten sofort geht.
 async function prefetchInstruments(){
  for(const x of Object.values(INSTRUMENTS)){
- for(const [name] of x.notes)for(const [level] of x.levels){
- const file=name+"v"+level+".mp3",url=x.path+file;
+ for(const {file} of filesOf(x)){
+ const url=x.path+file;
  if(x.loading||prefetched.has(url)||x.samples.some(s=>s.name===file))continue;
  try{prefetched.set(url,await libraryBytes(url))}catch(e){return}
  }
@@ -293,8 +309,7 @@ async function loadInstrument(id){
  if(x.loading)return;
  x.loading=true;x.missing=0;
  const decoder=new OfflineAudioContext(2,1,44100),jobs=[];
- for(const [name,note] of x.notes)for(const [level,vel] of x.levels){
- const file=name+"v"+level+".mp3";
+ for(const {file,note,vel} of filesOf(x)){
  if(!x.samples.some(s=>s.name===file))jobs.push({file,note,vel});
  }
  const worker=async()=>{
@@ -333,7 +348,7 @@ function showInstrument(id){
  const x=INSTRUMENTS[id];
  layers=[x.samples,[]];lastPlayable=id;
  $("progress").value=1;
- $("status").textContent=x.label+" bereit · "+x.samples.length+" echte Aufnahmen · "+x.levels.length+" Dynamikstufen"+(x.missing?" · "+x.missing+" fehlen, RETRY lädt sie nach":"");
+ $("status").textContent=x.label+" bereit · "+x.samples.length+" echte Aufnahmen · "+(x.stufen||x.levels.length)+" Dynamikstufen"+(x.missing?" · "+x.missing+" fehlen, RETRY lädt sie nach":"");
  retryId=x.missing?id:null;
  mapping();
 }
@@ -410,7 +425,7 @@ function gridSeconds(){return seconds()*+$("speed").value}
 // 18 als Untergrenze: auch bei 100 % verschwindet kein Ton ganz.
 function velocity(i){return Math.max(18,Math.min(127,Math.round(80+(Math.sin(i*1.7)*.65+(Math.random()*2-1)*.35)*humanKnob.value)))}
 // dur=null hält den Ton, bis die zurückgegebene Funktion aufgerufen wird (Taste loslassen).
-function voice(note,dur,v,when){audio();const t=Math.max(when??0,ctx.currentTime+.004);let used=source in INSTRUMENTS;const releases=[];
+function voice(note,dur,v,when){audio();const t=Math.max(when??0,ctx.currentTime+.004);note+=INSTRUMENTS[source]?.shift||0;let used=source in INSTRUMENTS;const releases=[];
  layers.forEach((bank,l)=>{if(!bank.length)return;used=true;const dist=Math.min(...bank.map(s=>Math.abs(s.note-note)));const candidates=bank.filter(s=>Math.abs(s.note-note)===dist);const s=candidates.reduce((a,b)=>Math.abs(a.vel-v)<=Math.abs(b.vel-v)?a:b);
  if(s.recorded){releases.push(playRecorded(s,note,dur,v,t,+$("vol"+l).value/100*.65));return}
  if(dur===null)dur=.7;
@@ -626,9 +641,9 @@ function metadata(name){const m=name.match(/(?:^|[_ -])([A-Ga-g])([#bsf]?)(-?\d)
 function mapping(){const el=$("mapping");el.replaceChildren();layers.forEach((bank,l)=>bank.forEach(s=>{const row=document.createElement("div");row.textContent="L"+(l+1)+" · "+s.name+" · MIDI "+s.note+" · Velocity "+s.vel+(s.known?"":" · Tonhöhe geschätzt");el.append(row)}))}
 async function load(files){if(!files.length)return;lastFiles=files;const token=++importToken,l=+$("layer").value;let chosen=[...files].sort((a,b)=>metadata(a.name).note-metadata(b.name).note);const limit=$("quality").value==="QUICK TEST"?5:$("quality").value==="OPTIMIZED"?24:chosen.length;if(chosen.length>limit)chosen=Array.from({length:limit},(_,i)=>chosen[Math.round(i*(chosen.length-1)/(limit-1))]);const bank=[];audio();$("progress").value=0;for(let i=0;i<chosen.length;i++){if(token!==importToken)return;const f=chosen[i];$("status").textContent="IMPORT "+(i+1)+"/"+chosen.length+" · "+f.name;try{const bytes=await f.arrayBuffer();const buffer=await ctx.decodeAudioData(bytes.slice(0));if(token!==importToken)return;bank.push({...metadata(f.name),name:f.name,bytes,buffer})}catch(e){$("status").textContent="Datei nicht lesbar: "+f.name} $("progress").value=(i+1)/chosen.length}if(token!==importToken)return;if(bank.length){setSource("import");layers[l]=bank;demo=false;mapping()}$("status").textContent=bank.length+" Samples importiert · "+(chosen.length-bank.length)+" Fehler"}
 $("pick").onclick=()=>$("files").click();$("files").onchange=()=>load([...$("files").files]);$("cancel").onclick=()=>{importToken++;$("status").textContent="Import abgebrochen; bisherige Layer bleiben erhalten."};
-function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open("nxt-acoustic",1);r.onupgradeneeded=()=>r.result.createObjectStore("favorites");r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open("nxt-acoustic",2);r.onupgradeneeded=()=>{for(const name of ["favorites","instruments"])if(!r.result.objectStoreNames.contains(name))r.result.createObjectStore(name)};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 $("save").onclick=async()=>{try{const d=await db(),t=d.transaction("favorites","readwrite");t.objectStore("favorites").put({source,layers:layers.map(b=>b.filter(s=>s.bytes).map(({buffer,...s})=>s)),notes,evolved,slots,chainOn,reverb:reverbKnob.value,root:$("root").value,scale:$("scale").value,oct:$("patternOct").value,keyboardOct,human:humanKnob.value,demo},"default");t.oncomplete=()=>{$("status").textContent="Favorite lokal gespeichert";d.close()};t.onerror=()=>{$("status").textContent="Speichern fehlgeschlagen";d.close()}}catch(e){$("status").textContent="Speicherfehler: "+e.message}};
-$("restore").onclick=async()=>{try{audio();const d=await db(),r=d.transaction("favorites").objectStore("favorites").get("default");r.onsuccess=async()=>{try{const f=r.result;if(!f){$("status").textContent="Kein Favorite vorhanden";return}const b=await Promise.all(f.layers.map(bank=>Promise.all(bank.map(async s=>({...s,buffer:await ctx.decodeAudioData(s.bytes.slice(0))})))));const saved=f.source||(f.builtin?"local":"import");if(saved in INSTRUMENTS)useInstrument(saved);else if(saved==="local")useLocal();else{importToken++;setSource(saved);layers=b}slots=f.slots||[null,null,null];chainOn=!!f.chainOn&&!!slots[1];refreshChain();$("root").value=f.root||0;$("scale").value=f.scale||"Major";$("patternOct").value=f.oct||0;pitches=scalePitches();markKeys();notes=f.notes;evolved=f.evolved||[];if(f.reverb!==undefined)reverbKnob.set(f.reverb);demo=saved==="import"&&f.demo;humanKnob.set(+f.human);mapping();draw();setKeyboardOct(f.keyboardOct||0);$("status").textContent="Favorite geladen"}catch(e){$("status").textContent="Ladefehler: "+e.message}finally{d.close()}}}catch(e){$("status").textContent="Ladefehler: "+e.message}};
+$("restore").onclick=async()=>{try{audio();const d=await db(),r=d.transaction("favorites").objectStore("favorites").get("default");r.onsuccess=async()=>{try{const f=r.result;if(!f){$("status").textContent="Kein Favorite vorhanden";return}const b=await Promise.all(f.layers.map(bank=>Promise.all(bank.map(async s=>({...s,buffer:await ctx.decodeAudioData(s.bytes.slice(0))})))));let saved=f.source||(f.builtin?"local":"import");const gone=!(saved in INSTRUMENTS)&&!["local","import"].includes(saved);if(gone)saved="salamander";if(saved in INSTRUMENTS)useInstrument(saved);else if(saved==="local")useLocal();else{importToken++;setSource(saved);layers=b}slots=f.slots||[null,null,null];chainOn=!!f.chainOn&&!!slots[1];refreshChain();$("root").value=f.root||0;$("scale").value=f.scale||"Major";$("patternOct").value=f.oct||0;pitches=scalePitches();markKeys();notes=f.notes;evolved=f.evolved||[];if(f.reverb!==undefined)reverbKnob.set(f.reverb);demo=saved==="import"&&f.demo;humanKnob.set(+f.human);mapping();draw();setKeyboardOct(f.keyboardOct||0);$("status").textContent=gone?"Favorite geladen · das Instrument ist nicht mehr auf diesem Gerät, deshalb PIANO":"Favorite geladen"}catch(e){$("status").textContent="Ladefehler: "+e.message}finally{d.close()}}}catch(e){$("status").textContent="Ladefehler: "+e.message}};
 $("prehear").onclick=()=>{audio();$("status").textContent="PREHEAR · "+(INSTRUMENTS[source]?INSTRUMENTS[source].label+", echte Aufnahmen":source==="local"?"LOCAL PIANO (keine Originalaufnahme)":"importierte Samples");[0,2,4,0].map(degree).forEach((n,i)=>voice(n,.42,velocity(i),ctx.currentTime+.03+i*.5))};
 let bank="Strings",downloadController=null;
 document.querySelectorAll("[data-bank]").forEach(b=>b.onclick=()=>{bank=b.dataset.bank;document.querySelectorAll("[data-bank]").forEach(x=>x.classList.toggle("on",x===b));$("download").textContent="↓ DOWNLOAD "+bank.toUpperCase()});
@@ -664,5 +679,140 @@ $("evKeep").onclick=()=>{remember();notes.push(...evolved);evolved=[];draw()};
 $("evAuto").onclick=()=>{$("evAuto").textContent="AUTO "+($("evAuto").classList.toggle("on")?"ON":"OFF")};
 preset();
 refreshChain();
-useInstrument("salamander").then(prefetchInstruments);
+// ---------- DOWNLOAD: Instrumente aus library/katalog.json auf dieses Gerät laden ----------
+let catalog=null,installed=new Set(),busy=null,previewSource=null;
+function store(mode,action){
+ return db().then(d=>new Promise((resolve,reject)=>{
+ const t=d.transaction("instruments",mode),q=action(t.objectStore("instruments"));
+ t.oncomplete=()=>{d.close();resolve(q.result)};
+ t.onerror=t.onabort=()=>{d.close();reject(t.error||Error("Speichern nicht möglich"))};
+ }));
+}
+function register(def,files){
+ INSTRUMENTS[def.id]=prepare({...def,low:[]});
+ for(const [file,bytes] of Object.entries(files))prefetched.set(def.path+file,bytes);
+ installed.add(def.id);
+ addInstrumentButton(def.id,def.label);
+}
+async function loadInstalled(){
+ try{for(const {def,files} of await store("readonly",x=>x.getAll()))if(!(def.id in INSTRUMENTS))register(def,files)}catch(e){}
+}
+const megabytes=n=>(n/1e6).toFixed(1).replace(".",",")+" MB";
+async function openShop(){
+ $("shop").hidden=false;
+ $("shop").scrollIntoView({block:"nearest"});
+ if(!catalog){
+ $("shopInfo").textContent="Liste wird geladen …";
+ try{
+ const response=await fetch("library/katalog.json",{cache:"no-cache"});
+ if(!response.ok)throw Error("Fehler "+response.status);
+ catalog=(await response.json()).instrumente;
+ }catch(e){$("shopInfo").textContent="Liste nicht erreichbar. Bitte Internetverbindung prüfen und noch einmal öffnen.";return}
+ }
+ showShop();
+}
+function showShop(){
+ $("shopList").replaceChildren(...catalog.filter(x=>!x.start).map(offer));
+ const used=catalog.filter(x=>installed.has(x.id)).reduce((sum,x)=>sum+x.bytes,0);
+ $("shopInfo").textContent=(used?"Auf diesem Gerät gespeichert: "+megabytes(used)+". ":"Noch nichts zusätzlich gespeichert. ")+"Immer dabei: "+catalog.filter(x=>x.start).map(x=>x.label).join(", ")+".";
+}
+function offer(x){
+ const row=document.createElement("div"),add=(tag,text,parent=row,cls="")=>{const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el};
+ row.className="offer";row.dataset.offer=x.id;
+ const top=add("div","",row,"top");
+ add("b",x.label,top);add("span",x.gruppe+" · "+megabytes(x.bytes)+" · "+(x.stufen||x.levels.length)+" Dynamikstufen",top,"muted");
+ add("span",x.info+" · "+x.quelle+", "+x.lizenz,row,"muted");
+ const bar=add("div","",row,"bar");
+ const hear=add("button","▶ PREHEAR",bar);
+ hear.onclick=()=>prehear(x,hear);
+ if(busy?.id===x.id){
+ add("button","ABBRECHEN",bar).onclick=()=>busy.controller.abort();
+ const p=add("progress","");p.max=1;p.value=busy.done/x.bytes;
+ add("span",busy.text,row,"muted");
+ }else if(installed.has(x.id)){
+ add("button","SPIELEN",bar).onclick=()=>{audio();useInstrument(x.id);$("shop").hidden=true};
+ const del=add("button","LÖSCHEN",bar);
+ del.onclick=()=>{if(!del.classList.contains("warn")){del.classList.add("warn");del.textContent="WIRKLICH LÖSCHEN?";return}removeInstrument(x)};
+ add("span","✓ auf diesem Gerät",bar,"muted");
+ }else{
+ const b=add("button","↓ LADEN",bar);
+ b.disabled=!!busy;b.onclick=()=>download(x);
+ if(x.error)add("span",x.error,row,"muted");
+ }
+ return row;
+}
+async function prehear(x,button){
+ audio();
+ const same=previewSource?.id===x.id;
+ previewSource?.node.stop();previewSource=null;
+ if(same)return;
+ try{
+ button.textContent="…";
+ x.previewBuffer||=await ctx.decodeAudioData(await libraryBytes(x.preview));
+ const node=ctx.createBufferSource();
+ node.buffer=x.previewBuffer;node.connect(master);
+ previewSource={id:x.id,node};button.textContent="■ STOP";
+ node.onended=()=>{button.textContent="▶ PREHEAR";if(previewSource?.node===node)previewSource=null};
+ node.start();
+ }catch(e){button.textContent="▶ PREHEAR";$("shopInfo").textContent="Hörprobe nicht erreichbar."}
+}
+async function download(x){
+ if(busy)return;
+ audio();
+ const controller=new AbortController(),files={},jobs=filesOf(x).map(f=>f.file);
+ busy={id:x.id,controller,done:0,text:"Wird geladen …"};
+ x.error="";showShop();
+ const progress=()=>{
+ const row=document.querySelector('[data-offer="'+x.id+'"]');
+ if(!row)return;
+ busy.text="Wird geladen · "+megabytes(busy.done)+" von "+megabytes(x.bytes);
+ row.querySelector("progress").value=busy.done/x.bytes;row.lastChild.textContent=busy.text;
+ };
+ const worker=async()=>{
+ while(jobs.length){
+ const file=jobs.shift();
+ for(let attempt=0;;attempt++){
+ try{
+ const response=await fetch(x.path+file,{signal:controller.signal});
+ if(!response.ok)throw Error("Fehler "+response.status);
+ files[file]=await response.arrayBuffer();
+ break;
+ }catch(e){
+ if(controller.signal.aborted||attempt===2)throw e;
+ await new Promise(done=>setTimeout(done,600*(attempt+1)));
+ }
+ }
+ busy.done+=files[file].byteLength;progress();
+ }
+ };
+ try{
+ await Promise.all([worker(),worker(),worker()]);
+ let note="";
+ const {start,error,previewBuffer,...def}=x;
+ try{await store("readwrite",s=>s.put({def,files},x.id));navigator.storage?.persist?.().catch(()=>{})}
+ catch(e){note=" · konnte nicht dauerhaft gespeichert werden, bleibt bis zum Schließen der Seite"}
+ busy=null;
+ register(def,files);
+ await useInstrument(x.id);
+ $("status").textContent+=note;
+ }catch(e){
+ const stopped=controller.signal.aborted;
+ controller.abort();busy=null;
+ x.error=stopped?"Abgebrochen. Es wurde nichts gespeichert.":"Laden fehlgeschlagen. Bitte Verbindung prüfen und noch einmal versuchen.";
+ }
+ showShop();
+}
+async function removeInstrument(x){
+ try{await store("readwrite",s=>s.delete(x.id))}catch(e){$("shopInfo").textContent="Löschen nicht möglich: "+e.message;return}
+ for(const {file} of filesOf(INSTRUMENTS[x.id]))prefetched.delete(x.path+file);
+ if(lastPlayable===x.id)lastPlayable="salamander";
+ if(source===x.id)useInstrument("salamander");
+ delete INSTRUMENTS[x.id];installed.delete(x.id);
+ document.querySelector('[data-instrument="'+x.id+'"]').remove();
+ showShop();
+}
+$("shopPlus").onclick=()=>{if($("shop").hidden)openShop();else $("shop").hidden=true};
+$("shopOpen").onclick=openShop;
+$("shopClose").onclick=()=>{$("shop").hidden=true};
+useInstrument("salamander").then(loadInstalled).then(prefetchInstruments);
 </script></body></html>

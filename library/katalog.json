@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "hinweis": "Beschreibung aller Instrumente für NXT ACOUSTIC. start=true: gehört zum Startumfang. Aufbau siehe library/README.md.",
+ "instrumente": [
+  {
+   "id": "salamander",
+   "label": "PIANO",
+   "gruppe": "Tasten",
+   "start": true
+  },
+  {
+   "id": "cello",
+   "label": "CELLO",
+   "gruppe": "Streicher",
+   "start": true
+  },
+  {
+   "id": "harp",
+   "label": "HARP",
+   "gruppe": "Zupfinstrumente",
+   "start": true
+  },
+  {
+   "id": "marimba",
+   "label": "MARIMBA",
+   "gruppe": "Schlagwerk",
+   "info": "Warmes Holz, kurz und perkussiv",
+   "quelle": "Versilian Studios",
+   "lizenz": "CC0",
+   "path": "library/marimba/",
+   "preview": "library/marimba/preview.mp3",
+   "attack": 0.002,
+   "damp": 0.3,
+   "shift": 0,
+   "notes": [
+    [
+     "C5",
+     72
+    ],
+    [
+     "F4",
+     65
+    ],
+    [
+     "C3",
+     48
+    ],
+    [
+     "G3",
+     55
+    ],
+    [
+     "B3",
+     59
+    ],
+    [
+     "G5",
+     79
+    ],
+    [
+     "B5",
+     83
+    ],
+    [
+     "F2",
+     41
+    ],
+    [
+     "F6",
+     89,
+     [
+      2
+     ]
+    ]
+   ],
+   "levels": [
+    [
+     2,
+     110
+    ],
+    [
+     1,
+     50
+    ]
+   ],
+   "bytes": 289785
+  },
+  {
+   "id": "vibraphone",
+   "label": "VIBRAPHONE",
+   "gruppe": "Schlagwerk",
+   "info": "Metallisch weich, klingt lange nach",
+   "quelle": "Versilian Studios",
+   "lizenz": "CC0",
+   "path": "library/vibraphone/",
+   "preview": "library/vibraphone/preview.mp3",
+   "attack": 0.002,
+   "damp": 0.35,
+   "shift": 0,
+   "notes": [
+    [
+     "C4",
+     60
+    ],
+    [
+     "G4",
+     67
+    ],
+    [
+     "E4",
+     64
+    ],
+    [
+     "D5",
+     74
+    ],
+    [
+     "B4",
+     71
+    ],
+    [
+     "A3",
+     57
+    ],
+    [
+     "F5",
+     77
+    ],
+    [
+     "A5",
+     81
+    ],
+    [
+     "C6",
+     84
+    ]
+   ],
+   "levels": [
+    [
+     2,
+     110
+    ],
+    [
+     1,
+     50
+    ]
+   ],
+   "bytes": 1273657
+  },
+  {
+   "id": "contrabass",
+   "label": "CONTRABASS",
+   "gruppe": "Streicher",
+   "info": "Gezupft, klingt eine Oktave tiefer als das Keyboard",
+   "quelle": "Versilian Studios",
+   "lizenz": "CC0",
+   "path": "library/contrabass/",
+   "preview": "library/contrabass/preview.mp3",
+   "attack": 0.002,
+   "damp": 0.12,
+   "shift": -12,
+   "notes": [
+    [
+     "C2",
+     36
+    ],
+    [
+     "E2",
+     39.9
+    ],
+    [
+     "A2",
+     45.25,
+     [
+      1
+     ]
+    ],
+    [
+     "Cs3",
+     49.02,
+     [
+      1
+     ]
+    ],
+    [
+     "E3",
+     52.02,
+     [
+      1
+     ]
+    ],
+    [
+     "Gs3",
+     55.73,
+     [
+      1
+     ]
+    ],
+    [
+     "B3",
+     58.87,
+     [
+      1
+     ]
+    ],
+    [
+     "Fs2",
+     41.94,
+     [
+      1
+     ]
+    ],
+    [
+     "D2",
+     38.06,
+     [
+      1
+     ]
+    ],
+    [
+     "As1",
+     34
+    ],
+    [
+     "E1",
+     28
+    ],
+    [
+     "G1",
+     31,
+     [
+      2
+     ]
+    ]
+   ],
+   "levels": [
+    [
+     1,
+     45
+    ],
+    [
+     2,
+     105
+    ]
+   ],
+   "bytes": 697070,
+   "stufen": "1–2"
+  }
+ ]
+}

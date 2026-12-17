@@ -341,19 +341,19 @@ Erst wenn diese Grundlage zuverlässig funktioniert und verständlich aufgebaut 
 
 ## 13. NXT ACOUSTIC
 
-### 13.1 Aktueller Stand – V0.15 (17.12.2026)
+### 13.1 Aktueller Stand – V0.16 (17.12.2026)
 
 Online: https://mirek-balonis.github.io/16-12-2026-NXTSND/Acoustic.html
 
 Mireks Hörurteil: Das Piano klingt akustisch und sehr menschlich, auch auf dem Handy. Bedienung und Gesamteindruck von V0.14: „alles perfekt“.
 
-**Was beim Öffnen sichtbar ist:** PLAY, Pattern-Auswahl, GENERATE, Zurück (↶), drei Instrumente, Raster, Keyboard mit Oktavenwechsel. Alles Weitere liegt in den Klappbereichen PATTERN und SOUND.
+**Was beim Öffnen sichtbar ist:** PLAY, Pattern-Auswahl, GENERATE, Zurück (↶), drei Instrumente und **+** für weitere, Raster, Keyboard mit Oktavenwechsel. Alles Weitere liegt in den Klappbereichen PATTERN und SOUND.
 
 **Standardwerte beim Start (nur nach Absprache mit Mirek ändern)**
 
 | Bereich | Standard | Möglich |
 | --- | --- | --- |
-| Instrument | PIANO (Salamander) | CELLO, HARP, LOCAL PIANO als Reserve |
+| Instrument | PIANO (Salamander) | CELLO, HARP; zum Herunterladen: MARIMBA, VIBRAPHONE, CONTRABASS; LOCAL PIANO als Reserve |
 | Pattern | LEGATO | OSTINATO, MELODIC, GENERATE |
 | Tempo | 120 BPM | 30–240 |
 | SPEED pro Step | 1/8 | 1/16, 1/4 |
@@ -371,41 +371,23 @@ Mireks Hörurteil: Das Piano klingt akustisch und sehr menschlich, auch auf dem 
 
 **Bekannte Grenzen:** Cello und Harfe haben zwei Dynamikstufen, das Piano vier. Ob die Knackser der Harfe über Bluetooth weg sind, ist noch nicht ausdrücklich bestätigt. Acoustic ist noch nicht im Studio eingebunden (keine Master-Clock).
 
-### 13.2 NÄCHSTE AUFGABE – Instrumente direkt in der App herunterladen
+### 13.2 Instrumente direkt in der App herunterladen (V0.16)
 
-**Ziel in einem Satz:** Man drückt DOWNLOAD, sieht eine Auswahl von Instrumenten, tippt eines an und kann es kurz darauf spielen – ohne eine Internetseite zu öffnen, ohne ZIP-Dateien und ohne etwas zu entpacken.
+**Umgesetzt, technisch geprüft. Mireks Test auf dem Handy steht aus.**
 
-**So soll es sich anfühlen**
+So geht es: Auf **+** neben den Instrumenten tippen (oder DOWNLOAD im Bereich SOUND). In der App öffnet sich eine Liste mit Name, Gruppe, Größe, Dynamikstufen, Quelle und Lizenz. **PREHEAR** spielt eine Hörprobe, **LADEN** holt das Instrument mit Fortschrittsbalken und Abbruch. Danach steht es neben PIANO, CELLO und HARP, bleibt auf dem Gerät gespeichert und lässt sich in derselben Liste wieder **LÖSCHEN**.
 
-1. **DOWNLOAD** im Bereich SOUND / LIBRARY antippen. In der App öffnet sich eine Liste.
-2. Jeder Eintrag zeigt: Name, Gruppe (Streicher, Bläser, Tasten, Schlagwerk …), Größe in MB, Anzahl der Dynamikstufen, Quelle und Lizenz.
-3. **PREHEAR** spielt eine kurze Hörprobe, bevor etwas geladen wird.
-4. **LADEN** zeigt einen Fortschrittsbalken und eine Taste zum Abbrechen.
-5. Danach steht das Instrument neben PIANO, CELLO und HARP und bleibt auf diesem Gerät gespeichert, auch ohne Internet.
-6. In derselben Liste lässt es sich wieder **LÖSCHEN**; der belegte Speicher wird angezeigt.
+- Die Liste kommt aus `library/katalog.json`, die Klänge aus `library/`. Anleitung für weitere Instrumente: `library/README.md`.
+- Gespeichert wird im Browser-Speicher (IndexedDB) des Geräts. Der Browser kann ihn bei Platzmangel oder beim Löschen der Websitedaten leeren; dann lädt man das Instrument neu.
+- Nach einem Abbruch oder Fehler wird nichts Halbes gespeichert.
+- Nur Klänge mit einer Lizenz, die die Weitergabe erlaubt. **Philharmonia gehört nicht in den Katalog**; eigene Dateien gehen weiter über IMPORT AUDIO.
 
-**So wird es gebaut (Vorschlag, einfachste Lösung)**
+**Nächste Schritte**
 
-- Eine Datei `library/katalog.json` beschreibt alle Instrumente mit den Angaben, die heute in `INSTRUMENTS` in Acoustic.html stehen (Ordner, Töne, Stufen, Größe, Lizenz, Hörprobe). Die Liste in der App entsteht aus dieser Datei.
-- Die Klänge werden einmal vorbereitet wie bei Cello und Harfe (geschnitten, gleich laut, MP3, Tonhöhe gemessen) und liegen als Unterordner in `library/`. Die App lädt sie von unserer eigenen Seite. Das vermeidet die Sperre, an der der Philharmonia-Download im Browser bisher scheitert.
-- Gespeichert wird im Browser-Speicher des Geräts. Laden, Wiederholen bei Fehlern und Umschalten gibt es bereits (`loadInstrument`, `libraryBytes`) und werden weiterverwendet.
-- Ein neues Instrument braucht dann nur einen Ordner, eine `LIZENZ.md` und einen Eintrag im Katalog, keine Änderung am Programm.
-
-**Regeln**
-
-- Nur Klänge, deren Lizenz die Weitergabe erlaubt (z. B. CC0, CC BY mit Namensnennung). Gute Quellen: VSCO 2 Community Edition und Versilian Community Sample Library, beide CC0.
-- **Philharmonia gehört nicht in den Katalog:** Die Samples dürfen für Musik genutzt, aber nicht als Samples weitergegeben werden. Wer sie schon hat, kann sie weiter über IMPORT AUDIO laden. Die alten Download-Tasten werden entfernt, sobald der neue Download funktioniert und Mirek zustimmt.
-- Beim Start wird nur geladen, was man braucht. Neue Instrumente kommen nicht ungefragt auf das Gerät.
-
-**In kleinen Schritten**
-
-1. Katalogdatei anlegen und die Liste in der App zeigen, zuerst mit den vorhandenen drei Instrumenten.
-2. Ein neues Instrument vollständig durchspielen (Vorschlag: Solo-Violine oder Marimba): Hörprobe, Laden, Spielen, Löschen.
-3. Nach Mireks Hörtest weitere Instrumente ergänzen.
-
-**Fertig ist die Aufgabe, wenn** Mirek auf dem Handy ein neues Instrument auswählen, vorhören, laden, spielen, die App ohne Internet erneut öffnen bzw. weiterspielen und das Instrument wieder löschen kann, ohne die App zu verlassen.
-
-Hinweis zum letzten Punkt: Die Seite selbst ist heute ohne Internet nicht abrufbar. Ob dafür eine installierbare Version nötig ist, wird bei Schritt 2 gemeinsam entschieden.
+1. Hörtest von Marimba, Vibraphon und Kontrabass durch Mirek.
+2. Entscheiden, ob die alten, nicht funktionierenden Philharmonia-Tasten entfernt werden.
+3. Weitere Instrumente im Katalog ergänzen.
+4. Entscheiden, ob es eine installierbare Version geben soll. Die gespeicherten Klänge brauchen kein Internet, die Seite selbst zum Öffnen aber schon.
 
 **Danach vorgesehen:** Arpeggiator-Rhythmen (Sequence), Einbindung ins Studio mit Master-Clock.
 
