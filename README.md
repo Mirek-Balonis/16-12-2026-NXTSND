@@ -380,7 +380,7 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 
 ### REVERB, EVOLVE, SPEED – 17.12.2026 (V0.9, Claude)
 
-- **REVERB:** silberner Drehregler, 0–100 %, Start 20 %. Warmer Holzraum aus dem alten Projekt (akoustikPianoEngine.ts).
+- **REVERB:** silberner Drehregler, 0–100 %, Start 40 % (seit V0.11). Warmer Holzraum aus dem alten Projekt (akoustikPianoEngine.ts).
 - **EVOLVE** wie in ANALOG: INTENSITY (Start 25 %), EVOLVE, ORIGINAL, KEEP, AUTO (Start an) und EVERY 1–4 Patterns (Start 2). Zusatznoten erscheinen türkis und etwas leiser; das eigene Pattern bleibt unverändert. Unterschied zu ANALOG: Zusatznoten dürfen auch über liegenden Noten erklingen und werden dann nach harmonierenden Intervallen ausgewählt.
 - **SPEED** ist jetzt der Notenwert pro Step wie RATE in ANALOG: 1/16, 1/8 (Default), 1/4. Ersetzt 1:1, 1:2, 1:4. Die Notenlänge wird deshalb in Steps angegeben.
 - **Timing:** Der Sequencer plant die Töne im Voraus an der Audio-Uhr und wackelt nicht mehr. Master-Clock und Studio sind unverändert.
@@ -394,6 +394,15 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - **HUMAN DYNAMICS** und **EVOLVE INTENSITY:** Default 50 %, bis 100 %. Beide als silberne Drehregler.
 - Computertastatur: A W S E D F T G Z H U J K spielt C bis C.
 - Technisch in Chromium geprüft. **Hörtest durch Mirek steht aus.** Klangurteil Mirek zu V0.9: klingt akustisch, gefällt.
+
+### PATTERNS P1–P3 UND DREI INSTRUMENTE – 17.12.2026 (V0.11, Claude)
+
+- **KEEP / P1 / P2 / P3 / CHAIN / RESET** wie in ANALOG: KEEP legt das Pattern samt Tonleiter und türkisen EVOLVE-Noten im nächsten freien Platz ab. Ab zwei Plätzen startet CHAIN: jedes Pattern läuft zweimal, Reihenfolge P1-P2 bzw. P1-P2-P1-P3. Antippen von P1–P3 lädt das Pattern und beendet CHAIN. Abweichung zu ANALOG: CHAIN beginnt immer am Pattern-Anfang.
+- **INSTRUMENT:** SALAMANDER PIANO (beim Start aktiv), CELLO, HARP und LOCAL PIANO als Reserve, umschaltbar auch während der Wiedergabe. Cello und Harfe werden erst beim ersten Antippen geladen. Quellen: Versilian Studios, CC0.
+- Cello und Harfe haben zwei echte Dynamikstufen (Salamander: vier). PP/P nutzen die leise, F/FF die laute Aufnahme.
+- **Neues Instrument hinzufügen:** Unterordner in `library/` anlegen und einen Eintrag in `INSTRUMENTS` in Acoustic.html ergänzen.
+- REVERB Default 40 %.
+- Technisch in Chromium geprüft. **Hörtest von Cello, Harfe und CHAIN durch Mirek steht aus.** V0.10 hat Mirek auf dem Handy gehört: klingt akustisch.
 
 ## Projektteam
 

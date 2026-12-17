@@ -14,3 +14,5 @@ Alle Klangdateien des Projekts liegen hier, auf derselben Ebene wie Acoustic.htm
 | Ordner | Instrument | Dateien | Größe | Lizenz |
 | --- | --- | --- | --- | --- |
 | `salamander-piano/` | Yamaha-C5-Flügel, Aufnahmen von Alexander Holm | 44 | 4,1 MB | CC BY 3.0 |
+| `cello/` | Cello-Gruppe, gestrichen mit Vibrato (Versilian Studios) | 20 | 3,2 MB | CC0 |
+| `harp/` | Konzertharfe (Versilian Studios) | 24 | 2,0 MB | CC0 |
