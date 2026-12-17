@@ -347,8 +347,8 @@ NXT ACOUSTIC verbindet akustische Originalaufnahmen mit elektronischer Musikprod
 - QUICK TEST ist Default (Ziel 3–5 Samples); OPTIMIZED ist eine musikalisch sinnvolle Auswahl; HIGH QUALITY nutzt alle verfügbaren Samples des Instruments. Bei vollständigen Archiven betrifft die Auswahl den Import. Qualitätswechsel ohne Verlust der Patterns.
 - SMART IMPORT erkennt Tonhöhe, Dynamik, Artikulation und Dauer soweit aus den Originaldaten ableitbar. Automatisches Keyboard-Mapping, Multisampling, Multilayering, lokale Favorites und Presets.
 - 16-Step-Raster, variable Notenlängen und Pausen. Instrumententypische Patterns und Musical Random. Variable Notenlängen, Sequencer SPEED 1/16, 1/8 (Default) oder 1/4 pro Step, ohne Änderung des Master-Tempos.
-- Keyboard-Arpeggiator standardmäßig ON, sanfter CLASSIC-Stil, 1/4, eine Oktave. Einstellbare Richtung und Rate. Einzelne Taste kann eine harmonische Figur erzeugen, mehrere Tasten liefern Akkordtöne.
-- HUMAN DYNAMICS global standardmäßig ON (25 % als Startwert), insbesondere für generierte Patterns, außerdem Keyboard, Arpeggio und Sequencer. Sanfte musikalische Velocity-Variation, automatische Dynamik-Layer-Auswahl soweit vorhanden; sonst Lautstärkevariation. 0 % deaktiviert die Variation. Timing bleibt präzise.
+- Keyboard-Arpeggiator standardmäßig ON, UP, 1/8, eine Oktave. Einzelne Taste = Note Repeat, ab zwei Tasten Arpeggio aus den gedrückten Tönen.
+- HUMAN DYNAMICS global standardmäßig ON (50 % als Startwert), insbesondere für generierte Patterns, außerdem Keyboard, Arpeggio und Sequencer. Sanfte musikalische Velocity-Variation, automatische Dynamik-Layer-Auswahl soweit vorhanden; sonst Lautstärkevariation. 0 % deaktiviert die Variation. Timing bleibt präzise.
 - Warme Farben, Holzrahmen, gemeinsames Raster, silberne Regler, EXPAND/MINIMAL gemäß Abschnitt 6.
 
 ### V0.1 – erster eigenständiger Test
@@ -377,7 +377,6 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - Der Browser speichert die Aufnahmen nach dem ersten Laden. Sind sie nicht erreichbar, übernimmt LOCAL PIANO als Reserve; RETRY lädt erneut.
 - Technisch geprüft in Chromium (Desktop 1200 px, Handy 390 px): Laden, vier Stufen, PLAY/STOP, Halten/Loslassen, Favorite, Reserve, keine Programmfehler. **Hörtest durch Mirek steht aus.**
 - Nächster Schritt nach bestandenem Hörtest: Download weiterer Instrumente.
-- Noch offen: Der Arpeggiator spielt bei einer Einzeltaste immer Moll.
 
 ### REVERB, EVOLVE, SPEED – 17.12.2026 (V0.9, Claude)
 
@@ -386,6 +385,15 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - **SPEED** ist jetzt der Notenwert pro Step wie RATE in ANALOG: 1/16, 1/8 (Default), 1/4. Ersetzt 1:1, 1:2, 1:4. Die Notenlänge wird deshalb in Steps angegeben.
 - **Timing:** Der Sequencer plant die Töne im Voraus an der Audio-Uhr und wackelt nicht mehr. Master-Clock und Studio sind unverändert.
 - Technisch in Chromium geprüft (Desktop und Handy). **Hörtest durch Mirek steht aus.**
+
+### SCALES, NOTE REPEAT, ARPEGGIATOR – 17.12.2026 (V0.10, Claude)
+
+- **ROOT / SCALE:** dieselben 7 Tonleitern wie in ANALOG, Default C Major. Gelten für Raster, Patterns, GENERATE, EVOLVE, PREHEAR und Keyboard. Beim Wechsel behalten vorhandene Noten ihre Stufe. Tasten außerhalb der Tonleiter sind abgedunkelt und spielen den nächsten passenden Ton; mit Chromatic sind alle 12 Töne frei.
+- **Arpeggiator nach dem Vorbild von Maschine (Native Instruments):** 1 Taste = NOTE REPEAT, ab 2 Tasten = ARPEGGIO. TYPE: Up, Down, Up & Down, Order Played, Chord, dazu Random. RATE 1/1 bis 1/32 mit Triolen und Punktierten (Default 1/8), OCTAVES 1–3, GATE 0–200 %, SWING, HOLD. Läuft der Sequencer, steigt der Arpeggiator im Takt ein. Von Maschine noch nicht enthalten: Sequence, Retrigger, Repeat, Offset, Inversion, Dynamic.
+- ARP SPEED entfällt, weil RATE den ganzen Bereich abdeckt.
+- **HUMAN DYNAMICS** und **EVOLVE INTENSITY:** Default 50 %, bis 100 %. Beide als silberne Drehregler.
+- Computertastatur: A W S E D F T G Z H U J K spielt C bis C.
+- Technisch in Chromium geprüft. **Hörtest durch Mirek steht aus.** Klangurteil Mirek zu V0.9: klingt akustisch, gefällt.
 
 ## Projektteam
 
