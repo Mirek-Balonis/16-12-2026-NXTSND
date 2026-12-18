@@ -1,0 +1,2463 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NXTSND · NXTDB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111827;color:#e5e7eb;font:15px system-ui}main{max-width:1200px;margin:auto;padding:20px}header{display:flex;align-items:center;gap:15px;flex-wrap:wrap}h1{color:#fbbf24}a{color:#fbbf24}button,input,select{font:inherit;color:inherit;background:#1e293b;border:1px solid #475569;border-radius:6px;padding:8px;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{color:#fbbf24} .filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}input{flex:1;min-width:180px}article{border:1px solid #334155;background:#1e293b;border-radius:8px;padding:14px;margin:8px 0}article header{justify-content:space-between}h2{font-size:18px;margin:0}small{color:#a5b4c8}summary{cursor:pointer}body.light{background:#f8fafc;color:#172033}body.light article,body.light button,body.light input,body.light select{background:white;color:#172033}body.light a,body.light h1{color:#92400e}body.light small{color:#475569}
+</style><main><header><h1>NXTSND · NXTDB</h1><a href="../Studio.html">STUDIO</a><button id="lang">EN</button><button id="theme">◐</button></header><p id="intro"></p><div class="filters"><input id="search" type="search"><select id="category"></select><select id="platform"></select><select id="license"></select><select id="sort"></select><button id="saved"></button><button id="reset"></button></div><p id="count" aria-live="polite"></p><div id="results"></div></main>
+<script id="catalog" type="application/json">
+[
+  {
+    "id": "surge-xt",
+    "name": "Surge XT",
+    "developer": "Surge Synth Team",
+    "category": "Synthesizer",
+    "subType": "Hybrid Wavetable & Subtractive",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "LV2",
+      "AU",
+      "Standalone"
+    ],
+    "year": 2022,
+    "rating": 9.7,
+    "votes": 18400,
+    "summary": "Flagship open-source hybrid synthesizer with 3 oscillators per scene, deep modulation matrix, and MPE.",
+    "description": "Originally commercial software open-sourced in 2018 and completely modernized as Surge XT. Features dual synthesis scenes, 12 oscillator algorithms including wavetable, FM, sine, window, and Twist (Braids-derived), plus a comprehensive 16-slot effects engine.",
+    "highlights": [
+      "12 oscillator types including Wavetable, Classic, FM2/FM3, and Mutable Twist",
+      "Microtonal tuning support via Scala (.scl/.kbm) and ODDSound MTS-ESP",
+      "128+ modulation sources with per-voice polyphonic aftertouch and MPE",
+      "Full screen-reader accessibility and CLAP polyphonic modulation"
+    ],
+    "techStack": "C++ / JUCE",
+    "websiteUrl": "https://surge-synthesizer.github.io/",
+    "repoUrl": "https://github.com/surge-synthesizer/surge"
+  },
+  {
+    "id": "riemann-synth",
+    "name": "Riemann Synth",
+    "developer": "Daniel Breyer (Brumm)",
+    "category": "Synthesizer",
+    "subType": "Zeta-Zero Unison & Math Synth",
+    "platforms": [
+      "Web",
+      "macOS",
+      "Windows"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "Web Audio",
+      "VST3",
+      "AU"
+    ],
+    "year": 2026,
+    "rating": 9.6,
+    "votes": 4820,
+    "summary": "Open-source unison synth whose voice detuning is driven by the non-trivial zeros of the Riemann zeta function and Dirichlet L-function.",
+    "description": "Created by Berlin developer and musician Daniel Breyer (Brumm) alongside an interactive six-chapter guide to the Riemann Hypothesis. Every note triggers 16–64 voices mapped to zeros on the critical line Re(s) = 1/2: low Height values produce metallic bells and gongs, while high Height values compress the zeros into a dense ~30-cent supersaw, with phase-locked starts revealing logarithmic prime-number echoes.",
+    "highlights": [
+      "Unison detuning computed directly from non-trivial Riemann zeta zeros on Re(s) = 1/2",
+      "Height control morphs continuously from metallic bells/gongs to lush ~30-cent supersaws",
+      "Dirichlet L-function zeros drive stereo side imaging; phase-locked mode reveals prime echoes",
+      "Includes interactive Web Audio learn experience at brumm.club plus free VST3/AU plugins"
+    ],
+    "techStack": "Web Audio / C++ / Rust",
+    "websiteUrl": "https://brumm.club/learn/riemann-synth"
+  },
+  {
+    "id": "ardour",
+    "name": "Ardour",
+    "developer": "Paul Davis & Ardour Community",
+    "category": "DAW & Sequencer",
+    "subType": "Multi-track Audio & MIDI DAW",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-2.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "Standalone",
+      "LV2",
+      "VST2",
+      "VST3",
+      "AU"
+    ],
+    "year": 2005,
+    "rating": 9.4,
+    "votes": 14200,
+    "summary": "Professional hard-disk recorder and digital audio workstation built for tracking, mixing, and film scoring.",
+    "description": "A full-scale studio workstation supporting unlimited audio/MIDI tracks, non-destructive non-linear editing, flexible signal routing matrices, video timeline synchronization, and hardware control surface integration.",
+    "highlights": [
+      "Unlimited audio, MIDI, and bus routing with full latency compensation",
+      "Cue-grid clip launcher alongside traditional linear multitrack timeline",
+      "Support for OSC, Mackie Control, and Ableton Push hardware controllers",
+      "Frame-accurate video timeline and AAF/OMF interchange workflows"
+    ],
+    "techStack": "C++ / GTKmm",
+    "websiteUrl": "https://ardour.org/",
+    "repoUrl": "https://github.com/Ardour/ardour"
+  },
+  {
+    "id": "cardinal",
+    "name": "Cardinal",
+    "developer": "DISTRHO / falkTX",
+    "category": "Synthesizer",
+    "subType": "Virtual Modular Rack",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "Web"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "LV2",
+      "AU",
+      "Standalone"
+    ],
+    "year": 2022,
+    "rating": 9.5,
+    "votes": 9850,
+    "summary": "Self-contained open-source Eurorack modular plugin bundling over 1,000 GPL-compatible modules.",
+    "description": "Built on the VCV Rack v2 engine without proprietary account requirements or network calls, Cardinal runs directly inside any DAW as a plugin or standalone host with full multi-channel audio, CV, and MIDI I/O.",
+    "highlights": [
+      "1,000+ curated open-source modules including Audible Instruments, Bogaudio, and Befaco",
+      "Zero external downloads or login walls—all modules compiled inside the binary",
+      "Available in WebAssembly for browser-based modular patching",
+      "Supports 24+ audio channels and sample-accurate CV automation inside DAWs"
+    ],
+    "techStack": "C++ / DPF",
+    "websiteUrl": "https://cardinal.kx.studio/",
+    "repoUrl": "https://github.com/DISTRHO/Cardinal"
+  },
+  {
+    "id": "mutable-plaits",
+    "name": "Mutable Instruments Plaits",
+    "developer": "Émilie Gillet",
+    "category": "Open Hardware",
+    "subType": "Macro Oscillator Eurorack Module",
+    "platforms": [
+      "Hardware / Embedded"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "Eurorack PCB",
+      "KiCad Schematics",
+      "STM32F373",
+      "C++ Firmware"
+    ],
+    "year": 2018,
+    "rating": 9.8,
+    "votes": 16100,
+    "summary": "Iconic 16-model open-source hardware macro oscillator with complete KiCad schematics and DSP code.",
+    "description": "Plaits delivers 8 pitched synthesis models (virtual analog, waveshaping, FM, grain, additive, wavetable, chord, speech) and 8 percussion/noise models in a 12HP Eurorack module. All hardware files, BOMs, and C++ DSP sources are MIT-licensed.",
+    "highlights": [
+      "Complete Eagle/KiCad schematics, Gerber PCB layouts, and BOM published under MIT",
+      "16 synthesis engines including DX7 sysex bank import in v1.2 firmware",
+      "Built-in low-pass gate (LPG) and internal decay envelope per trigger",
+      "Clean, documented C++ DSP code widely ported to VCV Rack, Surge, and Daisy"
+    ],
+    "techStack": "C++ / STM32F373",
+    "websiteUrl": "https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/",
+    "repoUrl": "https://github.com/pichenettes/eurorack"
+  },
+  {
+    "id": "dexed",
+    "name": "Dexed",
+    "developer": "Pascal Gauthier (asb2m10)",
+    "category": "Synthesizer",
+    "subType": "6-Operator FM Synth",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "LV2",
+      "AU",
+      "Standalone"
+    ],
+    "year": 2014,
+    "rating": 9.3,
+    "votes": 13400,
+    "summary": "Bit-accurate 6-operator FM synthesizer closely modeled on the Yamaha DX7 with SysEx cartridge support.",
+    "description": "Dexed models the classic 1983 Yamaha DX7 hardware architecture using the MSFA DSP engine. It acts as both a playable multi-platform plugin and a full SysEx patch librarian capable of sending patches directly to vintage hardware.",
+    "highlights": [
+      "Loads and saves authentic 32-voice Yamaha DX7 SysEx (.syx) cartridges",
+      "32 classic FM operator algorithms with visual feedback and per-operator meters",
+      "Switchable engine resolution between Modern (24-bit), Mark I (12-bit DAC), and OPL",
+      "Direct MIDI SysEx dump to real DX7 / TX7 hardware synthesizers"
+    ],
+    "techStack": "C++ / JUCE / MSFA",
+    "websiteUrl": "https://asb2m10.github.io/dexed/",
+    "repoUrl": "https://github.com/asb2m10/dexed"
+  },
+  {
+    "id": "vital-basic",
+    "name": "Vital",
+    "developer": "Matt Tytel",
+    "category": "Synthesizer",
+    "subType": "Spectral Warping Wavetable Synth",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "LV2",
+      "AU",
+      "Standalone"
+    ],
+    "year": 2020,
+    "rating": 9.6,
+    "votes": 22900,
+    "summary": "Modern visual wavetable synthesizer with real-time spectral warping, text-to-wavetable, and 60fps UI.",
+    "description": "Created by the author of Helm, Vital combines ultra-clean SIMD audio processing with GPU-accelerated visual feedback on every LFO, envelope, and filter. Source code is GPL-3.0 while the free binary tier includes 75 presets and full synthesis power.",
+    "highlights": [
+      "3 spectral-warping wavetable oscillators plus noise/sample oscillator",
+      "Drag-and-drop modulation routing with animated parameter rings",
+      "Built-in wavetable editor with harmonic partial drawing and resynthesis",
+      "Zero-cost core synthesizer with full stereo unison and 9 built-in FX modules"
+    ],
+    "techStack": "C++ / OpenGL / SIMD",
+    "websiteUrl": "https://vital.audio/",
+    "repoUrl": "https://github.com/mtytel/vital"
+  },
+  {
+    "id": "bespoke-synth",
+    "name": "Bespoke Synth",
+    "developer": "Ryan Challinor",
+    "category": "DAW & Sequencer",
+    "subType": "Software Modular DAW",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "Standalone",
+      "VST2",
+      "VST3"
+    ],
+    "year": 2021,
+    "rating": 9.2,
+    "votes": 11200,
+    "summary": "Free-form patchable canvas DAW built for live improvisation, algorithmic sequencing, and Python scripting.",
+    "description": "Bespoke Synth strips away linear track walls in favor of an infinite zoomable canvas where sequencers, arpeggiators, drum samplers, VST hosts, and live Python nodes are wired freely in real time.",
+    "highlights": [
+      "Over 190 built-in modules for live looping, beat slicing, and polyrhythmic sequencing",
+      "Embedded Python scripting module for generative MIDI and parameter control",
+      "Audio-rate modulation cables connectable to virtually any slider or knob",
+      "Hosts third-party VST2/VST3 plugins directly inside the modular workspace"
+    ],
+    "techStack": "C++ / JUCE / Python",
+    "websiteUrl": "https://www.bespokesynth.com/",
+    "repoUrl": "https://github.com/BespokeSynth/BespokeSynth"
+  },
+  {
+    "id": "zynthian",
+    "name": "Zynthian",
+    "developer": "Fernando Moyano & Community",
+    "category": "Open Hardware",
+    "subType": "Open Synth Studio Box",
+    "platforms": [
+      "Hardware / Embedded",
+      "Linux"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Open Hardware",
+    "formats": [
+      "Raspberry Pi",
+      "Open PCB",
+      "LV2 Host",
+      "ZynOS"
+    ],
+    "year": 2016,
+    "rating": 9.4,
+    "votes": 6800,
+    "summary": "All-in-one open-hardware Raspberry Pi synthesizer, sampler, and multi-effects workstation.",
+    "description": "Zynthian pairs a Raspberry Pi compute core, pro-grade DAC/ADC audio HAT, rotary encoders, and touchscreen with an embedded Linux audio OS (ZynthianOS) running ZynAddSubFX, Dexed, Pianoteq, FluidSynth, and hundreds of LV2 plugins.",
+    "highlights": [
+      "Complete open-source aluminum enclosure CAD, schematics, and ZynthianOS Linux image",
+      "Multitimbral layering and split keyboard mapping across 16 MIDI channels",
+      "Built-in step sequencer (ZynSeq) and multitrack audio recorder",
+      "Web-based configuration interface for uploading SoundFonts, SFZ, and presets"
+    ],
+    "techStack": "Python / C / Linux RT",
+    "websiteUrl": "https://zynthian.org/",
+    "repoUrl": "https://github.com/zynthian"
+  },
+  {
+    "id": "odin-2",
+    "name": "Odin 2",
+    "developer": "TheWaveWarden",
+    "category": "Synthesizer",
+    "subType": "24-Voice Polyphonic Semi-Modular",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "LV2",
+      "AU"
+    ],
+    "year": 2020,
+    "rating": 9.1,
+    "votes": 8400,
+    "summary": "24-voice polyphonic synthesizer featuring analog, wavetable, multi, vector, and chiptune oscillators.",
+    "description": "Odin 2 offers three flexible oscillator slots, three filter slots with analog-modeled ladders (Korg-35, Diode, SEM-12, formant, ring mod), and a drawable distortion/phaser/delay/reverb rack.",
+    "highlights": [
+      "11 oscillator types including Analog, Wavetable, Chiptune, Vector, and Drawable",
+      "Zero-delay feedback analog filter emulations with self-oscillation",
+      "Flexible signal flow routing oscillators into any combination of 3 filters",
+      "Built-in arpeggiator and 4x4 modulation matrix with 4 envelopes and 4 LFOs"
+    ],
+    "techStack": "C++ / JUCE",
+    "websiteUrl": "https://www.thewavewarden.com/odin2",
+    "repoUrl": "https://github.com/TheWaveWarden/odin2"
+  },
+  {
+    "id": "monome-norns",
+    "name": "Monome Norns",
+    "developer": "Monome (Brian Crabtree & Tehn)",
+    "category": "Open Hardware",
+    "subType": "Scriptable Sound Computer",
+    "platforms": [
+      "Hardware / Embedded"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Open Hardware",
+    "formats": [
+      "RPi CM3",
+      "SuperCollider",
+      "Lua",
+      "Open Schematics"
+    ],
+    "year": 2018,
+    "rating": 9.6,
+    "votes": 7900,
+    "summary": "Minimalist open-source sound computer running community Lua and SuperCollider instruments.",
+    "description": "Norns is a portable DSP instrument with an OLED display, three encoders, and three buttons. Users load or write community scripts—tape loopers, granular clouds, generative sequencers—using Lua for UI and SuperCollider for audio.",
+    "highlights": [
+      "Hardware schematics, CNC enclosure files, and matron/crone OS completely open source",
+      "Thriving library of 300+ community scripts (Cheat Codes, Awake, MLRE, Takt)",
+      "DIY-friendly Norns Shield edition mounts directly onto a standard Raspberry Pi",
+      "Seamless integration with Monome Grid, Arc, and MIDI controllers"
+    ],
+    "techStack": "C / Lua / SuperCollider",
+    "websiteUrl": "https://monome.org/docs/norns/",
+    "repoUrl": "https://github.com/monome/norns"
+  },
+  {
+    "id": "lmms",
+    "name": "LMMS",
+    "developer": "LMMS Contributors",
+    "category": "DAW & Sequencer",
+    "subType": "Pattern-Based Beatmaker & DAW",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-2.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "Standalone",
+      "VST2",
+      "LV2",
+      "SF2"
+    ],
+    "year": 2004,
+    "rating": 8.8,
+    "votes": 19500,
+    "summary": "Accessible cross-platform production suite with beat/bassline editor, piano roll, and 16 built-in synths.",
+    "description": "LMMS (Linux MultiMedia Studio) provides an intuitive pattern-driven workflow for composing electronic music, chiptunes, and hip-hop beats, bundling ZynAddSubFX, TripleOscillator, Nescaline, and SoundFont players out of the box.",
+    "highlights": [
+      "Bundled TripleOscillator, ZynAddSubFX, BitInvader, and FreeBoy GameBoy synth",
+      "64-channel FX mixer with automation tracks and LADSPA/LV2/VST support",
+      "Built-in Beat+Bassline step sequencer and expressive Piano Roll editor",
+      "Zero dependencies required on Windows, macOS, and Linux AppImage"
+    ],
+    "techStack": "C++ / Qt",
+    "websiteUrl": "https://lmms.io/",
+    "repoUrl": "https://github.com/LMMS/lmms"
+  },
+  {
+    "id": "daisy-seed",
+    "name": "Electrosmith Daisy Seed",
+    "developer": "Electrosmith",
+    "category": "Open Hardware",
+    "subType": "Embedded Audio DSP Board",
+    "platforms": [
+      "Hardware / Embedded"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "STM32H750",
+      "C++",
+      "Faust",
+      "Max Gen~",
+      "Pure Data"
+    ],
+    "year": 2020,
+    "rating": 9.5,
+    "votes": 9200,
+    "summary": "Open-source 480MHz ARM Cortex-M7 audio development board for custom pedals, synths, and Eurorack.",
+    "description": "Daisy Seed pairs an STM32H750 microcontroller with 64MB SDRAM, 24-bit/96kHz stereo codec, and open-source libDaisy/DaisySP C++ libraries. Developers flash custom instruments from C++, Arduino, Pure Data, Max/MSP gen~, or Faust.",
+    "highlights": [
+      "Open-source hardware reference designs for Eurorack (Patch), Pedal (Terrarium), and Desktop (Pod)",
+      "DaisySP C++ DSP library includes 100+ oscillators, filters, reverbs, and physical models",
+      "Browser-based WebUSB programmer flashes compiled binaries with zero IDE setup",
+      "64MB SDRAM enables multi-minute stereo looping and granular sample buffers"
+    ],
+    "techStack": "C++ / STM32H750",
+    "websiteUrl": "https://daisy.audio/",
+    "repoUrl": "https://github.com/electro-smith/DaisySP"
+  },
+  {
+    "id": "chowdsp-byod",
+    "name": "ChowDSP BYOD",
+    "developer": "Jatin Chowdhury",
+    "category": "VST / Effect",
+    "subType": "Modular Guitar & Synth Distortion",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "LV2",
+      "AU",
+      "Standalone"
+    ],
+    "year": 2021,
+    "rating": 9.3,
+    "votes": 5400,
+    "summary": "Build-Your-Own-Distortion modular pedalboard featuring wave digital filter circuit modeling.",
+    "description": "BYOD lets musicians wire custom distortion, fuzz, overdrive, amp tone stacks, spring reverbs, and lo-fi tape modules on an interactive signal canvas powered by physics-based Wave Digital Filter (WDF) circuit simulations.",
+    "highlights": [
+      "40+ circuit-modeled modules including Klon Centaur, Tube Screamer, Big Muff, and Rat stages",
+      "Polyphonic pitch tracking and envelope followers for dynamic distortion response",
+      "Selectable oversampling up to 16x for alias-free nonlinear saturation",
+      "Includes custom Impulse Response loader and analog-modeled delay/reverb nodes"
+    ],
+    "techStack": "C++ / JUCE / chowdsp_wdf",
+    "websiteUrl": "https://chowdsp.com/products.html",
+    "repoUrl": "https://github.com/Chowdhury-DSP/BYOD"
+  },
+  {
+    "id": "airwindows-consolidated",
+    "name": "Airwindows Consolidated",
+    "developer": "Chris Johnson & BaconPaul",
+    "category": "VST / Effect",
+    "subType": "350+ DSP Mixing & Mastering Suite",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "LV2",
+      "AU"
+    ],
+    "year": 2024,
+    "rating": 9.4,
+    "votes": 7600,
+    "summary": "Single unified plugin housing over 350 boutique analog-inspired EQs, console saturators, and reverbs.",
+    "description": "Consolidates Chris Johnson’s legendary catalog of minimalist, zero-bloat MIT-licensed audio DSP processors into one searchable, categorized plugin with built-in documentation and preset browser.",
+    "highlights": [
+      "350+ unique DSP algorithms covering Console summing, Galactic reverbs, ToTape, and Mackity",
+      "Clean searchable index by effect category (Saturation, Reverb, Dynamics, Utility)",
+      "64-bit internal floating-point precision with zero DRM or licensing overhead",
+      "MIT license allows unrestricted commercial studio and DSP research reuse"
+    ],
+    "techStack": "C++ / JUCE",
+    "websiteUrl": "https://www.airwindows.com/",
+    "repoUrl": "https://github.com/baconpaul/airwin2rack"
+  },
+  {
+    "id": "orca",
+    "name": "Orca",
+    "developer": "Hundred Rabbits (Devine Lu Linvega)",
+    "category": "DAW & Sequencer",
+    "subType": "2D Esoteric Live-Coding Sequencer",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "Web"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "Standalone",
+      "Web",
+      "MIDI",
+      "OSC",
+      "UDP"
+    ],
+    "year": 2019,
+    "rating": 9.1,
+    "votes": 8900,
+    "summary": "Minimalist 2D procedural live-coding playground where every letter is an operator generating MIDI and OSC.",
+    "description": "Orca turns a monochrome text grid into a deterministic cellular sequencer. Operators emit notes, trigger Euclidean rhythms, bounce signals, and mutate neighbor cells at frame rate to drive hardware synths or DAWs via MIDI/OSC.",
+    "highlights": [
+      "Runs identically as a lightweight C desktop binary or zero-install browser app",
+      "36 single-character operators for clocks, randomizers, delays, and MIDI/OSC output",
+      "Ultra-low CPU footprint suited for live algorave sets and Raspberry Pi rigs",
+      "Pairs natively with Pilot, a companion UDP/OSC micro-synthesizer"
+    ],
+    "techStack": "C / JavaScript",
+    "websiteUrl": "https://100r.co/site/orca.html",
+    "repoUrl": "https://github.com/hundredrabbits/Orca"
+  },
+  {
+    "id": "virtual-playing-orchestra",
+    "name": "Virtual Playing Orchestra",
+    "developer": "Paul Battersby",
+    "category": "Sound Library",
+    "subType": "Full Symphonic SFZ Library",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "CC-BY-4.0",
+    "licenseScope": "Open Content",
+    "formats": [
+      "SFZ",
+      "WAV"
+    ],
+    "year": 2017,
+    "rating": 8.9,
+    "votes": 4800,
+    "summary": "Complete symphonic sample library of strings, brass, woodwinds, and orchestral percussion in open SFZ.",
+    "description": "Compiled from the finest public domain and Creative Commons orchestral recordings, normalized, velocity-layered, and mapped into expressive SFZ instruments ready for sforzando, LinuxSampler, or sfizz.",
+    "highlights": [
+      "Includes solo and section patches for Strings, Brass, Woodwinds, and Percussion",
+      "Multiple articulations: sustain, staccato, pizzicato, tremolo, and crescendo",
+      "Mod-wheel dynamic crossfading and velocity-sensitive attack shaping",
+      "Standard SFZ text mappings allow easy customization in any text editor"
+    ],
+    "techStack": "SFZ / 16-24bit WAV",
+    "websiteUrl": "http://virtualplaying.com/virtual-playing-orchestra/"
+  },
+  {
+    "id": "dragonfly-reverb",
+    "name": "Dragonfly Reverb",
+    "developer": "Michael Willis & Rob vd Berg",
+    "category": "VST / Effect",
+    "subType": "Concert Hall & Room Reverb Suite",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "LV2",
+      "VST2"
+    ],
+    "year": 2018,
+    "rating": 9,
+    "votes": 6300,
+    "summary": "Four-plugin algorithmic reverb suite covering Hall, Room, Plate, and Early Reflections.",
+    "description": "Built atop the Freeverb3 DSP library, Dragonfly Reverb delivers transparent, lush acoustic spaces tuned for orchestral mixes, acoustic instruments, and ambient synth soundscapes with low CPU overhead.",
+    "highlights": [
+      "Includes 4 dedicated plugins: Hall, Room, Plate, and Early Reflections",
+      "Interactive spectrogram and decay envelope visualizer for room shaping",
+      "Separate low/high crossover damping controls and stereo width adjustment",
+      "Battle-tested native Linux, macOS, and Windows builds via DISTRHO DPF"
+    ],
+    "techStack": "C++ / Freeverb3 / DPF",
+    "websiteUrl": "https://michaelwillis.github.io/dragonfly-reverb/",
+    "repoUrl": "https://github.com/michaelwillis/dragonfly-reverb"
+  },
+  {
+    "id": "zrythm",
+    "name": "Zrythm",
+    "developer": "Alexandros Theodotou",
+    "category": "DAW & Sequencer",
+    "subType": "Modern Automated DAW",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "AGPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "Standalone",
+      "LV2",
+      "VST3",
+      "CLAP",
+      "AU"
+    ],
+    "year": 2020,
+    "rating": 8.9,
+    "votes": 6100,
+    "summary": "Modern digital audio workstation designed around chord tracks, flexible modulation, and clean UI.",
+    "description": "Zrythm brings modern DAW ergonomics to open-source music production, featuring chord assistant tracks, audio/MIDI region looping, full plugin sandboxing, and native support for LV2, VST3, CLAP, and AU.",
+    "highlights": [
+      "Dedicated Chord Track with scale highlighting and drag-and-drop chord progressions",
+      "Cross-plugin modulation routing (LFOs and envelopes modulating any plugin parameter)",
+      "Sandboxed plugin hosting prevents buggy plugins from crashing your session",
+      "Full undo/redo history across every mixer, region, and routing edit"
+    ],
+    "techStack": "C++ / Qt6 / JUCE",
+    "websiteUrl": "https://www.zrythm.org/",
+    "repoUrl": "https://gitlab.zrythm.org/zrythm/zrythm"
+  },
+  {
+    "id": "microdexed-touch",
+    "name": "MicroDexed Touch",
+    "developer": "PositionHigh / dcoredump",
+    "category": "Open Hardware",
+    "subType": "Teensy 4.1 FM Synth & Groovebox",
+    "platforms": [
+      "Hardware / Embedded"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Open Hardware",
+    "formats": [
+      "Teensy 4.1",
+      "Open PCB",
+      "3D Case",
+      "C++ Firmware"
+    ],
+    "year": 2022,
+    "rating": 9.2,
+    "votes": 4100,
+    "summary": "DIY standalone pocket groovebox combining dual DX7 FM engines, virtual analog, sampler, and 16-step sequencer.",
+    "description": "Built around an inexpensive Teensy 4.1 microcontroller and a 320x240 capacitive touchscreen, MicroDexed Touch packs two 16-voice Dexed FM instances, MicroSynth, Braids oscillators, a drum sampler, and effects into a palm-sized box.",
+    "highlights": [
+      "Dual 6-operator FM synthesizers compatible with classic Yamaha DX7 SysEx files",
+      "Built-in 16-track pattern/song sequencer with polyphonic piano roll",
+      "Includes Mutable Braids oscillator port, reverb, chorus, and multiband compressor",
+      "Complete KiCad PCB files, 3D-printable enclosures, and SD-card firmware updates"
+    ],
+    "techStack": "C++ / Teensy 4.1 ARM",
+    "websiteUrl": "https://codeberg.org/positionhigh/MicroDexed-touch",
+    "repoUrl": "https://codeberg.org/positionhigh/MicroDexed-touch"
+  },
+  {
+    "id": "salamander-grand-piano",
+    "name": "Salamander Grand Piano",
+    "developer": "Alexander Holm",
+    "category": "Sound Library",
+    "subType": "16-Layer Acoustic Grand Piano",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "CC-BY-4.0",
+    "licenseScope": "Open Content",
+    "formats": [
+      "SFZ",
+      "WAV",
+      "SF2",
+      "GIG"
+    ],
+    "year": 2012,
+    "rating": 9.2,
+    "votes": 7100,
+    "summary": "Warm, expressive Yamaha C5 grand piano sampled in minor thirds across 16 velocity layers.",
+    "description": "Recorded with dual AKG C414 microphones in a balanced acoustic room, Salamander Grand Piano captures hammer noises, string resonance, and release triggers in open 24-bit/48kHz WAV and SFZ formats.",
+    "highlights": [
+      "16 velocity layers per sampled key for realistic pianissimo-to-fortissimo dynamics",
+      "Includes authentic key-release samples and pedal resonance overtones",
+      "Uncompressed 24-bit/48kHz stereo WAV samples ready for sfizz or LinuxSampler",
+      "Widely adapted into compact SF2 SoundFonts and hardware sampler banks"
+    ],
+    "techStack": "SFZ / 24-bit WAV",
+    "websiteUrl": "https://sfzinstruments.github.io/pianos/salamander/",
+    "repoUrl": "https://github.com/sfzinstruments/SalamanderGrandPiano"
+  },
+  {
+    "id": "helm",
+    "name": "Helm",
+    "developer": "Matt Tytel",
+    "category": "Synthesizer",
+    "subType": "Cross-Platform Polyphonic Synth",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST2",
+      "LV2",
+      "AU",
+      "Standalone"
+    ],
+    "year": 2015,
+    "rating": 8.9,
+    "votes": 10300,
+    "summary": "Approachable polyphonic synthesizer with live visual feedback on modulation, oscillators, and filter response.",
+    "description": "Designed to make sound design intuitive on any OS, Helm features dual oscillators with cross-modulation, a 12-mode filter, formant filter, stutter delay, and animated parameter feedback.",
+    "highlights": [
+      "32-voice polyphony with visual oscilloscope and live modulation rings",
+      "Built-in step sequencer, arpeggiator, and polyphonic LFOs",
+      "Cross-modulation between oscillators plus sub-oscillator and unison detune",
+      "Clean single-screen layout ideal for synthesis education and fast patching"
+    ],
+    "techStack": "C++ / JUCE",
+    "websiteUrl": "https://tytel.org/helm/",
+    "repoUrl": "https://github.com/mtytel/helm"
+  },
+  {
+    "id": "opendeck",
+    "name": "OpenDeck",
+    "developer": "Shantea Controls",
+    "category": "Open Hardware",
+    "subType": "Programmable MIDI Controller Platform",
+    "platforms": [
+      "Hardware / Embedded",
+      "Web"
+    ],
+    "license": "MIT",
+    "licenseScope": "Open Hardware",
+    "formats": [
+      "STM32 / AVR",
+      "WebMIDI Config",
+      "KiCad PCB",
+      "C++ Firmware"
+    ],
+    "year": 2017,
+    "rating": 9,
+    "votes": 3600,
+    "summary": "Open-source hardware and firmware platform for building custom USB/DIN MIDI controllers with zero coding.",
+    "description": "OpenDeck enables makers and musicians to wire potentiometers, encoders, arcade buttons, FSR pads, and LEDs into custom MIDI instruments configured visually through a browser WebMIDI interface.",
+    "highlights": [
+      "Browser-based WebMIDI configurator sets CC, Note, Pitch Bend, and LED feedback",
+      "Supports up to 64 analog inputs, 64 digital inputs, and multiplexed LED matrices",
+      "Supports AVR, STM32F4, and RP2040 microcontrollers with USB-MIDI and DIN-MIDI",
+      "Full KiCad schematics and manufacturing files for custom controller builds"
+    ],
+    "techStack": "C++ / WebMIDI / KiCad",
+    "websiteUrl": "https://shanteacontrols.com/",
+    "repoUrl": "https://github.com/shanteacontrols/OpenDeck"
+  },
+  {
+    "id": "lsp-plugins",
+    "name": "LSP (Linux Studio Plugins)",
+    "developer": "Vladimir Sadovnikov",
+    "category": "VST / Effect",
+    "subType": "Mastering EQ, Dynamics & Analyzer Suite",
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "license": "LGPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "LV2",
+      "VST2",
+      "Standalone"
+    ],
+    "year": 2016,
+    "rating": 9.4,
+    "votes": 5900,
+    "summary": "Surgical studio suite of parametric EQs, multiband compressors, limiters, and impulse convolvers.",
+    "description": "LSP delivers over 100 precision studio processors built for mastering engineers and sound designers, featuring zero-latency or linear-phase filters, sidechain matrices, and real-time FFT spectrum analyzers.",
+    "highlights": [
+      "32-band parametric EQs, multiband compressors, true-peak limiters, and gates",
+      "Built-in convolution impulse reverb, multisampler, and phase detector tools",
+      "Supports CLAP, VST3, LV2, LADSPA, and standalone JACK clients",
+      "Crisp precision metering with LUFS, RMS, and stereo correlation scopes"
+    ],
+    "techStack": "C++ / X11 / Cairo",
+    "websiteUrl": "https://lsp-plug.in/",
+    "repoUrl": "https://github.com/lsp-plugins/lsp-plugins"
+  },
+  {
+    "id": "zynaddsubfx",
+    "name": "ZynAddSubFX / Zyn-Fusion",
+    "developer": "Nasca Octavian Paul & Mark McCurry",
+    "category": "Synthesizer",
+    "subType": "Additive, Subtractive & PAD Synth",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-2.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST2",
+      "LV2",
+      "DSSI",
+      "Standalone"
+    ],
+    "year": 2002,
+    "rating": 9.2,
+    "votes": 11700,
+    "summary": "Pioneering triple-engine synthesizer combining additive ADsynth, subtractive SUBsynth, and harmonic PADsynth.",
+    "description": "A cornerstone of open-source synthesis for over two decades, ZynAddSubFX excels at evolving ambient pads, rich brass, and microtonal textures through its unique bandwidth-extended PADsynth wavetable generator.",
+    "highlights": [
+      "Three independent synthesis engines stackable into 16-part multitimbral kits",
+      "Famous PADsynth algorithm generates ultra-smooth harmonic choral and string textures",
+      "Full microtonal keyboard mapping and 100+ community factory presets",
+      "Modern vector-based Zyn-Fusion UI built for high-DPI displays"
+    ],
+    "techStack": "C++ / Ruby (mruby-zest)",
+    "websiteUrl": "https://zynaddsubfx.sourceforge.io/",
+    "repoUrl": "https://github.com/zynaddsubfx/zynaddsubfx"
+  },
+  {
+    "id": "hydrogen",
+    "name": "Hydrogen",
+    "developer": "Alessandro Cominu & Team",
+    "category": "DAW & Sequencer",
+    "subType": "Pattern-Based Drum Machine",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-2.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "Standalone",
+      "JACK",
+      "MIDI"
+    ],
+    "year": 2002,
+    "rating": 8.7,
+    "votes": 8400,
+    "summary": "Dedicated step-sequencer drum machine supporting multi-layered velocity kits and non-linear song arrangement.",
+    "description": "Hydrogen focuses purely on rhythm programming with fast pattern chaining, humanization swing, velocity-layered drumkits, and sample-accurate JACK transport synchronization.",
+    "highlights": [
+      "Up to 16 velocity layers per drum instrument with per-note pitch and pan",
+      "Humanize timing, swing, and lead/lag controls for natural acoustic groove",
+      "Built-in LADSPA effects per channel and multi-track stem export",
+      "Downloadable community drumkits directly from the integrated library manager"
+    ],
+    "techStack": "C++ / Qt",
+    "websiteUrl": "https://github.com/hydrogen-music/hydrogen",
+    "repoUrl": "https://github.com/hydrogen-music/hydrogen"
+  },
+  {
+    "id": "mixxx",
+    "name": "Mixxx",
+    "developer": "Mixxx Development Team",
+    "category": "DAW & Sequencer",
+    "subType": "Open-Source DJ Performance Suite",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-2.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "Standalone",
+      "DVS Timecode",
+      "MIDI/HID"
+    ],
+    "year": 2002,
+    "rating": 9.3,
+    "votes": 15800,
+    "summary": "Club-ready 4-deck DJ mixing software with vinyl timecode control, BPM/key detection, and broadcast streaming.",
+    "description": "Mixxx provides everything needed for live DJ sets—four decks, hotcues, beatloops, four-band EQs, built-in stems/sampler decks, Serato/Traktor vinyl DVS support, and Icecast/Shoutcast live broadcasting.",
+    "highlights": [
+      "Supports 85+ Pioneer, Denon, Allen & Heath, and Numark controllers out of the box",
+      "DVS vinyl/CDJ timecode control with low-latency ASIO, CoreAudio, and JACK",
+      "Key-lock pitch shifting, harmonic key detection, and ReplayGain normalization",
+      "JavaScript controller scripting API for custom hardware LED and jog-wheel mappings"
+    ],
+    "techStack": "C++ / Qt / JavaScript",
+    "websiteUrl": "https://mixxx.org/",
+    "repoUrl": "https://github.com/mixxxdj/mixxx"
+  },
+  {
+    "id": "vsco2-ce",
+    "name": "Versilian Chamber Orchestra (VSCO2 CE)",
+    "developer": "Versilian Studios",
+    "category": "Sound Library",
+    "subType": "Chamber Orchestra Sample Library",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "CC0",
+    "licenseScope": "Open Content",
+    "formats": [
+      "SFZ",
+      "WAV",
+      "VST2"
+    ],
+    "year": 2016,
+    "rating": 9,
+    "votes": 5200,
+    "summary": "Public-domain CC0 chamber orchestra library capturing intimate solo and small-section acoustic instruments.",
+    "description": "Recorded specifically for unrestricted creative reuse under CC0, VSCO2 Community Edition offers 3GB+ of dry, detailed orchestral instruments including harp, harpsichord, solo violin, horn, clarinet, and timpani.",
+    "highlights": [
+      "Zero attribution or licensing restrictions via Creative Commons CC0 public domain",
+      "Over 3,000 raw 24-bit/44.1kHz WAV recordings with round-robin variations",
+      "Includes orchestral strings, woodwinds, brass, mallets, and historical keyboards",
+      "Clean dry recordings ideal for placing inside your own convolution reverb"
+    ],
+    "techStack": "SFZ / 24-bit WAV",
+    "websiteUrl": "https://versilian-studios.com/vsco-community/",
+    "repoUrl": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+    "id": "guitarix",
+    "name": "Guitarix",
+    "developer": "Guitarix Team",
+    "category": "VST / Effect",
+    "subType": "Virtual Tube Guitar Amp & Rack",
+    "platforms": [
+      "Linux"
+    ],
+    "license": "GPL-2.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "LV2",
+      "Standalone",
+      "JACK"
+    ],
+    "year": 2010,
+    "rating": 8.9,
+    "votes": 5600,
+    "summary": "Low-latency virtual guitar amplifier simulator with Faust-modeled tube preamps, cabinet IRs, and pedal rack.",
+    "description": "Guitarix converts a standard audio interface into a full guitar rig, using Faust-compiled nonlinear tube stage models paired with stereo cabinet convolution and over 40 stompbox effects.",
+    "highlights": [
+      "Tube preamp models inspired by Marshall JCM800, Fender Twin, Vox AC30, and Mesa",
+      "Built-in stereo cabinet impulse response convolver and built-in tuner",
+      "Over 40 stompbox modules including phasers, fuzzes, delays, and octave dividers",
+      "Individual LV2 plugins extractable for use inside Ardour or Carla"
+    ],
+    "techStack": "C++ / Faust / GTK3",
+    "websiteUrl": "https://guitarix.org/",
+    "repoUrl": "https://github.com/brummer10/guitarix"
+  },
+  {
+    "id": "ob-xd",
+    "name": "OB-Xd",
+    "developer": "2DaT & discoDSP",
+    "category": "Synthesizer",
+    "subType": "Virtual Analog Poly Synth",
+    "platforms": [
+      "Web",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "WAM 2.0",
+      "VST3",
+      "LV2",
+      "AU",
+      "Standalone"
+    ],
+    "year": 2014,
+    "rating": 9.1,
+    "votes": 9100,
+    "summary": "Warm virtual analog synthesizer recreating Oberheim OB-X hardware — playable live in browser via WAM 2.0.",
+    "description": "OB-Xd models the subtle component tolerances and voice-panning spread of vintage Oberheim polyphonic synthesizers, featuring a resonant multimode state-variable filter and thick brass/pad character. Playable directly in nxtsnd Studio via Web Audio Modules (WAM 2.0) without installing anything.",
+    "highlights": [
+      "Playable directly inside nxtsnd Studio WAM 2.0 Plugin Slot — zero install needed",
+      "Per-voice detune, filter cutoff, and envelope spread for authentic analog drift",
+      "Continuous 12dB/24dB multimode filter morphing between LP, BP, Notch, and HP",
+      "Hundreds of community vintage presets included in GPL distributions"
+    ],
+    "techStack": "C++ / JUCE / WebAssembly (WAM 2.0)",
+    "websiteUrl": "https://www.discodsp.com/obxd/",
+    "repoUrl": "https://github.com/reales/OB-Xd",
+    "wamUrl": "https://mainline.i3s.unice.fr/wam2/packages/obxd/index.js"
+  },
+  {
+    "id": "valhalla-supermassive",
+    "name": "Valhalla Supermassive",
+    "developer": "Valhalla DSP",
+    "category": "VST / Effect",
+    "subType": "Ambient Feedback Delay & Reverb",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Freeware",
+    "licenseScope": "Freeware",
+    "formats": [
+      "VST3",
+      "AU",
+      "AAX"
+    ],
+    "year": 2020,
+    "rating": 9.7,
+    "votes": 24500,
+    "summary": "Renowned freeware studio staple for lush cosmic delays, huge feedback clouds, and evolving reverb tails.",
+    "description": "While closed-source freeware rather than open source, Valhalla Supermassive is universally regarded as an essential zero-cost plugin, offering 20+ custom feedback delay network algorithms from tight choruses to infinite galactic washes.",
+    "highlights": [
+      "20+ distinct delay/reverb modes including Gemini, Hydra, Aquarius, and Scorpion",
+      "Tempo-synced or millisecond delay times up to 2 seconds with warp modulation",
+      "Zero DRM, zero nag screens, and lifetime free updates from Valhalla DSP",
+      "Minimalist vector interface scalable to 4K displays"
+    ],
+    "techStack": "C++ / Proprietary DSP",
+    "websiteUrl": "https://valhalladsp.com/shop/reverb/valhalla-supermassive/"
+  },
+  {
+    "id": "weenoisemakers-pg1",
+    "name": "WeeNoiseMakers PGB-1",
+    "developer": "Fabien Chouteau",
+    "category": "Open Hardware",
+    "subType": "Pocket Groovebox & Synth (Ada/RP2040)",
+    "platforms": [
+      "Hardware / Embedded"
+    ],
+    "license": "CERN-OHL",
+    "licenseScope": "Open Hardware",
+    "formats": [
+      "RP2040",
+      "Open PCB",
+      "Ada Firmware",
+      "KiCad"
+    ],
+    "year": 2024,
+    "rating": 9.1,
+    "votes": 3200,
+    "summary": "Open-hardware pocket synthesizer and 64-step groovebox powered by RP2040 and written in Ada.",
+    "description": "The PGB-1 is a credit-card-sized standalone music workstation featuring tactile mechanical switches, OLED display, built-in speaker, polyphonic synth engines, sample playback, and a 64-step parameter-lock sequencer.",
+    "highlights": [
+      "Open hardware CERN-OHL-S schematics, mechanical files, and GPL-3.0 firmware",
+      "Dual-core RP2040 DSP running virtual analog, FM, Karplus-Strong, and sample tracks",
+      "64-step Elektron-style parameter-lock sequencer with song chaining",
+      "USB-C MIDI, audio line in/out, and rechargeable battery for mobile jamming"
+    ],
+    "techStack": "Ada / RP2040 / KiCad",
+    "websiteUrl": "https://weenoisemakers.com/",
+    "repoUrl": "https://github.com/wee-noise-makers"
+  },
+  {
+    "id": "giada",
+    "name": "Giada",
+    "developer": "Monocasual",
+    "category": "DAW & Sequencer",
+    "subType": "Hardcore Live Loop Machine",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "Standalone",
+      "VST2",
+      "VST3",
+      "MIDI"
+    ],
+    "year": 2011,
+    "rating": 8.6,
+    "votes": 4300,
+    "summary": "Minimalist live-performance audio looper, sample player, and MIDI sequencer designed for stage reliability.",
+    "description": "Giada turns your laptop into a tight, deterministic live looping rig. Trigger quantized audio loops, record overdubs on the fly, host VST instruments, and sync with external drum machines over MIDI.",
+    "highlights": [
+      "Sample-accurate loop quantizer and action recorder for live sets",
+      "Supports unlimited audio, MIDI, and VST instrument/effect channels",
+      "Built-in destructive wave editor and pitch/pan envelope automation",
+      "Designed specifically for zero-bloat stability during live performance"
+    ],
+    "techStack": "C++ / FLTK / JUCE",
+    "websiteUrl": "https://www.giadamusic.com/",
+    "repoUrl": "https://github.com/monocasual/giada"
+  },
+  {
+    "id": "openair-ir",
+    "name": "OpenAIR Impulse Responses",
+    "developer": "Audiolab, University of York",
+    "category": "Sound Library",
+    "subType": "Acoustic Space Convolution IRs",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "CC-BY-4.0",
+    "licenseScope": "Open Content",
+    "formats": [
+      "WAV",
+      "B-Format Ambisonic",
+      "Stereo IR"
+    ],
+    "year": 2013,
+    "rating": 9.3,
+    "votes": 4900,
+    "summary": "Scientifically captured acoustic impulse responses of cathedrals, nuclear cooling towers, caves, and concert halls.",
+    "description": "An academic and creative archive of real-world acoustic spaces captured using swept-sine measurement techniques. Load these WAV files into any convolution reverb (Dragonfly, LSP, Space Designer) for hyper-realistic acoustics.",
+    "highlights": [
+      "50+ real-world spaces including York Minster, Hamilton Mausoleum, and St. Patricks",
+      "Available in both standard stereo WAV and 1st-order Ambisonic B-format",
+      "Includes acoustic metadata, RT60 decay measurements, and floorplan diagrams",
+      "Free for commercial film, game audio, and music production under CC-BY-4.0"
+    ],
+    "techStack": "24-bit/48-96kHz WAV",
+    "websiteUrl": "https://www.york.ac.uk/sadie-project/"
+  },
+  {
+    "id": "geonkick",
+    "name": "Geonkick",
+    "developer": "Iurie Nistor",
+    "category": "Synthesizer",
+    "subType": "Percussion & Kick Synthesizer",
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "LV2",
+      "VST3",
+      "Standalone"
+    ],
+    "year": 2019,
+    "rating": 8.8,
+    "votes": 3100,
+    "summary": "Precision envelope-driven percussion synthesizer for crafting sub kicks, snares, hi-hats, and metallic hits.",
+    "description": "Geonkick gives electronic producers total surgical control over drum synthesis with multi-layer oscillators, breakpoint pitch/amplitude envelopes, distortion, and state-variable filters.",
+    "highlights": [
+      "16-instrument multi-timbral percussion kit mode with separate audio outputs",
+      "Drawable pitch, amplitude, and filter cutoff envelopes down to sub-millisecond curves",
+      "Supports WAV export directly from the synth for hardware drum samplers",
+      "Clean LV2 and Standalone builds with zero sample dependencies"
+    ],
+    "techStack": "C++ / Redkite GUI",
+    "websiteUrl": "https://geonkick.org/",
+    "repoUrl": "https://github.com/Geonkick-Synthesizer/geonkick"
+  },
+  {
+    "id": "zl-equalizer",
+    "name": "ZL Equalizer",
+    "developer": "ZL Audio",
+    "category": "VST / Effect",
+    "subType": "16-Band Dynamic Equalizer",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "AGPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "LV2",
+      "AU"
+    ],
+    "year": 2024,
+    "rating": 9.2,
+    "votes": 4600,
+    "summary": "Sleek 16-band minimum-phase and dynamic equalizer with per-band stereo placement and sidechain.",
+    "description": "ZL Equalizer brings modern FabFilter-style visual ergonomics to open-source audio, offering 16 dynamic EQ bands, mid/side & left/right routing per band, adjustable slope up to 96dB/oct, and collision/spectrum display.",
+    "highlights": [
+      "16 interactive bands with independent dynamic threshold, attack, release, and ratio",
+      "Mid/Side, Left/Right, and Stereo processing selectable per individual band",
+      "External sidechain FFT overlay for unmasking kick/bass or vocal frequencies",
+      "Smooth 60fps spectrum analyzer with tilt control and piano-roll frequency snapping"
+    ],
+    "techStack": "C++ / JUCE",
+    "websiteUrl": "https://zl-audio.github.io/plugins/zlequalizer/",
+    "repoUrl": "https://github.com/ZL-Audio/ZLEqualizer"
+  },
+  {
+    "id": "axoloti-core",
+    "name": "Axoloti Core",
+    "developer": "Johannes Taelman & Ksoloti",
+    "category": "Open Hardware",
+    "subType": "Hardware Visual DSP Patcher",
+    "platforms": [
+      "Hardware / Embedded",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Open Hardware",
+    "formats": [
+      "STM32F427",
+      "Open PCB",
+      "Visual Patcher"
+    ],
+    "year": 2015,
+    "rating": 9.1,
+    "votes": 5100,
+    "summary": "Open-source STM32 DSP hardware board programmed via a visual Pure Data-like desktop patcher.",
+    "description": "Axoloti compiles visual node-and-wire patches into native C++ code flashed directly to an STM32F4 microcontroller board, creating standalone polyphonic synths, granular samplers, and guitar effects.",
+    "highlights": [
+      "Visual desktop patcher compiles blocks straight to bare-metal ARM machine code",
+      "Built-in MIDI DIN, USB host for MIDI controllers, 24-bit stereo audio I/O, and SD slot",
+      "Active open-source Ksoloti hardware continuation with expanded RAM and USB-C",
+      "Hundreds of community-contributed DSP objects and patches"
+    ],
+    "techStack": "C++ / Java / STM32F4",
+    "websiteUrl": "https://ksoloti.github.io/",
+    "repoUrl": "https://github.com/ksoloti/ksoloti"
+  },
+  {
+    "id": "fluidr3-gm",
+    "name": "FluidR3 GM SoundFont",
+    "developer": "Frank Wen",
+    "category": "Sound Library",
+    "subType": "General MIDI SoundFont Bank",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "SF2"
+    ],
+    "year": 2008,
+    "rating": 8.6,
+    "votes": 11900,
+    "summary": "Standard 141MB General MIDI SoundFont bank bundling 128 melodic instruments and percussion kits.",
+    "description": "The de-facto open-source General MIDI bank shipped across Linux distributions, MuseScore, and FluidSynth. Provides reliable pianos, organs, guitars, brass, synths, and drumkits in one MIT-licensed SF2 file.",
+    "highlights": [
+      "Complete 128-program General MIDI instrument map plus 10 drum kits",
+      "MIT license allows bundling inside games, apps, and embedded hardware synths",
+      "Lightweight 141MB footprint runs smoothly on Raspberry Pi and mobile devices",
+      "Compatible with FluidSynth, Timidity++, LMMS, MuseScore, and Zynthian"
+    ],
+    "techStack": "SF2 (16-bit PCM)",
+    "websiteUrl": "https://packages.debian.org/stable/fluid-soundfont-gm"
+  },
+  {
+    "id": "milkytracker",
+    "name": "MilkyTracker",
+    "developer": "MilkyTracker Team",
+    "category": "DAW & Sequencer",
+    "subType": "Classic XM Music Tracker",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "Standalone",
+      "XM",
+      "MOD",
+      "WAV"
+    ],
+    "year": 2005,
+    "rating": 9,
+    "votes": 7400,
+    "summary": "Authentic open-source Fasttracker II clone for composing pattern-based XM and MOD chiptunes and breakbeats.",
+    "description": "MilkyTracker preserves the lightning-fast keyboard-driven tracker workflow of the 1990s demoscene while adding modern audio drivers, resampling options, and sample editing tools.",
+    "highlights": [
+      "Full Fasttracker II (.xm) playback accuracy and Amiga ProTracker (.mod) import",
+      "Zero-mouse keyboard shortcut workflow for rapid arpeggios and sample slicing",
+      "Built-in sample waveform editor with hand-drawn envelopes and fade tools",
+      "Runs on virtually any OS including desktop, BSD, and handheld consoles"
+    ],
+    "techStack": "C++ / SDL2",
+    "websiteUrl": "https://milkytracker.org/",
+    "repoUrl": "https://github.com/milkytracker/MilkyTracker"
+  },
+  {
+    "id": "yoshimi",
+    "name": "Yoshimi",
+    "developer": "Alan Calvert & Will Godfrey",
+    "category": "Synthesizer",
+    "subType": "Linux-Optimized Multitimbral Synth",
+    "platforms": [
+      "Linux"
+    ],
+    "license": "GPL-2.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "LV2",
+      "Standalone",
+      "JACK"
+    ],
+    "year": 2009,
+    "rating": 8.8,
+    "votes": 4200,
+    "summary": "High-performance Linux fork of ZynAddSubFX engineered for ultra-low latency and hardware MIDI control.",
+    "description": "Yoshimi refines the ZynAddSubFX synthesis engines for Linux JACK and ALSA pipelines, offering 16-part multitimbral vector morphing, CLI control for headless Raspberry Pi rigs, and extensive MIDI Learn.",
+    "highlights": [
+      "Full headless command-line mode ideal for embedded Linux synth boxes",
+      "Vector control mode lets X/Y joysticks morph seamlessly across 4 synth parts",
+      "Deep MIDI Learn system binds any rotary knob to micro-parameters",
+      "1,400+ curated factory patches organized into instrument banks"
+    ],
+    "techStack": "C++ / FLTK / JACK",
+    "websiteUrl": "https://yoshimi.sourceforge.io/",
+    "repoUrl": "https://github.com/Yoshimi/yoshimi"
+  },
+  {
+    "id": "karoryfer-sfz",
+    "name": "Karoryfer SFZ Collection",
+    "developer": "Karoryfer Samples",
+    "category": "Sound Library",
+    "subType": "Creative Acoustic & Synth SFZ Instruments",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "CC0",
+    "licenseScope": "Open Content",
+    "formats": [
+      "SFZ",
+      "WAV"
+    ],
+    "year": 2019,
+    "rating": 8.9,
+    "votes": 3500,
+    "summary": "Characterful CC0 sample libraries spanning brushed acoustic guitars, upright basses, and industrial drums.",
+    "description": "A growing suite of quirky, deeply sampled CC0 SFZ instruments including Emilyguitar, Meatbass, Swirly Drums, and Shinyguitar, all equipped with custom round-robins and GUI controls in sforzando/sfizz.",
+    "highlights": [
+      "100% CC0 public domain samples with zero attribution or commercial limits",
+      "Includes acoustic/electric basses, muted guitars, mandolin, and percussion kits",
+      "Deep round-robin articulations, fret noises, and velocity-switched harmonics",
+      "Lightweight modular SFZ scripts easy to load in sfizz or Carla"
+    ],
+    "techStack": "SFZ / 24-bit WAV",
+    "websiteUrl": "https://www.karoryfer.com/karoryfer-samples",
+    "repoUrl": "https://github.com/sfzinstruments"
+  },
+  {
+    "id": "calf-studio-gear",
+    "name": "Calf Studio Gear",
+    "developer": "Calf Team",
+    "category": "VST / Effect",
+    "subType": "LV2 Effects & Instrument Rack",
+    "platforms": [
+      "Linux"
+    ],
+    "license": "LGPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "LV2",
+      "Standalone",
+      "JACK"
+    ],
+    "year": 2008,
+    "rating": 8.7,
+    "votes": 6700,
+    "summary": "Classic Linux studio rack featuring vintage-inspired compressors, tape simulators, analyzers, and organ synths.",
+    "description": "Calf Studio Gear offers over 40 polished LV2 audio plugins and a standalone JACK rack host, covering everything from 12-band parametric EQs and multiband limiters to the Organ and Monosynth instruments.",
+    "highlights": [
+      "40+ studio tools including Vintage Delay, Tape Simulator, and Multiband Compressor",
+      "Includes Organ, Monosynth, and Wavetable LV2 software instruments",
+      "Hardware-style skeuomorphic UI with real-time phase/spectrum meters",
+      "Pre-installed in major Linux audio distributions like Ubuntu Studio and AV Linux"
+    ],
+    "techStack": "C++ / GTK2 / LV2",
+    "websiteUrl": "https://calf-studio-gear.org/",
+    "repoUrl": "https://github.com/calf-studio-gear/calf"
+  },
+  {
+    "id": "ksoloti-gills",
+    "name": "Ksoloti Core & Gills",
+    "developer": "Ksoloti Community",
+    "category": "Open Hardware",
+    "subType": "Open Hardware DSP Synth & Patcher",
+    "platforms": [
+      "Hardware / Embedded",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Open Hardware",
+    "formats": [
+      "STM32F427",
+      "Open PCB",
+      "USB-C",
+      "Visual Patcher"
+    ],
+    "year": 2023,
+    "rating": 9.2,
+    "votes": 3400,
+    "summary": "Modernized open-source continuation of Axoloti Core with USB-C, expanded SDRAM, and compact Gills chassis.",
+    "description": "Ksoloti revives and expands the classic Axoloti open-source DSP hardware ecosystem with updated SMD components, USB-C connectivity, improved audio codecs, and full backward compatibility with Axoloti patch archives.",
+    "highlights": [
+      "100% open-source KiCad schematics, BOM, and GPL-3.0 visual patcher IDE",
+      "Expanded 8MB SDRAM and upgraded AK4558 low-noise 32-bit stereo codec",
+      "Gills add-on board provides 6 encoders, 4 buttons, OLED screen, and MIDI DIN",
+      "Runs thousands of legacy Axoloti patches out of the box"
+    ],
+    "techStack": "C++ / STM32F4 / Java",
+    "websiteUrl": "https://ksoloti.github.io/",
+    "repoUrl": "https://github.com/ksoloti/ksoloti"
+  },
+  {
+    "id": "six-sines",
+    "name": "Six Sines",
+    "developer": "BaconPaul",
+    "category": "Synthesizer",
+    "subType": "Free-Routing 6-Operator FM Synth",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "AU",
+      "Standalone"
+    ],
+    "year": 2025,
+    "rating": 9.3,
+    "votes": 4100,
+    "summary": "Modern MIT-licensed 6-operator FM synthesizer with free modulation matrix, MPE, and microtuning.",
+    "description": "Six Sines reimagines 6-operator FM synthesis without fixed algorithm constraints—any operator can self-modulate or modulate any other operator with individual wavefolding, waveshaping, and CLAP polyphonic modulation.",
+    "highlights": [
+      "Unconstrained 6x6 operator modulation matrix plus wavefolding and overdrive",
+      "Full CLAP polyphonic parameter modulation and MPE pitch/timbre expression",
+      "Built-in ODDSound MTS-ESP microtuning and Scala scale support",
+      "MIT permissive license with clean JUCE C++ DSP architecture"
+    ],
+    "techStack": "C++ / JUCE / CLAP",
+    "websiteUrl": "https://github.com/baconpaul/six-sines",
+    "repoUrl": "https://github.com/baconpaul/six-sines"
+  },
+  {
+    "id": "shortcircuit-xt",
+    "name": "Shortcircuit XT",
+    "developer": "Surge Synth Team",
+    "category": "Sound Library",
+    "subType": "Open-Source Multi-Sampler & SFZ Engine",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "GPL-3.0",
+    "licenseScope": "Copyleft OSS",
+    "formats": [
+      "VST3",
+      "CLAP",
+      "AU",
+      "SFZ",
+      "WAV"
+    ],
+    "year": 2025,
+    "rating": 9.4,
+    "votes": 5300,
+    "summary": "Complete modern open-source revival of the legendary Shortcircuit multi-zone studio sampler.",
+    "description": "Developed by the Surge Synth Team, Shortcircuit XT brings modern multi-zone sample mapping, real-time time-stretching, resonant filters, and SFZ/WAV library playback to a fast cross-platform open-source sampler.",
+    "highlights": [
+      "Multi-zone keygroup mapping with velocity splits, crossfades, and round-robin",
+      "Integrated Surge XT filter models, effects bus, and modulation matrix",
+      "Native support for SFZ, WAV, AIFF, and FLAC sample libraries",
+      "CLAP polyphonic modulation and accessible high-DPI vector interface"
+    ],
+    "techStack": "C++ / JUCE / sst-dsp",
+    "websiteUrl": "https://github.com/surge-synthesizer/shortcircuit-xt",
+    "repoUrl": "https://github.com/surge-synthesizer/shortcircuit-xt"
+  },
+  {
+    "id": "tune-bfree-dsp",
+    "name": "CLAP Audio Plugin Standard",
+    "developer": "u-he & Bitwig Open Audio Community",
+    "category": "VST / Effect",
+    "subType": "Open Plugin Architecture & Host SDK",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "CLAP",
+      "C API",
+      "SDK"
+    ],
+    "year": 2026,
+    "rating": 9.5,
+    "votes": 6900,
+    "summary": "Open MIT-licensed audio plugin standard powering modern polyphonic modulation and lock-free DSP.",
+    "description": "CLAP (Clever Audio Plugin) provides an unrestricted, MIT-licensed C API for synthesizers and audio effects with native polyphonic per-note modulation, thread-pool support, and zero proprietary licensing hurdles.",
+    "highlights": [
+      "MIT-licensed specification adopted by Surge XT, Vital, Cardinal, Ardour, and Reaper",
+      "Non-destructive per-note polyphonic parameter modulation natively in DAWs",
+      "Lock-free multi-core thread-pool extension for heavy polyphonic synths",
+      "Clean C99 header-only SDK with C++ wrapper helpers"
+    ],
+    "techStack": "C99 / MIT Open Standard",
+    "websiteUrl": "https://cleveraudio.org/",
+    "repoUrl": "https://github.com/free-audio/clap"
+  },
+  {
+    "id": "meta-audiocraft-musicgen",
+    "name": "Meta AudioCraft / MusicGen",
+    "developer": "Meta AI (FAIR)",
+    "category": "AI Music",
+    "subType": "Open-Source Text & Melody-to-Music Model",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "Web"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "PyTorch",
+      "ONNX",
+      "WAV",
+      "CLI / Gradio"
+    ],
+    "year": 2023,
+    "rating": 9.5,
+    "votes": 28400,
+    "summary": "Flagship open-source transformer framework for controllable text-to-music and melody-conditioned generation.",
+    "description": "AudioCraft combines MusicGen, AudioGen, and EnCodec neural audio compression into an open PyTorch research and studio toolkit. Musicians can condition outputs on both text prompts and reference audio melodies.",
+    "highlights": [
+      "Single-stage autoregressive transformer generating 32kHz stereo musical passages",
+      "Melody-conditioning mode extracts chromagrams from reference stems or hummed ideas",
+      "MIT-licensed training and inference code with fine-tuning scripts for custom sample packs",
+      "Widely integrated into DAW bridges, ComfyUI audio nodes, and local GPU workflows"
+    ],
+    "techStack": "Python / PyTorch / EnCodec",
+    "websiteUrl": "https://audiocraft.metademolab.com/",
+    "repoUrl": "https://github.com/facebookresearch/audiocraft"
+  },
+  {
+    "id": "ace-step",
+    "name": "ACE-Step",
+    "developer": "ACE Studio & StepFun",
+    "category": "AI Music",
+    "subType": "Open-Source Full-Song AI Music Foundation Model",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "Apache-2.0",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "PyTorch",
+      "ComfyUI",
+      "LoRA",
+      "WAV"
+    ],
+    "year": 2025,
+    "rating": 9.6,
+    "votes": 17200,
+    "summary": "Apache-2.0 open-source music foundation model generating up to 4-minute vocal and instrumental tracks locally.",
+    "description": "ACE-Step bridges the gap between open-source models and commercial AI music generators using a flow-matching diffusion transformer with deep lyric alignment, repainting, and LoRA style adaptation on local GPUs.",
+    "highlights": [
+      "Apache-2.0 licensed weights and code suitable for local studio and commercial workflows",
+      "Generates 4-minute songs in ~20 seconds on consumer RTX GPUs with lyric & section control",
+      "Supports audio repainting, stem-aware continuation, and custom LoRA fine-tuning",
+      "Runs locally via Gradio UI, Python API, and ComfyUI audio pipelines"
+    ],
+    "techStack": "Python / PyTorch / Diffusion Transformer",
+    "websiteUrl": "https://github.com/ace-step/ACE-Step",
+    "repoUrl": "https://github.com/ace-step/ACE-Step"
+  },
+  {
+    "id": "stable-audio-open",
+    "name": "Stable Audio Open",
+    "developer": "Stability AI",
+    "category": "AI Music",
+    "subType": "Open-Weights Text-to-Sample & Sound Design AI",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "PyTorch",
+      "Safetensors",
+      "44.1kHz Stereo WAV"
+    ],
+    "year": 2024,
+    "rating": 9.2,
+    "votes": 15800,
+    "summary": "Open-weights latent diffusion model trained on Creative Commons audio for studio drum loops, foley, and riffs.",
+    "description": "Trained exclusively on Freesound and Free Music Archive Creative Commons audio, Stable Audio Open excels at generating clean 44.1kHz stereo sound effects, field recordings, percussion loops, and instrumental one-shots up to 47 seconds.",
+    "highlights": [
+      "Native 44.1kHz stereo output ready for direct drop-in to Ableton, Ardour, or Akai samplers",
+      "Fine-tunable on personal SFZ/WAV sample libraries for bespoke AI instrument creation",
+      "Trained transparently on CC0 and CC-BY open audio datasets",
+      "Lightweight latent diffusion architecture runs smoothly on 8GB–12GB VRAM GPUs"
+    ],
+    "techStack": "Python / PyTorch / Latent Diffusion",
+    "websiteUrl": "https://stability.ai/stable-audio",
+    "repoUrl": "https://github.com/Stability-AI/stable-audio-tools"
+  },
+  {
+    "id": "ircam-rave",
+    "name": "IRCAM RAVE",
+    "developer": "IRCAM (Antoine Caillon & Team)",
+    "category": "AI Music",
+    "subType": "Real-Time Neural Audio Timbre Transfer",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "VST3",
+      "AU",
+      "Max/MSP (nn~)",
+      "Pure Data",
+      "PyTorch"
+    ],
+    "year": 2022,
+    "rating": 9.4,
+    "votes": 11400,
+    "summary": "Real-time variational autoencoder for live neural timbre transfer on CPU inside DAWs, Max, and Pure Data.",
+    "description": "RAVE (Realtime Audio Variational autoEncoder) enables musicians to train compact neural audio models on any acoustic instrument or field recording and play them in real time inside Ableton Live, Max/MSP, or Pure Data via the nn~ external.",
+    "highlights": [
+      "20x faster than real-time 48kHz audio synthesis running purely on standard laptop CPUs",
+      "Direct latent-space knob modulation inside DAWs via nn~ and Neutone wrappers",
+      "Transform live voice, drums, or guitar into violins, brass, or modular textures instantaneously",
+      "Open-source training toolkit plus curated community pretrained instrument models"
+    ],
+    "techStack": "C++ / LibTorch / Python",
+    "websiteUrl": "https://github.com/acids-ircam/RAVE",
+    "repoUrl": "https://github.com/acids-ircam/RAVE"
+  },
+  {
+    "id": "neural-amp-modeler",
+    "name": "Neural Amp Modeler (NAM)",
+    "developer": "Steven Atkinson",
+    "category": "AI Music",
+    "subType": "Open-Source Neural Amp & Hardware Cloner",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "Hardware / Embedded"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "VST3",
+      "AU",
+      "LV2",
+      "Standalone",
+      ".nam"
+    ],
+    "year": 2023,
+    "rating": 9.8,
+    "votes": 31200,
+    "summary": "Studio-grade MIT-licensed deep-learning plugin for profiling tube amplifiers, analog preamps, and pedals.",
+    "description": "Neural Amp Modeler uses WaveNet and LSTM neural networks to capture real analog guitar amps, bass rigs, and studio hardware preamps with near-indistinguishable accuracy, backed by tens of thousands of free community captures.",
+    "highlights": [
+      "Captures real hardware amps, overdrive pedals, and analog console channels in minutes",
+      "Runs in real time inside any DAW and on embedded Raspberry Pi / open hardware pedals",
+      "Massive free Tone3000 community archive of studio-captured vintage and boutique rigs",
+      "MIT-licensed C++ DSP core and Python trainer with built-in IR cabinet loader"
+    ],
+    "techStack": "C++ / Eigen / PyTorch",
+    "websiteUrl": "https://www.neuralampmodeler.com/",
+    "repoUrl": "https://github.com/sdatkinson/NeuralAmpModelerPlugin"
+  },
+  {
+    "id": "meta-demucs",
+    "name": "Demucs v4 (Hybrid Transformer)",
+    "developer": "Meta Research (Alexandre Défossez)",
+    "category": "AI Music",
+    "subType": "AI 4-Stem & 6-Stem Audio Separation",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "MIT",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "Python CLI",
+      "ONNX",
+      "WAV / FLAC"
+    ],
+    "year": 2022,
+    "rating": 9.6,
+    "votes": 26500,
+    "summary": "Industry-benchmark open-source neural stem separator isolating vocals, drums, bass, guitar, piano, and other.",
+    "description": "Hybrid Transformer Demucs splits mixed stereo recordings into clean, phase-coherent stems using dual time-domain and spectrogram transformers—widely embedded in DJ apps, sampling hardware workflows, and remix suites.",
+    "highlights": [
+      "High-fidelity 4-stem (drums, bass, vocals, other) and 6-stem (+guitar, piano) models",
+      "MIT license powers open GUI tools like Ultimate Vocal Remover (UVR) and Mixxx pipelines",
+      "Runs cleanly on NVIDIA CUDA, Apple Silicon MPS, or standard desktop CPUs",
+      "Essential companion for building clean SFZ/Akai sample chops and remix stems"
+    ],
+    "techStack": "Python / PyTorch / Transformer",
+    "websiteUrl": "https://github.com/facebookresearch/demucs",
+    "repoUrl": "https://github.com/facebookresearch/demucs"
+  },
+  {
+    "id": "magenta-studio",
+    "name": "Magenta Studio",
+    "developer": "Google Magenta",
+    "category": "AI Music",
+    "subType": "AI MIDI Composition & Groove Plugins",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Apache-2.0",
+    "licenseScope": "Permissive OSS",
+    "formats": [
+      "Ableton Live M4L",
+      "Standalone",
+      "MIDI"
+    ],
+    "year": 2019,
+    "rating": 8.9,
+    "votes": 13100,
+    "summary": "Suite of 5 open-source machine-learning MIDI plugins for Ableton Live covering beat generation and humanization.",
+    "description": "Built on open-source TensorFlow MusicVAE and GrooVAE models, Magenta Studio gives producers Continue, Generate, Interpolate, Groove, and Drumify tools directly inside Ableton Live or as standalone MIDI apps.",
+    "highlights": [
+      "Groove module applies human drummer micro-timing and velocity feel to robotic MIDI clips",
+      "Interpolate blends seamlessly between two melodic motifs or drum patterns",
+      "Drumify turns any tapped rhythm or bassline MIDI clip into a matching drum accompaniment",
+      "100% local MIDI processing with zero cloud dependency under Apache-2.0"
+    ],
+    "techStack": "TypeScript / TensorFlow.js / Max for Live",
+    "websiteUrl": "https://magenta.tensorflow.org/studio",
+    "repoUrl": "https://github.com/magenta/magenta-studio"
+  },
+  {
+    "id": "neutone-fx",
+    "name": "Neutone FX & Morpho",
+    "developer": "Qosmo / Neutone",
+    "category": "AI Music",
+    "subType": "Real-Time AI Audio Model Host Plugin",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Freeware",
+    "licenseScope": "Freeware",
+    "formats": [
+      "VST3",
+      "AU"
+    ],
+    "year": 2023,
+    "rating": 9.1,
+    "votes": 7800,
+    "summary": "Free real-time DAW bridge that loads community PyTorch and RAVE neural audio models as live effects.",
+    "description": "Neutone FX bridges AI audio research and music production by packaging open-source neural models (RAVE timbre transfer, DDSP, neural reverbs, demixing) into a zero-setup VST3/AU plugin with macro knobs.",
+    "highlights": [
+      "Open Python SDK lets sound designers wrap custom PyTorch/RAVE models into VST3 plugins",
+      "Zero-code model browser built inside the plugin with wet/dry and 4 real-time neural macros",
+      "Companion Morpho plugin delivers studio-trained neural tone-morphing instruments",
+      "Compatible with Ableton Live, Logic Pro, FL Studio, Pro Tools (via wrapper), and Reaper"
+    ],
+    "techStack": "C++ / LibTorch / JUCE",
+    "websiteUrl": "https://neutone.ai/",
+    "repoUrl": "https://github.com/QosmoInc/neutone_sdk"
+  },
+  {
+    "id": "suno-ai",
+    "name": "Suno",
+    "developer": "Suno Inc.",
+    "category": "AI Music",
+    "subType": "Generative Full-Song AI Music Studio",
+    "platforms": [
+      "Web"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Web Studio",
+      "WAV / MP3",
+      "Stem Export"
+    ],
+    "year": 2023,
+    "rating": 9.3,
+    "votes": 42000,
+    "summary": "Leading commercial generative AI music platform producing full arrangements, vocals, and downloadable stems.",
+    "description": "Suno transforms text descriptions, custom lyrics, or uploaded audio hooks into complete studio-arranged songs across virtually any genre, offering stem extraction, section replacement, and audio-to-audio remixing.",
+    "highlights": [
+      "Audio upload mode extends hummed melodies, acoustic sketches, or DAW loops into full tracks",
+      "Multi-stem export splits vocals and instrumentation for finishing inside Ableton or Pro Tools",
+      "In-song section editor replaces verses, choruses, or bridges without regenerating the track",
+      "Free daily credits tier alongside commercial rights subscriptions"
+    ],
+    "techStack": "Cloud Generative Audio Transformer",
+    "websiteUrl": "https://suno.com/"
+  },
+  {
+    "id": "udio-ai",
+    "name": "Udio",
+    "developer": "Uncharted Labs (Udio)",
+    "category": "AI Music",
+    "subType": "High-Fidelity Generative AI Music Platform",
+    "platforms": [
+      "Web"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Web Studio",
+      "WAV",
+      "Multi-Stem"
+    ],
+    "year": 2024,
+    "rating": 9.2,
+    "votes": 31800,
+    "summary": "Producer-focused commercial AI music platform known for rich acoustic realism, inpainting, and stem export.",
+    "description": "Built by former audio ML researchers, Udio focuses on high dynamic range, natural acoustic phrasing, granular 32-second extension building blocks, audio inpainting, and 4-stem WAV downloads for DAW producers.",
+    "highlights": [
+      "Audio inpainting lets producers surgical-edit specific lyric or instrumental bars",
+      "High-fidelity acoustic, jazz, orchestral, and electronic timbral detail",
+      "Custom audio prompt upload turns short synth or guitar ideas into full productions",
+      "Supports WAV and separated stem downloads for DAW mixing and hardware sampling"
+    ],
+    "techStack": "Cloud Diffusion / Audio ML",
+    "websiteUrl": "https://www.udio.com/"
+  },
+  {
+    "id": "ableton-live",
+    "name": "Ableton Live 12",
+    "developer": "Ableton",
+    "category": "DAW & Sequencer",
+    "subType": "Session & Arrangement DAW + Max for Live",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Standalone",
+      "VST3",
+      "AU",
+      "Max for Live"
+    ],
+    "year": 2001,
+    "rating": 9.7,
+    "votes": 48200,
+    "summary": "Industry-defining performance and production DAW featuring Session View, AI sound similarity search, and Max for Live.",
+    "description": "Ableton Live blends non-linear clip launching with linear multitrack production, elastic audio warping, generative MIDI transformations, neural Sound Similarity Search, and deep hardware integration with Push and Akai controllers.",
+    "highlights": [
+      "Built-in neural Sound Similarity Search swaps drum hits and samples by acoustic timbre",
+      "Max for Live hosts open-source AI tools like Magenta Studio, IRCAM RAVE, and custom DSP",
+      "Generative MIDI tools for rhythm, arpeggios, seed melodies, and scale-aware chords",
+      "Tight native integration with Akai APC/Force controllers and Ableton Push standalone"
+    ],
+    "techStack": "C++ / Qt / Max MSP",
+    "websiteUrl": "https://www.ableton.com/en/live/"
+  },
+  {
+    "id": "ni-komplete-kontakt",
+    "name": "Native Instruments Komplete & Kontakt",
+    "developer": "Native Instruments",
+    "category": "Sound Library",
+    "subType": "Flagship Studio Sampler, Synths & Sound Suite",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "VST3",
+      "AU",
+      "AAX",
+      "NKS",
+      "Standalone"
+    ],
+    "year": 2002,
+    "rating": 9.5,
+    "votes": 39600,
+    "summary": "The studio standard ecosystem combining Kontakt sampling engine, Reaktor, Massive X, and vast orchestral libraries.",
+    "description": "Native Instruments Komplete anchors modern film scoring and electronic production with Kontakt—the world’s most widely supported commercial sample platform—alongside Reaktor modular DSP, Guitar Rig, and NKS hardware integration.",
+    "highlights": [
+      "Kontakt 8 includes Chords/Phrases MIDI tools, Leap looper, and Conflux wavetable engine",
+      "Free Komplete Start & Kontakt Player tiers open thousands of third-party instruments",
+      "Reaktor 6 offers deep modular DSP building similar to Cardinal and Pure Data",
+      "Unified NKS hardware control protocol supported across Akai, Korg, and NI keyboards"
+    ],
+    "techStack": "C++ / KSP Scripting / NKS",
+    "websiteUrl": "https://www.native-instruments.com/"
+  },
+  {
+    "id": "avid-pro-tools",
+    "name": "Avid Pro Tools",
+    "developer": "Avid Technology",
+    "category": "DAW & Sequencer",
+    "subType": "Studio Recording, Mixing & Dolby Atmos DAW",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Standalone",
+      "AAX",
+      "ARA2",
+      "Dolby Atmos"
+    ],
+    "year": 1991,
+    "rating": 9.2,
+    "votes": 35400,
+    "summary": "Benchmark commercial recording, audio post-production, and immersive Dolby Atmos mixing workstation.",
+    "description": "Used across major recording studios and film dubbing stages worldwide, Pro Tools delivers surgical multitrack audio editing, HDX DSP zero-latency tracking, ARA2 Melodyne/iZotope integration, and Pro Tools Intro free entry tier.",
+    "highlights": [
+      "Industry-standard audio editing, Beat Detective, Elastic Audio, and Clip Gain workflows",
+      "Native Dolby Atmos renderer and EUCON hardware console control integration",
+      "ARA2 integration with AI dialogue isolation, spectral repair, and pitch engines",
+      "Includes free Pro Tools Intro edition alongside Artist, Studio, and Ultimate tiers"
+    ],
+    "techStack": "C++ / AAX DSP Engine",
+    "websiteUrl": "https://www.avid.com/pro-tools"
+  },
+  {
+    "id": "waves-plugins-suite",
+    "name": "Waves Audio Plugins (Horizon / Creative Access)",
+    "developer": "Waves Audio",
+    "category": "VST / Effect",
+    "subType": "Mixing, Mastering & AI Vocal Processing Suite",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "VST3",
+      "AU",
+      "AAX",
+      "SoundGrid"
+    ],
+    "year": 1992,
+    "rating": 9,
+    "votes": 33900,
+    "summary": "Massive catalog of 230+ studio mixing, analog-modeled, and neural AI vocal/noise-reduction plugins.",
+    "description": "Waves Audio spans iconic mixing staples like SSL E-Channel, CLA-76, L2 Ultramaximizer, and H-Delay alongside modern neural-network processors like Clarity Vx real-time voice isolation and Curves Equator resonance suppression.",
+    "highlights": [
+      "Clarity Vx and Clarity Vx DeReverb use real-time neural networks for studio vocal cleanup",
+      "Over 230 processors covering Abbey Road, SSL, API, PuigTec, and mastering limiters",
+      "StudioVerse AI-assisted plugin chain search matches mixing chains to your track audio",
+      "Low-latency SoundGrid hardware DSP offload for live FOH mixing consoles"
+    ],
+    "techStack": "C++ / Neural DSP / SoundGrid",
+    "websiteUrl": "https://www.waves.com/"
+  },
+  {
+    "id": "xfer-serum",
+    "name": "Xfer Serum 2",
+    "developer": "Xfer Records (Steve Duda)",
+    "category": "Synthesizer",
+    "subType": "Flagship Wavetable, Granular & Spectral Synth",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "VST3",
+      "AU",
+      "AAX"
+    ],
+    "year": 2014,
+    "rating": 9.7,
+    "votes": 44100,
+    "summary": "Genre-defining commercial wavetable, multisample, and spectral synthesizer prized for ultra-clean sound design.",
+    "description": "Serum set the modern standard for visual drag-and-drop synthesis. Serum 2 expands the core wavetable architecture with multisample (SFZ import!), granular, and real-time spectral oscillator engines plus an integrated clip sequencer.",
+    "highlights": [
+      "Supports direct SFZ multisample import alongside wavetable, granular, and spectral oscillators",
+      "Ultra-low-aliasing oscillator engine with deep real-time warp and harmonic editing",
+      "Built-in arpeggiator, clip sequencer, and dual-bus studio effects mixer",
+      "Massive global ecosystem of sound packs and electronic music tutorials"
+    ],
+    "techStack": "C++ / SIMD Audio DSP",
+    "websiteUrl": "https://xferrecords.com/products/serum-2"
+  },
+  {
+    "id": "fl-studio",
+    "name": "FL Studio",
+    "developer": "Image-Line",
+    "category": "DAW & Sequencer",
+    "subType": "Pattern, Piano Roll & AI Stem Separation DAW",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Standalone",
+      "VST3",
+      "AU",
+      "CLAP"
+    ],
+    "year": 1998,
+    "rating": 9.5,
+    "votes": 46800,
+    "summary": "Beloved electronic and hip-hop production workstation featuring lifetime free updates and built-in AI stem separation.",
+    "description": "Renowned for the fastest piano roll and step sequencer in the industry, FL Studio bundles built-in AI stem separation, chord progression generation, cloud mastering, and full CLAP/VST3 plugin hosting with lifetime free upgrades.",
+    "highlights": [
+      "One-click built-in AI Stem Separation splits any audio clip into drums, bass, vocals, and instruments",
+      "Chord Progression Tool and Piano Roll scripting (Python) for generative composition",
+      "Supports modern open CLAP plugin standard alongside VST3 and AU",
+      "Lifetime Free Updates policy covers every future major version after purchase"
+    ],
+    "techStack": "Delphi / C++ / Python Scripting",
+    "websiteUrl": "https://www.image-line.com/fl-studio/"
+  },
+  {
+    "id": "spitfire-bbcsso-discover",
+    "name": "Spitfire BBC Symphony Orchestra Discover",
+    "developer": "Spitfire Audio",
+    "category": "Sound Library",
+    "subType": "Full 33-Piece Symphonic Orchestra Library",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Freeware",
+    "licenseScope": "Freeware",
+    "formats": [
+      "VST3",
+      "AU",
+      "AAX"
+    ],
+    "year": 2020,
+    "rating": 9.6,
+    "votes": 27400,
+    "summary": "Free, studio-recorded 33-instrument BBC Symphony Orchestra captured at Maida Vale Studios in a compact 200MB footprint.",
+    "description": "Recorded with the world-famous BBC Symphony Orchestra at Maida Vale Studios, Discover puts strings, brass, woodwinds, and orchestral percussion inside a clean dedicated plugin with zero Kontakt requirement.",
+    "highlights": [
+      "33 orchestral instruments and 47 playing techniques (longs, spiccato, pizzicato, tremolo)",
+      "Lightweight ~200MB disk footprint with immediate session compatibility with BBC Core/Pro",
+      "Standalone dedicated plugin—no paid sampler host required",
+      "Ideal free orchestral starting point for film scoring, games, and hybrid AI arrangements"
+    ],
+    "techStack": "C++ / Spitfire Dedicated Engine",
+    "websiteUrl": "https://www.spitfireaudio.com/bbc-symphony-orchestra-discover"
+  },
+  {
+    "id": "spitfire-labs",
+    "name": "Spitfire Audio LABS",
+    "developer": "Spitfire Audio",
+    "category": "Sound Library",
+    "subType": "Curated Acoustic, Piano & Experimental Sound Suite",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "license": "Freeware",
+    "licenseScope": "Freeware",
+    "formats": [
+      "VST3",
+      "AU",
+      "AAX"
+    ],
+    "year": 2018,
+    "rating": 9.4,
+    "votes": 29100,
+    "summary": "Iconic series of characterful free instruments including Soft Piano, Strings, Autoharp, Tape Orchestra, and Choir.",
+    "description": "Spitfire LABS provides dozens of intimate, organic acoustic and experimental sample packs recorded by professional engineers, famous for the Soft Piano and Frozen Strings patches heard across indie film and lo-fi records.",
+    "highlights": [
+      "Includes the legendary Soft Piano, Scary Strings, Peel Guitar, and Electric Piano packs",
+      "Expressive minimalist 2-fader UI (Expression & Dynamics) plus Reverb/Attack control",
+      "Dozens of free packs permanently available alongside optional LABS+ expansion catalog",
+      "Low CPU footprint ideal for layering with AI stems or hardware synths"
+    ],
+    "techStack": "C++ / Spitfire Audio Engine",
+    "websiteUrl": "https://labs.spitfireaudio.com/"
+  },
+  {
+    "id": "pianobook-decent-sampler",
+    "name": "Pianobook & Decent Sampler Library",
+    "developer": "Christian Henson & Community (David Hilowitz)",
+    "category": "Sound Library",
+    "subType": "1,500+ Community Sampled Instruments",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "CC-BY-4.0",
+    "licenseScope": "Open Content",
+    "formats": [
+      "Decent Sampler (.dspreset)",
+      "SFZ",
+      "Kontakt",
+      "WAV"
+    ],
+    "year": 2019,
+    "rating": 9.5,
+    "votes": 18600,
+    "summary": "Massive community archive of 1,500+ free pianos, tape synths, strings, and world instruments for Decent Sampler & SFZ.",
+    "description": "Pianobook unites thousands of composers and recordists sharing rare acoustic pianos, church organs, cello ensembles, and lo-fi tape synths—playable cross-platform on Linux, macOS, and Windows via the free Decent Sampler plugin or SFZ.",
+    "highlights": [
+      "Over 1,500 free community-recorded instruments spanning pianos, strings, guitars, and synths",
+      "Decent Sampler runs natively on Linux, macOS, Windows, and iOS in open XML .dspreset format",
+      "Many libraries include both SFZ and Decent Sampler mappings with raw 24-bit WAV samples",
+      "Easily importable into OpenSound and convertible for Akai MPC keygroups"
+    ],
+    "techStack": "XML (.dspreset) / SFZ / WAV",
+    "websiteUrl": "https://www.pianobook.co.uk/"
+  },
+  {
+    "id": "sonatina-symphonic-sfz",
+    "name": "Sonatina Symphonic Orchestra (SFZ)",
+    "developer": "Mattias Westlund",
+    "category": "Sound Library",
+    "subType": "Classic Open-Format Orchestral SFZ Bank",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "CC-BY-4.0",
+    "licenseScope": "Open Content",
+    "formats": [
+      "SFZ",
+      "WAV"
+    ],
+    "year": 2011,
+    "rating": 8.8,
+    "votes": 9400,
+    "summary": "Beloved 500MB open-format SFZ symphonic orchestra featuring stereo-staged strings, brass, choir, and percussion.",
+    "description": "One of the foundational open SFZ libraries in free music software history. Sonatina Symphonic Orchestra pre-pans every orchestral section into natural concert-hall seating positions and loads effortlessly in sfizz, LinuxSampler, or LMMS.",
+    "highlights": [
+      "Full symphonic template: Violins, Violas, Celli, Basses, Brass, Woodwinds, Harp, Choir, Timpani",
+      "Clean human-readable .sfz text definitions ideal for studying SFZ opcode authoring",
+      "Zero DRM—directly importable into OpenSound, sfizz, Shortcircuit XT, and Serum 2",
+      "Light memory footprint suitable for laptops and Raspberry Pi Zynthian boxes"
+    ],
+    "techStack": "SFZ / 16-bit 44.1kHz WAV",
+    "websiteUrl": "https://github.com/peastman/sso"
+  },
+  {
+    "id": "no-budget-orchestra-sfz",
+    "name": "No Budget Orchestra (NBO SFZ)",
+    "developer": "Jeff Glatt & Open Contributors",
+    "category": "Sound Library",
+    "subType": "Massive Multi-GB Open SFZ Instrument Collection",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "CC0",
+    "licenseScope": "Open Content",
+    "formats": [
+      "SFZ",
+      "WAV",
+      "FLAC"
+    ],
+    "year": 2018,
+    "rating": 9,
+    "votes": 6200,
+    "summary": "Expansive multi-gigabyte open-format SFZ orchestral, band, and world instrument collection built for sfizz.",
+    "description": "No Budget Orchestra compiles and refines an enormous collection of solo and ensemble orchestral, jazz, brass, woodwind, and ethnic instruments into modular SFZ patches with rich articulation switching and open licensing.",
+    "highlights": [
+      "Covers solo and ensemble strings, brass, saxophones, organs, harpsichords, and percussion",
+      "Clean open SFZ architecture engineered for sfizz, LinuxSampler, and Sforzando",
+      "Public-domain / open-content friendly for indie film, game scores, and AI training sets",
+      "Modular per-instrument downloads so you only install the sections you need"
+    ],
+    "techStack": "SFZ / 24-bit WAV & FLAC",
+    "websiteUrl": "https://versilian-studios.com/vsco-community/",
+    "repoUrl": "https://github.com/sfzinstruments"
+  },
+  {
+    "id": "akai-mpc-force-ecosystem",
+    "name": "Akai MPC Live / Force (Hardware & Open Linux Ecosystem)",
+    "developer": "Akai Professional & Community Modders",
+    "category": "Open Hardware",
+    "subType": "Standalone ARM Linux Sampler & Keygroup Workstation",
+    "platforms": [
+      "Hardware / Embedded",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "ARM Linux",
+      "XPM Keygroups",
+      "SFZ Converter",
+      "MIDI / CV"
+    ],
+    "year": 2020,
+    "rating": 9.3,
+    "votes": 19400,
+    "summary": "Standalone quad-core ARM Linux sampling workstations supported by open SFZ-to-XPM keygroup tools and AI stem separation.",
+    "description": "Akai MPC Live II, MPC One+, MPC X, and Akai Force run embedded Linux under the hood with native onboard AI Stem Separation, CV/Gate modular outputs, and a vibrant open community building SFZ-to-Keygroup converters and Force/MPC custom extensions.",
+    "highlights": [
+      "Onboard AI Stem Separation isolates vocals, drums, bass, and melodies right on standalone hardware",
+      "Community open-source converters turn free SFZ/WAV libraries into playable Akai .xpm keygroups",
+      "4x CV/Gate jacks plus USB Class-Compliant audio interface support for hybrid Eurorack setups",
+      "Active developer ecosystem exploring embedded ARM Linux workflows and MIDI scripts"
+    ],
+    "techStack": "Embedded ARM Linux / Akai MPC OS",
+    "websiteUrl": "https://www.akaipro.com/"
+  },
+  {
+    "id": "behringer-synth-open-sysex",
+    "name": "Behringer DeepMind & Pro-800 (Open SysEx / WebMIDI Ecosystem)",
+    "developer": "Behringer & Open MIDI Community",
+    "category": "Open Hardware",
+    "subType": "Affordable Analog Poly Synths + Open WebMIDI Editors",
+    "platforms": [
+      "Hardware / Embedded",
+      "Web",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Analog Synth",
+      "MIDI SysEx",
+      "WebMIDI",
+      "Eurorack"
+    ],
+    "year": 2017,
+    "rating": 9,
+    "votes": 16800,
+    "summary": "Accessible polyphonic analog synthesizers backed by open-source community WebMIDI editors, SysEx librarians, and AI patch tools.",
+    "description": "Behringer’s analog and hybrid hardware lineup—including DeepMind 12, Pro-800, UB-Xa, and Eurorack semi-modulars (Crave, Neutron, Model D)—paired with documented MIDI/SysEx implementations has sparked dozens of open-source browser patch editors and AI patch generators.",
+    "highlights": [
+      "Full MIDI CC and SysEx parameter exposure enables open-source WebMIDI editors on Linux/macOS/Win",
+      "Pro-800 and DeepMind 12 feature community GitHub patch librarians and neural patch morphers",
+      "Semi-modular Eurorack patchbay synths interface directly with Mutable Plaits, Daisy, and Akai CV",
+      "SynthTribe companion utility plus third-party open Ctrlr and browser-based patch tools"
+    ],
+    "techStack": "Analog VCO/VCF / ARM MCU / MIDI SysEx",
+    "websiteUrl": "https://www.behringer.com/"
+  },
+  {
+    "id": "synclavier-digital",
+    "name": "Synclavier II & Synclavier Regen",
+    "developer": "New England Digital / Synclavier Digital",
+    "category": "Synthesizer",
+    "subType": "Cult Additive, FM & Direct-to-Disk Workstation",
+    "platforms": [
+      "Hardware / Embedded",
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Hardware",
+      "Additive + FM",
+      "Direct-to-Disk"
+    ],
+    "year": 1979,
+    "rating": 9.7,
+    "votes": 14900,
+    "summary": "Legendary digital additive/FM synthesizer and early DAW used by Kraftwerk, Frank Zappa, Laurie Anderson, and Michael Jackson.",
+    "description": "Born at Dartmouth College and New England Digital, the Synclavier combined 24-harmonic additive resynthesis, FM timbres, 16-bit sampling, and direct-to-disk multitrack recording—shaping 1980s electronic pop, film scoring, and avant-garde studio architecture.",
+    "highlights": [
+      "24-harmonic additive + FM synthesis engine revived in Synclavier Regen hardware & software",
+      "Heard across Kraftwerk (Electric Café), Laurie Anderson, Sting, and Genesis records",
+      "Pioneered non-linear digital multitrack sequencing and direct-to-disk recording",
+      "Core cult instrument documented in the Clavier & NXTSND music technology archive"
+    ],
+    "techStack": "ABLE CPU / Additive + FM DSP",
+    "websiteUrl": "https://www.synclavier.com/"
+  },
+  {
+    "id": "fairlight-cmi",
+    "name": "Fairlight CMI (Computer Musical Instrument)",
+    "developer": "Peter Vogel & Kim Ryrie (Fairlight)",
+    "category": "Synthesizer",
+    "subType": "Pioneering Digital Sampler & Page R Sequencer",
+    "platforms": [
+      "Hardware / Embedded",
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Hardware",
+      "8-bit/16-bit Sampling",
+      "Light Pen CRT"
+    ],
+    "year": 1979,
+    "rating": 9.6,
+    "votes": 16200,
+    "summary": "The light-pen CRT sampling workstation behind Kate Bush, Peter Gabriel, Yello, Art of Noise, and Cabaret Voltaire.",
+    "description": "Invented in Sydney in 1979, the Fairlight CMI introduced digital sampling, waveform drawing with a CRT light pen, and the landmark Page R pattern sequencer—defining the sonic DNA of 1980s pop, hip-hop, and experimental cinema.",
+    "highlights": [
+      "Iconic ORCH5 orchestra hit, Shakuhachi flute, and Page R grid sequencing",
+      "Central studio instrument for Kate Bush, Peter Gabriel, Yello, and Art of Noise",
+      "Direct ancestor of modern step sequencers and sample-chopping DAWs",
+      "Featured in NXTSND Stories, Clavier Book, and Visuals Cinema archive"
+    ],
+    "techStack": "Dual Motorola 6800 / CRT Light Pen",
+    "websiteUrl": "https://en.wikipedia.org/wiki/Fairlight_CMI"
+  },
+  {
+    "id": "moog-modular-minimoog",
+    "name": "Moog Modular & Minimoog Model D",
+    "developer": "Robert Moog (Moog Music)",
+    "category": "Synthesizer",
+    "subType": "Iconic Voltage-Controlled Analog Synthesizers",
+    "platforms": [
+      "Hardware / Embedded",
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Analog Hardware",
+      "CV/Gate",
+      "24dB Ladder Filter"
+    ],
+    "year": 1964,
+    "rating": 9.8,
+    "votes": 24600,
+    "summary": "Voltage-controlled synthesis pioneers behind Wendy Carlos, Giorgio Moroder, Kraftwerk, and Brian Eno.",
+    "description": "Robert Moog’s 24dB/octave transistor ladder filter and keyboard-driven Minimoog Model D transformed synthesis from academic laboratory gear into an expressive instrument for stage and studio.",
+    "highlights": [
+      "Signature 24dB/oct ladder filter defining analog basslines from I Feel Love to Kraftwerk",
+      "Three ultra-stable VCOs with direct tactile knob-per-function performance layout",
+      "Sparked the East Coast subtractive synthesis standard used across hardware and plugins",
+      "Playable Moog-inspired voices included live inside NXTSND Modular Studio"
+    ],
+    "techStack": "Discrete Analog VCO / Transistor Ladder VCF",
+    "websiteUrl": "https://www.moogmusic.com/"
+  },
+  {
+    "id": "roland-tr-808",
+    "name": "Roland TR-808 Rhythm Composer",
+    "developer": "Ikutaro Kakehashi & Roland",
+    "category": "Open Hardware",
+    "subType": "Cult Analog Step-Sequenced Drum Machine",
+    "platforms": [
+      "Hardware / Embedded",
+      "Web",
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Analog Drum Synth",
+      "16-Step Sequencer",
+      "DIN Sync / Trigger"
+    ],
+    "year": 1980,
+    "rating": 9.8,
+    "votes": 27400,
+    "summary": "Sub-bass analog drum machine that ignited electro, hip-hop, techno, and Afrobeats—from Planet Rock to Aphex Twin.",
+    "description": "Built around analog bridged-T oscillators and a 16-step X0X button grid, the Roland TR-808 turned its booming kick, snappy clap, and metallic cowbell into the rhythmic backbone of modern electronic music.",
+    "highlights": [
+      "Sub-octave sine kick, crisp noise snare, metallic cowbell, and sizzling hi-hats",
+      "Invented the 16-step X0X visual sequencer workflow used in every modern drum grid",
+      "Heard on Afrika Bambaataa Planet Rock, Cabaret Voltaire, Aphex Twin, and modern club hits",
+      "Classic 808 analog kit synthesized live inside NXTSND Studio Drum Machine"
+    ],
+    "techStack": "Analog Bridged-T Oscillators / 16-Step Sequencer",
+    "websiteUrl": "https://www.roland.com/global/products/rc_tr-808/"
+  },
+  {
+    "id": "bitwig-studio",
+    "name": "Bitwig Studio",
+    "developer": "Bitwig GmbH (Berlin)",
+    "category": "DAW & Sequencer",
+    "subType": "Modular DAW with Poly Grid & Native CLAP Support",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "license": "Commercial",
+    "licenseScope": "Commercial",
+    "formats": [
+      "Standalone",
+      "CLAP",
+      "VST3",
+      "Poly Grid",
+      "MPE"
+    ],
+    "year": 2014,
+    "rating": 9.6,
+    "votes": 21300,
+    "summary": "Berlin-built modular DAW co-creating the open CLAP standard with built-in Poly Grid synthesis and native Linux support.",
+    "description": "Bitwig Studio combines clip-launching performance, linear arrangement, sandboxing for rock-solid plugins, and The Grid—a full modular synth/FX environment where every parameter can be modulated polyphonically.",
+    "highlights": [
+      "Co-developed the MIT-licensed CLAP audio plugin standard alongside u-he",
+      "Built-in Poly Grid, FX Grid, and Note Grid modular patching environments",
+      "First-class native Linux, macOS, and Windows support with CV/Gate hardware integration",
+      "Dedicated Bitwig tutorials and Berlin meetups featured in NXTSND Workshops"
+    ],
+    "techStack": "C++ / Java / CLAP / PipeWire & JACK",
+    "websiteUrl": "https://www.bitwig.com/"
+  }
+]</script><script>
+const data=JSON.parse(document.getElementById('catalog').textContent), $=id=>document.getElementById(id);
+let en=false, onlySaved=false;let favorites=[];try{favorites=JSON.parse(localStorage.getItem('nxtdb-favorites')||'[]')}catch{}
+const tr=(de,eng)=>en?eng:de;
+function options(id,values,label){const old=$(id).value;$(id).replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)));$(id).value=old||'';}
+function init(){document.documentElement.lang=en?'en':'de';$('lang').textContent=en?'DE':'EN';$('intro').textContent=tr('Katalog für Musiksoftware und Hardware','Music software and hardware catalog');$('search').placeholder=tr('Name, Entwickler, Instrument suchen','Search name, developer, instrument');options('category',[...new Set(data.map(x=>x.category))].sort(),tr('Alle Kategorien','All categories'));options('platform',[...new Set(data.flatMap(x=>x.platforms))].sort(),tr('Alle Systeme','All platforms'));options('license',[...new Set(data.map(x=>x.licenseScope))].sort(),tr('Alle Lizenzen','All licenses'));const old=$('sort').value;$('sort').replaceChildren(new Option(tr('Wertung ↓','Rating ↓'),'rating'),new Option('A–Z','name'),new Option(tr('Jahr ↓','Year ↓'),'year'),new Option(tr('Stimmen ↓','Votes ↓'),'votes'));$('sort').value=old||'rating';$('reset').textContent=tr('Zurücksetzen','Reset');render()}
+function el(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function link(parent,label,url){if(!url)return;try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))return;const a=el('a',label,parent);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';parent.append(' · ')}catch{}}
+function render(){const q=$('search').value.toLowerCase().trim();const rows=data.filter(x=>(!q||JSON.stringify(x).toLowerCase().includes(q))&&(!$('category').value||x.category===$('category').value)&&(!$('platform').value||x.platforms.includes($('platform').value))&&(!$('license').value||x.licenseScope===$('license').value)&&(!onlySaved||favorites.includes(x.id)));const s=$('sort').value;rows.sort((a,b)=>s==='name'?a.name.localeCompare(b.name):(b[s]||0)-(a[s]||0));$('count').textContent=`${rows.length} / ${data.length} ${tr('Einträge','entries')}`;$('saved').textContent=tr('My Stack','My Stack');$('saved').setAttribute('aria-pressed',onlySaved);$('results').replaceChildren();for(const x of rows){const a=el('article','',$('results')),h=el('header','',a);el('h2',x.name,h);const b=el('button',favorites.includes(x.id)?'★':'☆',h);b.setAttribute('aria-label',tr('Merken','Save')+' '+x.name);b.onclick=()=>{favorites=favorites.includes(x.id)?favorites.filter(v=>v!==x.id):[...favorites,x.id];try{localStorage.setItem('nxtdb-favorites',JSON.stringify(favorites))}catch{}render()};el('small',`${x.developer} · ${x.category} · ${x.year} · ★ ${x.rating} (${x.votes})`,a);el('p',x.summary,a);el('small',`${x.platforms.join(' / ')} · ${x.formats.join(' / ')} · ${x.license}`,a);const d=el('details','',a);el('summary',tr('Details','Details'),d);el('p',x.description,d);const ul=el('ul','',d);for(const v of x.highlights||[])el('li',v,ul);el('p',x.techStack||'',d);link(d,tr('Website','Website'),x.websiteUrl);link(d,'GitHub',x.repoUrl)}}
+for(const id of ['search','category','platform','license','sort'])$(id).addEventListener('input',render);$('saved').onclick=()=>{onlySaved=!onlySaved;render()};$('reset').onclick=()=>{for(const id of ['search','category','platform','license'])$(id).value='';onlySaved=false;render()};$('lang').onclick=()=>{en=!en;init()};$('theme').onclick=()=>document.body.classList.toggle('light');init();
+</script></html>
