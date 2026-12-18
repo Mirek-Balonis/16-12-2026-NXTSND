@@ -594,6 +594,14 @@ Nachbau von MODULE 03 · SAMPLE CHOPPER „RIPPER“ der Website (nxtsnd.ai.stud
 - **EXPORT FILE / IMPORT FILE:** dasselbe als Datei (JSON, eigenes Sample als 16-Bit-PCM darin) – zum Sichern oder auf ein anderes Gerät bringen.
 - **EXPORT WAV:** die aktuelle Bank bzw. das eigene Sample (alle 8 Slices) als WAV herunterladen.
 
+**V1.2 (19.12.2026):**
+
+- **Raster 8 × 8** über die ganze Breite (Beschriftung + 8 Steps, 44 px hoch), bündig mit den 8 Slices der Wellenform darunter. 8 Steps = ein Takt in 1/8 (RATE 1/16 und STEPS 4/6 bleiben wählbar). Bewusste Ausnahme vom 17-Spalten-Raster auf Mireks Wunsch.
+- **40 Bänke aus dem Buch** „KI tötete den Videostar“ (Gruppe AUS DEM BUCH), chronologisch nach den Kapiteln: Mellotron, Oldfield – Tubular Bells, Kraftwerk – Autobahn, Boney M, Tangerine Dream, Jarre – Oxygène, Moroder – I Feel Love, Fairlight, Cabaret Voltaire, Phil Collins – Gated Drums, Ultravox, Yazoo, Synth Ban 1982, Thriller, New Order – Blue Monday, Herbie Hancock – Rockit, Prince – LinnDrum, Aya RL, Jarre – Zoolook, Kate Bush, Depeche Mode, Trevor Horn – ZTT, **Art of Noise**, Akai MPC60, Grand Upright, Dr. Dre, **Aphex Twin**, Big Beat, Cher – Auto-Tune, Napster, Radiohead – Idioteque, Ableton, The Prodigy, J Dilla, Burial, Daft Punk, Billie Eilish, Holly+, Suno & Udio, Epilog – Wo ist der Mensch?
+- Jede Bank (auch die 16 Website-Bänke, Gruppe WEBSITE) bringt **ihr eigenes Pattern im passenden Stil** mit: Beim Wählen einer Bank wird das Pattern geladen (UNDO holt das alte zurück); allein geöffnet wird auch das Bank-Tempo übernommen.
+- Alle Klänge sind Stil-Anlehnungen und werden im Browser erzeugt – keine Aufnahmen und keine Liedtexte der Künstler, nur einzelne Silben und Titelwörter.
+- Ältere gespeicherte Stände (V1.1, 16 Steps) werden beim Laden auf 8 Steps gekürzt und auf die Website-Bänke umgestellt.
+
 Hinweis: Anfangs wurde „Ripper“ als „Riffer“ verstanden; deshalb gibt es beide Instrumente (Abschnitt 15 und 16).
 
 ## Projektteam

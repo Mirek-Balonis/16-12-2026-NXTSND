@@ -83,7 +83,7 @@
     html body main .keyboard button { height: 100% !important; min-height: 0 !important; max-width: none !important;
       padding: 0 0 4px !important; border-radius: 0 0 3px 3px !important; font: 9px Arial, sans-serif !important; }
     html body main .keyboard button.black { height: 60% !important; }
-    #wave { display: block; width: 100%; height: 110px; margin-top: 8px; background: #0a0c09; border: 1px solid #3a3a36; }
+    #wave { display: block; width: 100%; height: 110px; background: #0a0c09; border: 1px solid #3a3a36; }
     .pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; flex: 1 1 100%; width: 100%; }
     html body main .pads button { height: 64px !important; display: flex; flex-direction: column; align-items: flex-start;
       justify-content: space-between; padding: 6px 8px !important; text-align: left; background: #24231f; border: 1px solid #55524b; }
@@ -95,19 +95,25 @@
     @media (max-width: 520px) { .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     html body #grid button[data-c].evolved { background: linear-gradient(#59e3d8, #168ca8); }
     .row input[type="range"] { height: 30px; width: 120px; padding: 0; accent-color: #ffa52d; }
+    /* Raster 8 × 8 über die ganze Breite: Beschriftung + 8 Steps, bündig mit den 8 Slices der Wellenform */
+    html body main #steps.g8, html body main #grid.g8, .wavewrap { grid-template-columns: repeat(9, minmax(0, 1fr)) !important; }
+    html body main #grid.g8 { grid-auto-rows: 44px; }
+    html body main #grid.g8 > * { height: 44px !important; }
+    .wavewrap { display: grid; gap: 2px; margin-top: 8px; flex: 1 1 100%; width: 100%; }
+    .wavewrap canvas { grid-column: 2 / -1; margin-top: 0 !important; }
 </style>
 <body>
 <main>
   <header>
     <div>
-      <h1>NXT RIPPER <small>V1.1</small></h1>
-      <p>SAMPLE CHOPPER · 16 BANKS VOICES &amp; NOISES · 8 SLICES</p>
+      <h1>NXT RIPPER <small>V1.2</small></h1>
+      <p>SAMPLE CHOPPER · 56 BANKS VOICES &amp; NOISES · 8 × 8</p>
     </div>
     <div class="screen" id="status">READY</div>
   </header>
   <div class="nxt-grid-block">
-    <div id="steps"></div>
-    <div id="grid"></div>
+    <div id="steps" class="g8"></div>
+    <div id="grid" class="g8"></div>
   </div>
   <div class="transport">
     <button id="play">▶ PLAY</button><button id="stop">■ STOP</button>
@@ -151,7 +157,7 @@
       <button id="exportWav" title="Aktuelles Sample (alle 8 Slices) als WAV herunterladen">EXPORT WAV</button>
       <input id="projFile" type="file" accept=".json,application/json" hidden />
     </div>
-    <canvas id="wave" width="1200" height="110"></canvas>
+    <div class="wavewrap"><span></span><canvas id="wave" width="1200" height="110"></canvas></div>
   </section>
   <section>
     <h3>SLICE PADS</h3>
@@ -178,8 +184,8 @@
     </div>
     <div class="row">
       <label>BPM <input id="bpm" type="number" min="40" max="240" value="122" /></label>
-      <label>RATE <select id="rate"><option value="16">1/16</option><option value="8">1/8</option></select></label>
-      <label>STEPS <select id="len"><option>8</option><option>12</option><option selected>16</option></select></label>
+      <label>RATE <select id="rate"><option value="16">1/16</option><option value="8" selected>1/8</option></select></label>
+      <label>STEPS <select id="len"><option>4</option><option>6</option><option selected>8</option></select></label>
     </div>
   </section>
   <footer>Alle Stimmen und Geräusche werden im Browser erzeugt (Formant- und Rausch-Synthese), keine fremden Aufnahmen · LOAD SAMPLE schneidet eine eigene Datei in 8 Slices.</footer>
@@ -394,7 +400,7 @@
       });
       return keys;
     }
-    // ---- NXT RIPPER V1.1 (Claude, 19.12.2026: EVOLVE, KEEP P1–P3/CHAIN, SAVE Sample + Sequenz wie in ANALOG; V1.0 18.12.2026) – Sample-Chopper nach dem Vorbild von MODULE 03 RIPPER auf nxtsnd.ai.studio ----
+    // ---- NXT RIPPER V1.2 (Claude, 19.12.2026: Raster 8 × 8, 40 Buch-Bänke mit Patterns; V1.1: EVOLVE, KEEP P1–P3/CHAIN, SAVE Sample + Sequenz wie in ANALOG; V1.0 18.12.2026) – Sample-Chopper nach dem Vorbild von MODULE 03 RIPPER auf nxtsnd.ai.studio ----
     // 16 Bänke „Voices & Noises“, je 8 gleich lange Slices. Alle Klänge entstehen im Browser:
     // Stimmen per Formant-Synthese (Silben aus Vokalen und Konsonanten), Geräusche aus Rauschen und Oszillatoren.
     // Eine Bank wird einmal berechnet (OfflineAudioContext) und dann wie ein normales Sample in Slices gespielt.
@@ -459,6 +465,9 @@
       whisper: { f0: 0, breath: 1, q: 6 },
       tape: { f0: 120, vib: 0, glide: 1, breath: 0.1, q: 10, wave: "sawtooth", wow: true },
       alien: { f0: 180, vib: 14, glide: 1.5, breath: 0, q: 14, wave: "square", ring: 90 },
+      soul: { f0: 330, vib: 5, glide: 0.97, breath: 0.2, q: 8, wave: "sawtooth" },
+      tune: { f0: 220, vib: 0, glide: 1, breath: 0.05, q: 13, wave: "sawtooth" },
+      male: { f0: 120, vib: 3, glide: 0.95, breath: 0.15, q: 8, wave: "sawtooth" },
     };
     function say(ctx, t, dur, text, styleName, dest, pitch = 1) {
       const st = STYLES[styleName],
@@ -613,30 +622,129 @@
       gate: (c, t, d, o) => { for (let i = 0; i < 4; i++) noise(c, t + (i * d) / 4, d / 10, "bandpass", 800, 1, 0.6, o.dest); },
       boing: (c, t, d, o) => { const x = tone(c, t, d * 0.8, "sine", 120, 120, 0.5, o.dest); x.o.frequency.setValueAtTime(400, t); x.o.frequency.exponentialRampToValueAtTime(90, t + d * 0.7); },
       tune: (c, t, d, o) => { noise(c, t, d, "bandpass", 1200, 1, 0.3, o.dest); tone(c, t, d, "sine", 300, 2500, 0.15, o.dest); },
+      // ---- Bausteine für die Buch-Bänke (V1.2) ----
+      orch: (c, t, d, o) => { const f = o.a || 262; for (const k of [0.5, 1, 1.26, 1.5, 2]) tone(c, t, Math.min(d, 0.5), "sawtooth", f * k * 1.01, f * k, 0.12, o.dest); noise(c, t, 0.06, "bandpass", 2000, 1, 0.5, o.dest); },
+      mello: (c, t, d, o) => { const f = o.a || 262; for (const k of [1, 1.26, 1.5]) { const x = tone(c, t, d, "triangle", f * k, f * k, 0.18, o.dest); const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 0.8; lg.gain.value = 18; l.connect(lg).connect(x.o.detune); l.start(t); l.stop(t + d); x.g.gain.cancelScheduledValues(t); x.g.gain.setValueAtTime(0, t); x.g.gain.linearRampToValueAtTime(0.18, t + 0.12); x.g.gain.linearRampToValueAtTime(0, t + d); } },
+      bell: (c, t, d, o) => { const f = o.a || 523; [[1, 0.3], [2.76, 0.15], [5.4, 0.08], [8.93, 0.04]].forEach(([k, g]) => { const x = tone(c, t, d, "sine", f * k, f * k, g, o.dest); x.g.gain.cancelScheduledValues(t); x.g.gain.setValueAtTime(g, t); x.g.gain.exponentialRampToValueAtTime(0.0005, t + d); }); },
+      moog: (c, t, d, o) => { const f = o.a || 55, x = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain(); x.type = "sawtooth"; x.frequency.value = f; fl.type = "lowpass"; fl.Q.value = 8; fl.frequency.setValueAtTime(2500, t); fl.frequency.exponentialRampToValueAtTime(200, t + d * 0.6); g.gain.setValueAtTime(0.5, t); g.gain.linearRampToValueAtTime(0, t + d); x.connect(fl).connect(g).connect(o.dest); x.start(t); x.stop(t + d + 0.02); },
+      seq: (c, t, d, o) => { const f = o.a || 110; [1, 1.5, 2, 1.5].forEach((k, i) => FX.moog(c, t + (i * d) / 4, d / 4.2, { ...o, a: f * k })); },
+      arp: (c, t, d, o) => { const f = o.a || 262; [1, 1.26, 1.5, 2, 1.5, 1.26, 1, 0.75].forEach((k, i) => tone(c, t + (i * d) / 8, d / 9, "square", f * k, 0, 0.15, o.dest)); },
+      gated: (c, t, d, o) => { noise(c, t, 0.02, "bandpass", 1800, 1, 0.9, o.dest); const n = noise(c, t, 0.28, "lowpass", 5000, 0.5, 0.55, o.dest); n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(0.55, t); n.g.gain.setValueAtTime(0.5, t + 0.26); n.g.gain.linearRampToValueAtTime(0, t + 0.28); tone(c, t, 0.12, "triangle", 200, 150, 0.4, o.dest); },
+      tom: (c, t, d, o) => tone(c, t, Math.min(d, 0.4), "sine", (o.a || 140) * 1.5, o.a || 140, 0.8, o.dest),
+      cowbell: (c, t, d, o) => { for (const f of [540, 800]) tone(c, t, 0.25, "square", f, f, 0.12, o.dest); },
+      piano: (c, t, d, o) => { const f = o.a || 262; for (const k of [1, 1.26, 1.5]) { const x = tone(c, t, d, "triangle", f * k, f * k, 0.25, o.dest); x.g.gain.cancelScheduledValues(t); x.g.gain.setValueAtTime(0.25, t); x.g.gain.exponentialRampToValueAtTime(0.001, t + d); } },
+      pad: (c, t, d, o) => { const f = o.a || 220; for (const k of [1, 1.19, 1.5, 2.01]) { const x = tone(c, t, d, "sawtooth", f * k, f * k, 0.08, o.dest); x.g.gain.cancelScheduledValues(t); x.g.gain.setValueAtTime(0, t); x.g.gain.linearRampToValueAtTime(0.08, t + d * 0.4); x.g.gain.linearRampToValueAtTime(0, t + d); } },
+      strings: (c, t, d, o) => FX.pad(c, t, d, { ...o, a: o.a || 440 }),
+      engine: (c, t, d, o) => { const x = tone(c, t, d, "sawtooth", 40, 70, 0.3, o.dest, "lin"); const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 22; lg.gain.value = 15; l.connect(lg).connect(x.o.frequency); l.start(t); l.stop(t + d); },
+      modem: (c, t, d, o) => { [1270, 2225, 1070, 2025, 1650, 980].forEach((f, i) => tone(c, t + (i * d) / 6, d / 6.5, "sine", f, f * 1.05, 0.25, o.dest)); noise(c, t + d * 0.6, d * 0.4, "bandpass", 1800, 1, 0.3, o.dest); },
+      heart: (c, t, d, o) => { tone(c, t, 0.15, "sine", 70, 40, 0.8, o.dest); tone(c, t + 0.22, 0.12, "sine", 65, 40, 0.5, o.dest); },
+      gavel: (c, t, d, o) => { noise(c, t, 0.03, "bandpass", 1200, 3, 0.9, o.dest); tone(c, t, 0.08, "sine", 700, 500, 0.5, o.dest); },
+      rim: (c, t, d, o) => { tone(c, t, 0.03, "triangle", 1700, 1700, 0.5, o.dest); noise(c, t, 0.02, "bandpass", 3000, 2, 0.5, o.dest); },
+      vinyl: (c, t, d, o) => { FX.crackle(c, t, d, o); noise(c, t, d, "bandpass", 3000, 0.4, 0.06, o.dest); },
+      rain: (c, t, d, o) => { noise(c, t, d, "lowpass", 2500, 0.5, 0.3, o.dest); FX.crackle(c, t, d, o); },
+      wood: (c, t, d, o) => tone(c, t, 0.06, "sine", o.a || 620, (o.a || 620) * 0.95, 0.6, o.dest),
+      chain: (c, t, d, o) => { for (let i = 0; i < 5; i++) FX.metal(c, t + i * 0.05, 0.12, o); },
+      anvil: (c, t, d, o) => { for (const f of [880, 2210, 3530]) { const x = tone(c, t, d * 0.7, "sine", f, f, 0.18, o.dest); x.g.gain.cancelScheduledValues(t); x.g.gain.setValueAtTime(0.18, t); x.g.gain.exponentialRampToValueAtTime(0.001, t + d * 0.7); } noise(c, t, 0.02, "highpass", 3000, 1, 0.8, o.dest); },
+      snap: (c, t, d, o) => noise(c, t, 0.04, "bandpass", 2500, 2, 0.9, o.dest),
+      glass: (c, t, d, o) => { for (const f of [2960, 4470, 6300]) { const x = tone(c, t, d, "sine", f, f, 0.1, o.dest); x.g.gain.cancelScheduledValues(t); x.g.gain.setValueAtTime(0.1, t); x.g.gain.exponentialRampToValueAtTime(0.0005, t + d); } },
+      acid: (c, t, d, o) => { const x = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain(); x.type = "sawtooth"; x.frequency.value = o.a || 65; fl.type = "lowpass"; fl.Q.value = 18; fl.frequency.setValueAtTime(300, t); fl.frequency.exponentialRampToValueAtTime(3500, t + d * 0.3); fl.frequency.exponentialRampToValueAtTime(250, t + d * 0.8); g.gain.setValueAtTime(0.35, t); g.gain.linearRampToValueAtTime(0, t + d); x.connect(fl).connect(g).connect(o.dest); x.start(t); x.stop(t + d + 0.02); },
+      ratchet: (c, t, d, o) => { for (let i = 0; i < 4; i++) FX.snare(c, t + (i * d) / 6, d / 6, o); },
+      open: (c, t, d, o) => noise(c, t, Math.min(d, 0.35), "highpass", 6500, 1, 0.4, o.dest),
+      kroll: (c, t, d, o) => { for (let i = 0; i < 4; i++) FX.kick(c, t + (i * d) / 4, d / 4, o); },
+      dnb: (c, t, d, o) => { const s = d / 8; [["kick", 0], ["hat", 1], ["snare", 2], ["hat", 3], ["kick", 4.5], ["snare", 6], ["hat", 7]].forEach(([k, i]) => FX[k](c, t + i * s, s, o)); },
+      error: (c, t, d, o) => { tone(c, t, 0.12, "square", 880, 880, 0.2, o.dest); tone(c, t + 0.14, 0.2, "square", 440, 440, 0.2, o.dest); },
+      sea: (c, t, d, o) => { const n = noise(c, t, d, "lowpass", 400, 0.5, 0.6, o.dest); n.f.frequency.linearRampToValueAtTime(1500, t + d * 0.5); n.f.frequency.linearRampToValueAtTime(300, t + d); },
+      wind: (c, t, d, o) => { const n = noise(c, t, d, "bandpass", 500, 6, 0.6, o.dest); n.f.frequency.linearRampToValueAtTime(1600, t + d * 0.6); n.f.frequency.linearRampToValueAtTime(700, t + d); },
+      phaser: (c, t, d, o) => { const f = o.a || 220, fl = c.createBiquadFilter(); fl.type = "bandpass"; fl.Q.value = 6; fl.frequency.setValueAtTime(300, t); fl.frequency.exponentialRampToValueAtTime(4000, t + d * 0.5); fl.frequency.exponentialRampToValueAtTime(300, t + d); fl.connect(o.dest); for (const k of [1, 1.5, 2]) tone(c, t, d, "sawtooth", f * k, f * k, 0.25, fl); },
+      drone: (c, t, d, o) => { for (const k of [1, 1.005, 1.5]) tone(c, t, d, "sawtooth", (o.a || 55) * k, (o.a || 55) * k, 0.12, o.dest); },
+      dbass: (c, t, d, o) => { const f = o.a || 55; FX.moog(c, t, d / 2.1, { ...o, a: f }); FX.moog(c, t + d / 2, d / 2.1, { ...o, a: f * 2 }); },
+      howl: (c, t, d, o) => { const x = tone(c, t, d, "sine", 400, 700, 0.3, o.dest, "lin"); x.o.frequency.linearRampToValueAtTime(380, t + d); },
+      wwhistle: (c, t, d, o) => { const x = tone(c, t, d * 0.9, "sine", o.a || 1568, (o.a || 1568) * 1.06, 0.3, o.dest, "lin"); const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 5.5; lg.gain.value = 18; l.connect(lg).connect(x.o.detune); l.start(t); l.stop(t + d); },
+      silence: () => {},
     };
 
-    // ---------- Die 16 Bänke: [Name, BPM, Stil, 8 Slices] ----------
-    // Slice: "TEXT" = gesprochene Silbe im Stil der Bank, "fx:name" = Geräusch, "TEXT@1.5" = Silbe höher
-    const BANKS = [
-      ["01 Kraftwerk — Robot Vocoder", 122, "robot", ["RO-|ro", "-BOT|bot", "MU-|mu", "-SIK|sik", "NUM|num", "BEEP|fx:beep", "DATA|fx:data", "STAT|fx:stat"]],
-      ["02 House — Diva Vocal Chops", 124, "diva", ["OOH|oo", "AAH|aa@1.19", "YEAH|yea@1.33", "BABY|beybi", "HEY|hey@1.5", "OH-OH|oo@1.12", "WOO|woo@1.78", "MMM|mmm"]],
-      ["03 DnB — Jungle MC & Noises", 172, "mc", ["MC|emsi", "SELECTA|selekta", "WOO|woo", "BOH|bo", "RELOAD|fx:laser", "SIREN|fx:siren", "BREAK|fx:break", "BASS|fx:bass"]],
-      ["04 Talks — Radio & Numbers", 118, "radio", ["ONE|wan", "TWO|tu", "THREE|tri", "FOUR|for", "FIVE|faiv", "TUNE|fx:tune", "TONE|fx:beep", "NOISE|fx:stat"]],
-      ["05 Clubs — Crowd, Horn & Sirens", 128, "mc", ["CROWD|fx:crowd", "CHEER|fx:crowd", "HORN|fx:horn", "AIR HORN|fx:horn", "SIREN|fx:siren", "WHISTLE|fx:whistle", "CLAP|fx:clap", "HEY|hey"]],
-      ["06 Prodigy — Rave Shouts & Break", 138, "mc", ["HEY|hey", "GO|go", "YEAH|yea", "RAVE|reiv", "KICK|fx:kick", "SNARE|fx:snare", "HOOVER|fx:hoover", "RISE|fx:rise"]],
-      ["07 Cabaret — Sheffield Tape Vox", 126, "tape", ["DA|da", "DE|de", "DO|do", "TAPE|fx:tape", "HISS|fx:hiss", "CLANK|fx:clank", "LOOP|lup", "GATE|fx:gate"]],
-      ["08 Chemical — Big Beat Vox & FX", 132, "mc", ["HEY|hey", "BIG|big", "BEAT|bit", "ROCK|rok", "ZAP|fx:zap", "RISE|fx:rise", "CRASH|fx:crash", "BREAK|fx:break"]],
-      ["09 Yello — Swiss Dada Voices", 120, "deep", ["OH|oo", "YEAH|yea", "CHIKA|chika", "BOM|bom", "BAH|ba", "TSCH|fx:shh", "OOH|uu", "BOING|fx:boing"]],
-      ["10 Berlin — Warehouse Noises", 134, "robot", ["CLANG|fx:metal", "HISS|fx:steam", "DRIP|fx:drip", "DOOR|fx:door", "HUM|fx:hum", "METAL|fx:clank", "STEAM|fx:steam", "ECHO|fx:echo"]],
-      ["11 Acid — 303 Talkbox Vowels", 130, "talk", ["AA|aa", "EE|ee@1.12", "II|ii@1.19", "OO|oo@0.89", "UU|uu", "YOW|yau", "WAH|wa@1.5", "WOW|wau@1.33"]],
-      ["12 Dub — Sirens & SoundSystem", 114, "deep", ["SIREN|fx:siren", "DUB|dab", "ECHO|fx:echo", "ZAP|fx:zap", "HORN|fx:horn", "SPRING|fx:spring", "SUB|fx:sub", "PEW|fx:pew"]],
-      ["13 Glitch — IDM Micro-Noises", 136, "robot", ["CLICK|fx:click", "BLIP|fx:blip", "CRACKLE|fx:crackle", "BIT|fx:bit", "GRAIN|fx:grain", "ZIP|fx:zip", "BUZZ|fx:buzz", "TICK|fx:tick"]],
-      ["14 Hip-Hop — Scratches & Cuts", 96, "mc", ["WIKI|fx:scratch", "CHIRP|fx:scratch", "BABY|fx:scratch", "TRANSFORM|fx:gate", "FLARE|fx:scratch", "YO|yo", "CUT|fx:zip", "STAB|fx:stab"]],
-      ["15 Sci-Fi — Space Comms & Alien", 124, "radio", ["ROGER|rojer", "OVER|ova", "BEEP|fx:quindar", "QUINDAR|fx:quindar", "ALIEN|alien", "WARP|fx:warp", "LASER|fx:laser", "VOID|fx:void"]],
-      ["16 Choir — Voices & Breath FX", 110, "choir", ["AAH|aa", "OOH|oo@1.12", "EEH|ee@1.33", "MMM|mmm", "HUM|hum@0.75", "BREATH|fx:breath", "SIGH|fx:fall", "SHH|fx:shh"]],
+    // ---------- Bänke: [Name, BPM, Stil, 8 Slices, Pattern] ----------
+    // Slice: "TEXT|silbe" = gesprochene Silbe im Stil der Bank ("silbe~stil@tonhöhe" möglich),
+    //        "TEXT|fx:name@wert" = Geräusch. Pattern: 8 Steps, Ziffern = Slices (z. B. "15" = P1 + P5), "." = Pause.
+    // BUCH: 40 Bänke zu den Kapiteln von „KI tötete den Videostar“ (Stil-Anlehnung, alles im Browser erzeugt).
+    const BOOK = [
+      ["Mellotron — Tape Flutes & Strings", 90, "choir", ["FLUTE|fx:mello@523", "STRINGS|fx:mello@262", "CHOIR|aah", "LOW|fx:mello@131", "FLUTE 2|fx:mello@392", "TAPE|fx:tape", "AAH|aah@1.5", "HISS|fx:hiss"], "1 . 3 . 2 . 5 7"],
+      ["Oldfield — Tubular Bells", 120, "male", ["BELL|fx:bell@523", "BELL LOW|fx:bell@392", "BELL HIGH|fx:bell@659", "PIANO|fx:piano@330", "BASS|fx:moog@55", "TUBULAR|tubular", "HAMMER|fx:clank", "BELLS|bels"], "1 4 2 4 3 4 2 5"],
+      ["Kraftwerk — Autobahn Minimoog", 115, "robot", ["AUTO|auto", "BAHN|ban", "MOOG|fx:moog@82", "ENGINE|fx:engine", "HORN|fx:horn", "BEEP|fx:beep@880", "ROBO|robo", "SEQ|fx:seq@110"], "38 . 3 1 38 2 3 7"],
+      ["Boney M — Disco Studio Voices", 125, "male", ["RA|ra", "SPU|spu", "TIN|tin", "HEY|hey", "CLAP|fx:clap", "HAT|fx:hat", "DISCO BASS|fx:dbass@55", "STRINGS|fx:strings@440"], "7 6 75 6 7 6 754 6"],
+      ["Tangerine Dream — Berlin Sequencer", 118, "choir", ["SEQ|fx:seq@110", "SEQ HIGH|fx:seq@165", "PAD|fx:pad@220", "MOOG|fx:moog@55", "BELL|fx:bell@880", "WIND|fx:wind", "ECHO|fx:echo", "DRONE|fx:drone@55"], "1 1 2 1 1 2 15 4"],
+      ["Jarre — Oxygène Kitchen", 105, "choir", ["SWEEP|fx:rise", "PHASER|fx:phaser@220", "STRINGS|fx:strings@330", "WIND|fx:wind", "SEA|fx:sea", "BLIP|fx:blip", "OXY|oksi", "BASS|fx:moog@55"], "2 . 8 6 2 . 8 1"],
+      ["Moroder — I Feel Love Pulse", 128, "diva", ["PULSE|fx:seq@73", "OCTAVE|fx:dbass@73", "KICK|fx:kick", "HAT|fx:hat", "LOVE|lav", "FEEL|fiil@1.19", "CLAP|fx:clap", "SWEEP|fx:rise"], "13 24 13 24 13 24 137 24"],
+      ["Fairlight — Orchestra & Glass", 110, "choir", ["ORCH|fx:orch@262", "GLASS|fx:glass", "CHOIR|aah", "BREATH|fx:breath", "BELL|fx:bell@784", "VOICE|ooh@1.33", "STAB|fx:stab", "ZAP|fx:zap"], "1 . 2 1 . 5 1 3"],
+      ["Cabaret Voltaire — Sheffield Noise", 126, "tape", ["TAPE|fx:tape", "METAL|fx:clank", "HISS|fx:hiss", "WORK|work", "LOOP|lup", "DRONE|fx:drone@65", "GATE|fx:gate", "CLANG|fx:metal"], "2 7 2 4 2 7 8 5"],
+      ["Phil Collins — Gated Drums", 92, "male", ["GATED|fx:gated", "TOM HIGH|fx:tom@200", "TOM MID|fx:tom@140", "TOM LOW|fx:tom@95", "KICK|fx:kick", "HAT|fx:hat", "AIR|eer", "CRASH|fx:crash"], "5 6 1 6 5 5 1 6"],
+      ["Ultravox — Vienna Drama", 80, "male", ["PIANO|fx:piano@220", "VIOLA|fx:strings@330", "KICK|fx:kick", "VIEN|vien", "NA|na", "STAB|fx:stab", "BELL|fx:bell@440", "PAD|fx:pad@110"], "31 . 1 . 32 . 1 6"],
+      ["Yazoo — Basildon Synthpop", 124, "soul", ["ARP|fx:arp@262", "BASS|fx:moog@65", "CLAP|fx:clap", "SNARE|fx:snare", "OOH|ooh", "YEAH|yea@1.19", "BELL|fx:bell@1046", "HAT|fx:hat"], "12 8 1 82 12 8 14 8"],
+      ["Synth Ban 1982 — Union Protest", 100, "mc", ["NO|no", "BAN|ban", "WHISTLE|fx:whistle", "CROWD|fx:crowd", "SYN|sin", "THE|ze", "SIZER|saiza", "CLAP|fx:clap"], "4 1 2 8 3 5 6 7"],
+      ["Thriller — Factory Preset", 118, "male", ["BASS|fx:moog@41", "KICK|fx:kick", "SNARE|fx:snare", "BEAT|bit", "IT|it", "STAB|fx:stab", "HOWL|fx:howl", "HAT|fx:hat"], "21 8 31 8 21 1 31 8"],
+      ["New Order — Blue Monday Machine", 130, "robot", ["KICK|fx:kick", "KICK ROLL|fx:kroll", "SNARE|fx:snare", "HAT|fx:hat", "BASS|fx:moog@44", "CHOIR|fx:orch@196", "BLUE|blu", "MONDAY|mandei"], "1 4 1 4 13 4 2 2"],
+      ["Herbie Hancock — Rockit Scratch", 104, "robot", ["SCRATCH|fx:scratch", "SCRATCH 2|fx:scratch", "ROCK|rok", "IT|it", "KICK|fx:kick", "CLAP|fx:clap", "STAB|fx:stab", "VOCODER|ooh~robot@1.5"], "5 1 56 2 5 3 56 4"],
+      ["Prince — LinnDrum No Bass", 124, "soul", ["LINN KICK|fx:kick", "LINN SNARE|fx:snare", "HAT|fx:hat", "CLAP|fx:clap", "TOM|fx:tom@160", "OOH|ooh@1.33", "DOVES|davs", "STAB|fx:stab"], "1 3 24 3 1 13 24 5"],
+      ["Aya RL — Warsaw Wave", 125, "male", ["BASS|fx:moog@55", "SNARE|fx:snare", "AYA|aja", "RL|erel", "CHORD|fx:stab", "HAT|fx:hat", "RADIO|fx:tune", "STATIC|fx:stat"], "16 6 26 6 16 5 26 3"],
+      ["Jarre — Zoolook 25 Languages", 115, "male", ["ZU|zu~deep", "LU|lu~diva", "KA|ka~mc", "MA|ma~soul", "TI|ti~robot", "NO|no~radio", "OO|oo~choir", "EE|ee~talk"], "1 3 2 4 5 3 6 7"],
+      ["Kate Bush — Fairlight Hill", 108, "soul", ["DRUM|fx:tom@110", "CELLO|fx:strings@165", "RUN|ran", "HILL|hil", "CHOIR|aah~choir", "BELL|fx:bell@659", "BASS|fx:moog@55", "BREATH|fx:breath"], "1 1 2 1 1 13 1 4"],
+      ["Depeche Mode — Berlin Metal", 115, "male", ["METAL|fx:anvil", "ANVIL|fx:clank", "CHAIN|fx:chain", "HISS|fx:hiss", "SIL|sail", "ENCE|ens", "BASS|fx:moog@55", "BELL|fx:bell@880"], "71 3 2 3 71 3 1 5"],
+      ["Trevor Horn — ZTT Orchestra", 113, "mc", ["ORCH|fx:orch@262", "ORCH LOW|fx:orch@131", "RE|ri", "LAX|leks", "KICK|fx:kick", "SNARE|fx:snare", "CLAP|fx:clap", "BASS|fx:dbass@55"], "51 8 56 8 52 8 56 34"],
+      ["Art of Noise — Beat Box Collage", 100, "mc", ["ORCH|fx:orch@196", "ENGINE|fx:engine", "HEY|hey", "BREATH|fx:breath", "KICK|fx:kick", "SNARE|fx:snare", "GLASS|fx:glass", "DUM|dam"], "51 8 6 3 5 51 6 7"],
+      ["Akai MPC60 — 16 Pads & Swing", 90, "mc", ["KICK|fx:kick", "SNARE|fx:snare", "HAT|fx:hat", "OPEN HAT|fx:open", "RIM|fx:rim", "VINYL|fx:vinyl", "YO|yo", "STAB|fx:stab"], "16 3 2 3 1 1 2 4"],
+      ["Grand Upright — Sample Court", 95, "male", ["GAVEL|fx:gavel", "OB|ob", "JECT|jekt", "PIANO|fx:piano@262", "CLAP|fx:clap", "VINYL|fx:vinyl", "AL|al", "ONE|wan"], "4 . 5 1 4 23 5 1"],
+      ["Dr. Dre — West Coast Whistle", 92, "mc", ["WHISTLE|fx:wwhistle@1568", "BASS|fx:moog@44", "KICK|fx:kick", "SNARE|fx:snare", "HAT|fx:hat", "YEAH|yea", "PIANO|fx:piano@220", "CLAP|fx:clap"], "312 5 45 5 32 5 41 5"],
+      ["Aphex Twin — Cornwall Drill 'n' Bass", 160, "talk", ["BREAK|fx:dnb", "GLITCH|fx:grain", "ACID|fx:acid@65", "PAD|fx:pad@220", "BELL|fx:bell@1046", "AH|aa~choir@1.33", "RATCHET|fx:ratchet", "NOISE|fx:crackle"], "13 7 12 3 14 7 31 2"],
+      ["Big Beat — Stadium Sampler", 132, "mc", ["BREAK|fx:break", "HEY|hey", "ROCK|rok", "ZAP|fx:zap", "RISE|fx:rise", "CRASH|fx:crash", "BASS|fx:bass", "HORN|fx:horn"], "17 2 17 3 17 4 18 5"],
+      ["Cher — Auto-Tune Robot Voice", 128, "tune", ["BE|bi", "LIEVE|liiv@1.12", "AUTO|auto@1.33", "TUNE|tjun@1.5", "KICK|fx:kick", "CLAP|fx:clap", "PAD|fx:pad@220", "HAT|fx:hat"], "51 8 52 8 53 8 564 8"],
+      ["Napster — Free MP3 Glitch", 120, "robot", ["DIAL UP|fx:modem", "BIT|fx:bit", "MP3|empitri", "CLICK|fx:click", "ERROR|fx:error", "ZIP|fx:zip", "STATIC|fx:stat", "BLIP|fx:blip"], "4 2 4 8 4 2 6 5"],
+      ["Radiohead — Idioteque Max/MSP", 138, "tune", ["CHORD|fx:pad@262", "KICK|fx:kick", "SNARE|fx:snare", "CRACKLE|fx:crackle", "ICE|ais", "AGE|eij", "BEEP|fx:beep@1318", "DRONE|fx:drone@65"], "21 4 3 4 21 2 3 4"],
+      ["Ableton — Berlin Laptop Techno", 128, "robot", ["KICK|fx:kick", "HAT|fx:hat", "CLAP|fx:clap", "DUB CHORD|fx:echo", "BASS|fx:moog@44", "NOISE|fx:hiss", "RISE|fx:rise", "PERC|fx:rim"], "1 25 13 2 1 24 13 8"],
+      ["The Prodigy — Reason Breakbeat", 140, "mc", ["HEY|hey", "BREAK|fx:break", "HOOVER|fx:hoover", "START|start", "KICK|fx:kick", "SNARE|fx:snare", "RISE|fx:rise", "SIREN|fx:siren"], "2 5 26 1 2 53 26 7"],
+      ["J Dilla — Donuts Off-Grid", 88, "soul", ["KICK|fx:kick", "SNARE|fx:snare", "HAT|fx:hat", "VINYL|fx:vinyl", "SOUL|ooh@0.89", "STAB|fx:piano@196", "SIREN|fx:siren", "DO|du"], "15 3 2 13 . 1 26 3"],
+      ["Burial — Untrue Ghost Vox", 138, "diva", ["GHOST|aa@1.5", "CRACKLE|fx:crackle", "RAIN|fx:rain", "SUB|fx:sub", "CLICK|fx:rim", "OO|oo@1.33", "WOOD|fx:wood", "HISS|fx:hiss"], "43 2 5 7 41 2 56 7"],
+      ["Daft Punk — Human After All", 116, "talk", ["TALKBOX|wau", "ROBOT|robot~robot", "DISCO BASS|fx:dbass@55", "KICK|fx:kick", "CLAP|fx:clap", "HAT|fx:hat", "STRINGS|fx:strings@440", "FUNK|fank"], "43 6 45 6 43 1 45 2"],
+      ["Billie Eilish — Bedroom Whisper", 100, "whisper", ["WHISPER|shh", "BREATH|fx:breath", "SUB|fx:sub", "SNAP|fx:snap", "MM|mm~soul", "AH|ah~soul", "CLICK|fx:click", "PIANO|fx:piano@196"], "3 . 4 1 3 7 4 5"],
+      ["Holly+ — Voice Model", 110, "choir", ["HO|ho", "LY|li@1.12", "PLUS|plas@1.33", "VOICE|ooh~diva", "MODEL|model~robot", "TWIN|twin~tune", "AIR|fx:breath", "BELL|fx:glass"], "1 2 3 . 4 5 6 7"],
+      ["Suno & Udio — AI Slop Factory", 120, "robot", ["AI|ei ai", "SONG|song~tune", "BEEP|fx:beep", "DATA|fx:data", "STATIC|fx:stat", "GLITCH|fx:grain", "GEN|jen", "RATE|reit"], "7 8 1 2 7 8 4 6"],
+      ["Epilog — Wo ist der Mensch?", 90, "male", ["BREATH|fx:breath", "HEART|fx:heart", "MEN|men", "SCH|fx:shh", "PIANO|fx:piano@262", "CHOIR|aah~choir", "BELL|fx:bell@523", "QUIET|fx:silence"], "2 . 5 . 2 6 34 8"],
     ];
-    BANKS.forEach(([n, b], i) => $("bank").add(new Option(n + " (" + b + " BPM)", i)));
+    // WEBSITE: die 16 Bänke von MODULE 03 RIPPER (nxtsnd.ai.studio), jetzt mit passendem Pattern
+    const WEB = [
+      ["01 Kraftwerk — Robot Vocoder", 122, "robot", ["RO-|ro", "-BOT|bot", "MU-|mu", "-SIK|sik", "NUM|num", "BEEP|fx:beep", "DATA|fx:data", "STAT|fx:stat"], "1 2 3 4 5 6 1 2"],
+      ["02 House — Diva Vocal Chops", 124, "diva", ["OOH|oo", "AAH|aa@1.19", "YEAH|yea@1.33", "BABY|beybi", "HEY|hey@1.5", "OH-OH|oo@1.12", "WOO|woo@1.78", "MMM|mmm"], "1 . 2 3 . 4 6 5"],
+      ["03 DnB — Jungle MC & Noises", 172, "mc", ["MC|emsi", "SELECTA|selekta", "WOO|woo", "BOH|bo", "RELOAD|fx:laser", "SIREN|fx:siren", "BREAK|fx:break", "BASS|fx:bass"], "78 7 73 7 78 4 72 5"],
+      ["04 Talks — Radio & Numbers", 118, "radio", ["ONE|wan", "TWO|tu", "THREE|tri", "FOUR|for", "FIVE|faiv", "TUNE|fx:tune", "TONE|fx:beep", "NOISE|fx:stat"], "1 2 3 4 5 8 7 6"],
+      ["05 Clubs — Crowd, Horn & Sirens", 128, "mc", ["CROWD|fx:crowd", "CHEER|fx:crowd", "HORN|fx:horn", "AIR HORN|fx:horn", "SIREN|fx:siren", "WHISTLE|fx:whistle", "CLAP|fx:clap", "HEY|hey"], "7 8 7 3 7 6 74 5"],
+      ["06 Prodigy — Rave Shouts & Break", 138, "mc", ["HEY|hey", "GO|go", "YEAH|yea", "RAVE|reiv", "KICK|fx:kick", "SNARE|fx:snare", "HOOVER|fx:hoover", "RISE|fx:rise"], "57 1 56 2 57 3 56 4"],
+      ["07 Cabaret — Sheffield Tape Vox", 126, "tape", ["DA|da", "DE|de", "DO|do", "TAPE|fx:tape", "HISS|fx:hiss", "CLANK|fx:clank", "LOOP|lup", "GATE|fx:gate"], "6 1 8 2 6 3 8 4"],
+      ["08 Chemical — Big Beat Vox & FX", 132, "mc", ["HEY|hey", "BIG|big", "BEAT|bit", "ROCK|rok", "ZAP|fx:zap", "RISE|fx:rise", "CRASH|fx:crash", "BREAK|fx:break"], "81 8 82 3 81 4 87 5"],
+      ["09 Yello — Swiss Dada Voices", 120, "deep", ["OH|oo", "YEAH|yea", "CHIKA|chika", "BOM|bom", "BAH|ba", "TSCH|fx:shh", "OOH|uu", "BOING|fx:boing"], "4 6 3 6 4 2 8 1"],
+      ["10 Berlin — Warehouse Noises", 134, "robot", ["CLANG|fx:metal", "HISS|fx:steam", "DRIP|fx:drip", "DOOR|fx:door", "HUM|fx:hum", "METAL|fx:clank", "STEAM|fx:steam", "ECHO|fx:echo"], "61 2 3 2 61 8 4 2"],
+      ["11 Acid — 303 Talkbox Vowels", 130, "talk", ["AA|aa", "EE|ee@1.12", "II|ii@1.19", "OO|oo@0.89", "UU|uu", "YOW|yau", "WAH|wa@1.5", "WOW|wau@1.33"], "1 2 4 3 6 1 7 8"],
+      ["12 Dub — Sirens & SoundSystem", 114, "deep", ["SIREN|fx:siren", "DUB|dab", "ECHO|fx:echo", "ZAP|fx:zap", "HORN|fx:horn", "SPRING|fx:spring", "SUB|fx:sub", "PEW|fx:pew"], "7 . 3 2 7 6 1 8"],
+      ["13 Glitch — IDM Micro-Noises", 136, "robot", ["CLICK|fx:click", "BLIP|fx:blip", "CRACKLE|fx:crackle", "BIT|fx:bit", "GRAIN|fx:grain", "ZIP|fx:zip", "BUZZ|fx:buzz", "TICK|fx:tick"], "18 2 8 4 16 3 87 5"],
+      ["14 Hip-Hop — Scratches & Cuts", 96, "mc", ["WIKI|fx:scratch", "CHIRP|fx:scratch", "BABY|fx:scratch", "TRANSFORM|fx:gate", "FLARE|fx:scratch", "YO|yo", "CUT|fx:zip", "STAB|fx:stab"], "1 6 2 8 3 4 5 7"],
+      ["15 Sci-Fi — Space Comms & Alien", 124, "radio", ["ROGER|rojer", "OVER|ova", "BEEP|fx:quindar", "QUINDAR|fx:quindar", "ALIEN|alien", "WARP|fx:warp", "LASER|fx:laser", "VOID|fx:void"], "3 1 . 2 4 5 7 6"],
+      ["16 Choir — Voices & Breath FX", 110, "choir", ["AAH|aa", "OOH|oo@1.12", "EEH|ee@1.33", "MMM|mmm", "HUM|hum@0.75", "BREATH|fx:breath", "SIGH|fx:fall", "SHH|fx:shh"], "1 . 2 6 3 . 4 7"],
+    ];
+    const BANKS = [...BOOK, ...WEB];
+    {
+      const og1 = document.createElement("optgroup"),
+        og2 = document.createElement("optgroup");
+      og1.label = "AUS DEM BUCH (40)";
+      og2.label = "WEBSITE (16)";
+      BOOK.forEach(([n, b], i) => og1.append(new Option(String(i + 1).padStart(2, "0") + " " + n + " (" + b + " BPM)", i)));
+      WEB.forEach(([n, b], i) => og2.append(new Option(n + " (" + b + " BPM)", BOOK.length + i)));
+      $("bank").append(og1, og2);
+    }
     $("bank").add(new Option("EIGENES SAMPLE (LOAD SAMPLE)", "own"));
+    // Pattern einer Bank: "15 . 3" → Raster 8 × 8
+    function bankPattern(i) {
+      const p = Array.from({ length: 8 }, () => Array(8).fill(false));
+      (BANKS[i][4] || "").split(/\s+/).slice(0, 8).forEach((tok, c) => [...tok].forEach((d) => d >= "1" && d <= "8" && (p[+d - 1][c] = true)));
+      return p;
+    }
 
     async function renderBank(i) {
       const [, bpmB, style, slices] = BANKS[i],
@@ -648,11 +756,15 @@
         const what = spec.split("|")[1],
           t = k * sl + 0.005,
           d = sl * 0.92;
-        if (what.startsWith("fx:")) FX[what.slice(3)](ctx, t, d, { dest: bus, n: k % 3 === 0 ? 4 : 2 });
-        else {
-          const [txt, p] = what.split("@");
-          // Alien bekommt seinen eigenen Stil, Rest den Bank-Stil
-          say(ctx, t, d * (style === "choir" ? 0.95 : 0.8), txt, txt === "alien" ? "alien" : style, bus, +(p || 1));
+        if (what.startsWith("fx:")) {
+          const [name, arg] = what.slice(3).split("@");
+          FX[name](ctx, t, d, { dest: bus, n: k % 3 === 0 ? 4 : 2, a: arg ? +arg : 0 });
+        } else {
+          // "silbe~stil@tonhöhe": eigener Stil pro Slice möglich, sonst der Bank-Stil
+          const [body, p] = what.split("@"),
+            [txt, own] = body.split("~"),
+            st = own || (txt === "alien" ? "alien" : style);
+          say(ctx, t, d * (st === "choir" ? 0.95 : 0.8), txt, st, bus, +(p || 1));
         }
       });
       const buf = await ctx.startRendering();
@@ -670,7 +782,7 @@
     let bank = { buf: null, labels: [], bpm: 122, name: "" },
       revBuf = null;
     const cache = {};
-    let pat = Array.from({ length: 8 }, () => Array(16).fill(false)),
+    let pat = Array.from({ length: 8 }, () => Array(8).fill(false)),
       history = [];
     const remember = () => {
       history.push(JSON.stringify(pat));
@@ -694,7 +806,7 @@
       }
     }
 
-    async function selectBank(v) {
+    async function selectBank(v, withPattern = false) {
       if (v === "own") {
         if (!cache.own) return $("file").click();
         bank = cache.own;
@@ -706,6 +818,16 @@
           cache[i] = { buf, labels: BANKS[i][3].map((s) => s.split("|")[0]), bpm: BANKS[i][1], name: BANKS[i][0] };
         }
         bank = cache[i];
+        if (withPattern) {
+          // Jede Bank bringt ihr eigenes Pattern im passenden Stil mit
+          remember();
+          evReset();
+          pat = bankPattern(i);
+          $("len").value = "8";
+          // Allein geöffnet übernimmt das Tempo die Bank; im Studio gilt das Master-Tempo
+          if (!inStudio) $("bpm").value = BANKS[i][1];
+          render();
+        }
       }
       revBuf = null;
       $("match").textContent = "MATCH " + bank.bpm + " BPM";
@@ -713,7 +835,7 @@
       labels();
       drawWave();
     }
-    $("bank").onchange = () => selectBank($("bank").value);
+    $("bank").onchange = () => selectBank($("bank").value, true);
     $("load").onclick = () => $("file").click();
     $("file").onchange = async () => {
       const f = $("file").files[0];
@@ -850,7 +972,7 @@
         name.dataset.s = s;
         g.append(name);
         cells[s] = [];
-        for (let c = 0; c < 16; c++) {
+        for (let c = 0; c < 8; c++) {
           const b = document.createElement("button");
           b.type = "button";
           b.dataset.c = c;
@@ -888,7 +1010,7 @@
     function render() {
       const n = +$("len").value;
       for (let s = 0; s < 8; s++)
-        for (let c = 0; c < 16; c++) {
+        for (let c = 0; c < 8; c++) {
           cells[s][c].classList.toggle("active", pat[s][c]);
           cells[s][c].classList.toggle("evolved", !pat[s][c] && evMask[s][c]);
           cells[s][c].classList.toggle("off", c >= n);
@@ -897,9 +1019,9 @@
     $("len").onchange = render;
 
     // ---------- Generieren ----------
-    for (let i = 1; i <= 16; i++) $("hits").add(new Option(i, i));
-    for (let i = 0; i < 16; i++) $("rot").add(new Option(i, i));
-    $("hits").value = "7";
+    for (let i = 1; i <= 8; i++) $("hits").add(new Option(i, i));
+    for (let i = 0; i < 8; i++) $("rot").add(new Option(i, i));
+    $("hits").value = "5";
     function euclid(k, n, r) {
       // Bjorklund: k Schläge möglichst gleichmäßig auf n Steps
       const out = Array(n).fill(false);
@@ -908,7 +1030,7 @@
     }
     function fromHits(hits) {
       const spread = +$("spread").value,
-        p = Array.from({ length: 8 }, () => Array(16).fill(false));
+        p = Array.from({ length: 8 }, () => Array(8).fill(false));
       let k = 0;
       hits.forEach((on, c) => {
         if (on) p[k % spread][c] = true, k++;
@@ -924,7 +1046,7 @@
       remember();
       const n = +$("len").value,
         spread = +$("spread").value;
-      pat = Array.from({ length: 8 }, () => Array(16).fill(false));
+      pat = Array.from({ length: 8 }, () => Array(8).fill(false));
       for (let c = 0; c < n; c++) if (Math.random() < (c % 4 === 0 ? 0.8 : 0.35)) pat[Math.floor(Math.random() * spread)][c] = true;
       render();
     };
@@ -971,9 +1093,9 @@
     }
 
     // ---------- EVOLVE (nicht zerstörend, wie in ANALOG) ----------
-    let evMask = Array.from({ length: 8 }, () => Array(16).fill(false));
+    let evMask = Array.from({ length: 8 }, () => Array(8).fill(false));
     function evReset() {
-      evMask = Array.from({ length: 8 }, () => Array(16).fill(false));
+      evMask = Array.from({ length: 8 }, () => Array(8).fill(false));
     }
     function evMake() {
       evReset();
@@ -1074,7 +1196,7 @@
         : null;
       return {
         app: "NXT RIPPER",
-        version: 1,
+        version: 2,
         pat,
         evMask,
         slots,
@@ -1087,6 +1209,16 @@
     }
     async function applyState(x) {
       remember();
+      // Ältere Stände (V1.1): 16 Steps und nur die 16 Website-Bänke (Nummern 0–15)
+      const fix8 = (p) => (p ? p.map((r) => r.slice(0, 8)) : p);
+      if ((x.version || 1) < 2) {
+        const mv = (b) => (/^\d+$/.test(String(b)) ? String(+b + BOOK.length) : b);
+        if (x.fields?.bank) x.fields.bank = mv(x.fields.bank);
+        (x.slots || []).forEach((sl) => sl && (sl.bank = mv(sl.bank), sl.len = Math.min(8, sl.len), sl.pat = fix8(sl.pat)));
+        if (x.fields?.len) x.fields.len = String(Math.min(8, +x.fields.len));
+      }
+      x.pat = fix8(x.pat);
+      x.evMask = fix8(x.evMask);
       if (x.own) {
         const data = x.own.data instanceof Float32Array ? x.own.data : Float32Array.from(x.own.data);
         const buf = new AudioBuffer({ length: data.length, sampleRate: x.own.sampleRate, numberOfChannels: 1 });
@@ -1221,10 +1353,11 @@
     window.nxtKeyUp = () => {};
 
     // Start: Bank 01 mit Euklid-Sequenz (7 Schläge auf 16 Steps)
+    // Schrittnummern 1–8 über dem 8 × 8-Raster
+    $("steps").innerHTML = "<span></span>" + Array.from({ length: 8 }, (_, i) => `<span>${i + 1}</span>`).join("");
     buildGrid();
-    pat = fromHits(euclid(7, 16, 0));
-    render();
-    selectBank("0");
+    $("bank").value = "22";
+    selectBank("22", true);
 </script>
 </body>
 </html>
