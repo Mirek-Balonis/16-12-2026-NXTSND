@@ -13,6 +13,7 @@ Mirek hat entschieden: **My Stack, Workplan, Umfrage (Survey) und Diskussion wer
 
 | Datei | Inhalt |
 |---|---|
+| `index.html` | Website-Startseite mit Links zu allen Modulen (START oben in der Navigation und das Logo führen hierher) |
 | `stories.html` | 11 Stories, Themen-Reiter, Schlagworte, Story-Leser mit Vorlesen, Interviews, Damals & Heute |
 | `workshops.html` | 14 Tutorials und Termine, Filter, Suche, Merkliste, eigene Einträge |
 | `visuals.html` | 35 Videos, YouTube-Player, Making-Of, Interviews, Filter, Merkliste, eigene Videos, eigene Playlist |
@@ -38,7 +39,7 @@ Browser-Daten gehören immer zu einer Adresse. Merklisten und eigene Einträge v
 5. **Workplan-Knöpfe** („+ Workplan“, „Plan“) sind entfernt, weil Workplan nicht importiert wird.
 6. **Rechte-Debatte mit Umfrage und Diskussion** unter den Stories ist entfernt (Mireks Entscheidung).
 7. Schriften: Statt Google Fonts werden Systemschriften genutzt (keine Verbindung zu Google, weniger Ladezeit).
-8. Die Kopfzeile verlinkt nur die vorhandenen Module (Stories, NXTDB, Studio, Workshops, Visuals). `nextdb.html` hat noch seine eigene Gestaltung und Kopfzeile.
+8. Die Kopfzeile verlinkt nur die vorhandenen Module (Start, Stories, NXTDB, Studio, Workshops, Visuals). Im Original ist die Startseite gleich die Stories-Seite; hier gibt es eine eigene kleine Startseite. `nextdb.html` hat noch seine eigene Gestaltung und Kopfzeile.
 
 ## Geprüft (18.12.2026, automatisch im Browser, 1400 px und 390 px)
 
