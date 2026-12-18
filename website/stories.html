@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXTSND · STORIES</title>
+<link rel="stylesheet" href="css/module.css">
+<style>
+/* Nur für diese Seite */
+.lead-row { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: stretch; }
+.lead { display: grid; grid-template-columns: 5fr 7fr; overflow: hidden; }
+.lead .pic, .lead .pic.img-missing { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+.lead .body { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.meta { font-size: 12px; color: var(--muted); }
+.meta b { color: var(--accent); font-weight: 700; }
+.episode { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.episode .frame { background: #000; border-radius: 10px; overflow: hidden; aspect-ratio: 9 / 16; max-height: 360px; margin: 0 auto; }
+.episode .frame img { width: 100%; height: 100%; object-fit: cover; }
+.feed { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+.story { display: grid; grid-template-columns: minmax(0,1fr) 120px; gap: 14px; padding: 16px; }
+.story h3 { cursor: pointer; }
+.story h3:hover { text-decoration: underline; }
+.story .thumb { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; padding: 0; border: 0; cursor: pointer; background: none; }
+.story .summary { font-size: 14px; color: var(--text2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.profiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.profile { padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--subtle); }
+.profile .summary { font-size: 13px; color: var(--text2); }
+.thennow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pair { padding: 12px; background: var(--subtle); }
+.pair .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair figure { margin: 0; }
+.pair img, .pair .img-missing { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.pair figcaption { font-size: 12px; margin-top: 4px; }
+dialog.reader { width: min(860px, 100vw - 20px); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); }
+dialog.reader::backdrop { background: rgba(0,0,0,.7); }
+.reader .bar { position: sticky; top: 0; display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.reader .hero, .reader .hero.img-missing { width: 100%; max-height: 360px; min-height: 120px; object-fit: cover; }
+.reader .content { padding: 20px 24px 28px; }
+.reader .content > p { font-size: 16px; line-height: 1.7; color: var(--text2); }
+.reader .box { border: 1px solid var(--line); border-radius: 12px; background: var(--subtle); padding: 14px; margin: 18px 0; }
+.reader ol { margin: 6px 0 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.reader ol li { display: flex; gap: 8px; }
+@media (max-width: 900px) {
+  .lead-row, .feed { grid-template-columns: minmax(0,1fr); }
+  .profiles, .thennow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .lead { grid-template-columns: minmax(0,1fr); }
+  .lead .pic, .lead .pic.img-missing { min-height: 180px; max-height: 220px; }
+  .profiles, .thennow { grid-template-columns: 1fr; }
+  .story { grid-template-columns: minmax(0,1fr) 84px; }
+  .story .thumb { width: 84px; height: 70px; }
+  .reader .content { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog class="reader" id="reader" aria-labelledby="reader-title"></dialog>
+
+<script src="js/module.js"></script>
+<script src="data/keywords.js"></script>
+<script src="data/interviews.js"></script>
+<script src="data/stories.js"></script>
+<script>
+// STORIES – Artikel, Schlagwort-Filter, Interviews und "Damals & Heute".
+// Daten: data/stories.js, data/interviews.js, data/keywords.js
+var tr = NXT.tr, el = NXT.el, button = NXT.button, link = NXT.link, image = NXT.image;
+var STORIES = window.NXT_STORIES, THEN_NOW = window.NXT_THEN_NOW;
+var INTERVIEWS = window.NXT_INTERVIEWS, KEYWORDS = window.NXT_KEYWORDS;
+
+var SECTIONS = ['All', 'Clavier Book', 'Inside the Record', 'Paid vs Free', 'AI & Rights'];
+var section = 'All';
+var keyword = '';
+var activeStory = null;
+var speaking = false;
+
+function sectionLabel(s) {
+  return {
+    'All': tr('Top Stories', 'Alle Stories'),
+    'Clavier Book': tr('Clavier Book', 'Clavier-Buch'),
+    'Inside the Record': tr('Inside the Record', 'Im Studio'),
+    'Paid vs Free': tr('Paid vs Free', 'Bezahlt vs. Frei'),
+    'AI & Rights': tr('AI & Rights', 'KI & Rechte')
+  }[s];
+}
+
+function visibleStories() {
+  var kw = keyword.trim().toLowerCase();
+  return STORIES.filter(function (s) {
+    if (section !== 'All' && s.section !== section) return false;
+    if (!kw) return true;
+    var hay = [s.title, s.kicker, s.summary].concat(s.paragraphs, s.keyTakeaways,
+      (s.relatedLinks || []).map(function (l) { return l.label + ' ' + l.outlet; })).join(' ').toLowerCase();
+    return hay.indexOf(kw) >= 0;
+  });
+}
+
+function matchingProfiles() {
+  var kw = keyword.trim().toLowerCase();
+  if (!kw) return INTERVIEWS.slice(0, 6);
+  return INTERVIEWS.filter(function (p) {
+    var hay = [p.name, p.role, p.focus, p.summary].concat(p.connectedNames,
+      p.interviews.map(function (i) { return i.title + ' ' + i.outlet + ' ' + (i.durationOrNote || ''); })).join(' ').toLowerCase();
+    return hay.indexOf(kw) >= 0;
+  });
+}
+
+// Links zu anderen Modulen
+function visualsHref(videoId, query) {
+  if (videoId) return 'visuals.html?video=' + encodeURIComponent(videoId);
+  if (query) return 'visuals.html?q=' + encodeURIComponent(query);
+  return 'visuals.html';
+}
+var STUDIO_HREF = '../Studio.html';
+
+function storyActions(story, parent, small) {
+  var cls = small ? 'btn small' : 'btn';
+  if (story.studioPreset) link(cls, '▶ ' + (story.studioPresetLabel || tr('Try in Studio', 'Im Studio ausprobieren')), STUDIO_HREF, parent);
+  if (story.openVisuals) link(cls, '▶ ' + (story.openVisualsLabel || tr('Open Visuals Playlist', 'Visuals-Playlist öffnen')), visualsHref(story.openVisualVideoId), parent);
+}
+
+function render() {
+  var app = document.getElementById('app');
+  app.replaceChildren();
+  var list = visibleStories();
+  var lead = list[0] || STORIES[0];
+  var rest = list.slice(1);
+
+  // Kopf
+  var head = el('section', '', null, app);
+  var top = el('div', 'row between', null, head);
+  var t = el('div', '', null, top);
+  el('div', 'eyebrow', 'NXTSND · ' + tr('Network for music technology.', 'Netzwerk für Musiktechnologie.'), t);
+  var h1 = el('h1', '', null, t);
+  el('span', '', 'STORIES', h1);
+  h1.appendChild(document.createTextNode(' — ' + tr('Next sound or end of music?', 'Nächster Sound oder Ende der Musik?')));
+  el('div', 'note', tr('Read any story, listen with Read Aloud, or jump straight into STUDIO', 'Stories lesen, vorlesen lassen oder direkt im STUDIO ausprobieren'), top);
+
+  var tabs = el('div', 'tabs', null, head);
+  tabs.setAttribute('role', 'tablist');
+  SECTIONS.forEach(function (s) {
+    var b = button('', sectionLabel(s), function () { section = s; render(); }, tabs);
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', section === s);
+  });
+
+  // Schlagworte
+  var kwBox = el('div', 'panel keywords', null, head);
+  kwBox.style.marginTop = '12px';
+  kwBox.style.padding = '12px';
+  KEYWORDS.forEach(function (g) {
+    var row = el('div', 'group', null, kwBox);
+    el('span', 'label', g.label, row);
+    g.keywords.forEach(function (k) {
+      var on = keyword.toLowerCase() === k.toLowerCase();
+      button('chip' + (on ? ' on' : ''), k, function () { keyword = on ? '' : k; render(); }, row);
+    });
+  });
+  if (keyword) {
+    var info = el('div', 'row between note', null, kwBox);
+    var profiles = matchingProfiles();
+    var s = el('span', '', null, info);
+    s.appendChild(document.createTextNode(tr('Filtered by ', 'Gefiltert nach ')));
+    el('strong', '', keyword, s);
+    s.appendChild(document.createTextNode(' (' + list.length + ' ' + (list.length === 1 ? 'story' : 'stories') + ' · ' + profiles.length + ' ' + tr('interview profiles', 'Interview-Profile') + ')'));
+    var acts = el('div', 'row', null, info);
+    link('', tr('Watch "' + keyword + '" in VISUALS →', '"' + keyword + '" in VISUALS ansehen →'), visualsHref(null, keyword), acts);
+    button('chip', tr('Clear keyword', 'Schlagwort löschen'), function () { keyword = ''; render(); }, acts);
+  }
+
+  // Aufmacher + Episode 1
+  var leadRow = el('section', 'lead-row', null, app);
+  var art = el('article', 'card lead', null, leadRow);
+  image(lead.image, lead.imageAlt, 'pic', art);
+  var body = el('div', 'body', null, art);
+  var txt = el('div', '', null, body);
+  var meta = el('div', 'meta', null, txt);
+  el('b', '', lead.kicker, meta);
+  meta.appendChild(document.createTextNode(' · ' + lead.readTime));
+  el('h2', '', lead.title, txt);
+  el('p', 'muted', lead.summary, txt);
+  var la = el('div', 'row', null, body);
+  button('btn primary', '📖 ' + tr('Read Story', 'Story lesen'), function () { openStory(lead); }, la);
+  storyActions(lead, la);
+
+  var ep = el('aside', 'card episode', null, leadRow);
+  var epHead = el('div', 'row between', null, ep);
+  el('span', 'eyebrow', '▶ Episode 1 · Video (56s)', epHead);
+  el('span', 'label', 'Clavier', epHead);
+  var frame = el('div', 'frame', null, ep);
+  // Die Videodatei fehlt auch auf der Original-Seite; hier wird das Titelbild gezeigt.
+  image('assets/stories/ep1-poster.jpg', 'Episode 1 · Where is the human?', '', frame);
+  el('h3', '', 'Where is the human?', ep);
+  el('p', 'note', '1982 synth bans meet 2026 AI music in under one minute.', ep);
+
+  // Weitere Stories
+  var feedSec = el('section', '', null, app);
+  var fh = el('div', 'row between', null, feedSec);
+  el('h2', '', tr('More Stories & Comparisons', 'Weitere Stories & Vergleiche'), fh);
+  el('span', 'label', rest.length + ' ' + tr('articles', 'Artikel'), fh);
+  var feed = el('div', 'feed', null, feedSec);
+  if (!list.length) {
+    var empty = el('div', 'card empty', tr('No stories match this filter.', 'Keine Stories für diesen Filter.'), feed);
+    button('btn small', tr('Reset filters', 'Filter zurücksetzen'), function () { section = 'All'; keyword = ''; render(); }, empty).style.marginLeft = '8px';
+  }
+  rest.forEach(function (story) {
+    var a = el('article', 'card story', null, feed);
+    var b = el('div', '', null, a);
+    var m = el('div', 'meta', null, b);
+    el('b', '', story.kicker, m);
+    m.appendChild(document.createTextNode(' · ' + story.readTime));
+    var h = el('h3', '', story.title, b);
+    h.addEventListener('click', function () { openStory(story); });
+    el('p', 'summary', story.summary, b);
+    var acts = el('div', 'row', null, b);
+    button('btn small', tr('Read story', 'Story lesen') + ' →', function () { openStory(story); }, acts);
+    storyActions(story, acts, true);
+    var thumb = button('thumb', null, function () { openStory(story); }, a);
+    thumb.setAttribute('aria-label', 'Open ' + story.title);
+    image(story.image, story.imageAlt, 'thumb', thumb);
+  });
+
+  // Bands, Videokünstler, Interviews
+  var prof = el('section', 'panel', null, app);
+  var ph = el('div', 'row between', null, prof);
+  var pht = el('div', '', null, ph);
+  el('div', 'eyebrow', tr('BANDS · VIDEO ARTISTS · INTERVIEWS ABOUT WORK', 'BANDS · VIDEOKÜNSTLER · INTERVIEWS ÜBER IHRE ARBEIT'), pht);
+  el('h2', '', keyword ? tr('Connected Interviews & Official Links for "' + keyword + '"', 'Passende Interviews & offizielle Links zu "' + keyword + '"')
+    : tr('Featured Bands, Directors & Behind-the-Scenes Interviews', 'Ausgewählte Bands, Regisseure & Making-Of-Interviews'), pht);
+  link('btn small', tr('EXPLORE ALL IN VISUALS →', 'ALLE IN VISUALS ANSEHEN →'), visualsHref(null, keyword), ph);
+  var grid = el('div', 'profiles', null, prof);
+  grid.style.marginTop = '12px';
+  matchingProfiles().forEach(function (p) {
+    var c = el('div', 'card profile', null, grid);
+    var top = el('div', 'row between', null, c);
+    var nm = el('div', '', null, top);
+    el('div', 'label', p.role, nm);
+    el('h3', '', p.name, nm);
+    link('btn small', 'Official ↗', p.officialUrl, top);
+    el('p', 'summary', p.summary, c);
+    var ls = el('div', 'links', null, c);
+    p.interviews.slice(0, 2).forEach(function (iv) {
+      var a = link('', null, iv.url, ls);
+      el('span', 'kind', '[' + iv.kind + ']', a);
+      el('span', '', iv.title, a);
+    });
+    var foot = el('div', 'row between', null, c);
+    var names = el('div', 'row', null, foot);
+    p.connectedNames.slice(0, 3).forEach(function (n) {
+      button('chip', n, function () { keyword = n; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, names);
+    });
+    if (p.relatedVideoIds.length) link('btn small', '▶ Watch', visualsHref(p.relatedVideoIds[0]), foot);
+  });
+  if (!grid.children.length) el('div', 'empty', tr('No interview profiles for this keyword.', 'Keine Interview-Profile zu diesem Schlagwort.'), grid);
+
+  // Damals & Heute
+  var tn = el('section', 'panel', null, app);
+  el('div', 'eyebrow', tr('Then & Now · Real Studio Machines', 'Damals & Heute · Echte Studio-Maschinen'), tn);
+  el('h2', '', tr('Same musical ideas, 40 years apart', 'Dieselben musikalischen Ideen, 40 Jahre später'), tn);
+  el('p', 'muted', tr('The hardware got smaller and cheaper. The human choice stayed the same.', 'Die Hardware wurde kleiner und günstiger. Die menschliche Entscheidung blieb dieselbe.'), tn);
+  var pairs = el('div', 'thennow', null, tn);
+  THEN_NOW.forEach(function (pair) {
+    var c = el('div', 'card pair', null, pairs);
+    var imgs = el('div', 'imgs', null, c);
+    [[pair.thenImg, pair.thenLabel, pair.thenYear], [pair.nowImg, pair.nowLabel, pair.nowYear]].forEach(function (x) {
+      var f = el('figure', '', null, imgs);
+      image(x[0], x[1], '', f);
+      var cap = el('figcaption', '', null, f);
+      el('strong', '', x[1], cap);
+      el('div', 'muted', x[2], cap);
+    });
+    el('p', 'note', pair.caption, c).style.marginTop = '8px';
+  });
+  el('p', 'note', 'Hardware photos via Wikimedia Commons (CC BY-SA / Public Domain).', tn).style.marginTop = '10px';
+
+  if (activeStory) renderReader();
+}
+
+// Story-Leser mit Vorlesen (Browser-Sprachausgabe)
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  speaking = false;
+}
+function readAloud() {
+  if (!('speechSynthesis' in window)) return;
+  if (speaking) { stopSpeech(); renderReader(); return; }
+  window.speechSynthesis.cancel();
+  var s = activeStory;
+  var u = new SpeechSynthesisUtterance([s.title, s.summary].concat(s.paragraphs).join('. '));
+  u.lang = NXT.lang() === 'de' ? 'de-DE' : 'en-US';
+  u.onend = u.onerror = function () { speaking = false; renderReader(); };
+  speaking = true;
+  window.speechSynthesis.speak(u);
+  renderReader();
+}
+function openStory(story) {
+  stopSpeech();
+  activeStory = story;
+  renderReader();
+  var d = document.getElementById('reader');
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  history.replaceState(null, '', '?story=' + encodeURIComponent(story.id));
+}
+function closeStory() {
+  stopSpeech();
+  activeStory = null;
+  var d = document.getElementById('reader');
+  if (d.open) d.close();
+  history.replaceState(null, '', location.pathname);
+}
+function renderReader() {
+  var d = document.getElementById('reader');
+  var s = activeStory;
+  if (!s) return;
+  d.replaceChildren();
+  var bar = el('div', 'bar', null, d);
+  el('div', 'meta', s.kicker + ' · ' + s.readTime, bar);
+  var acts = el('div', 'row', null, bar);
+  if ('speechSynthesis' in window) {
+    button('btn small' + (speaking ? ' on' : ''), speaking ? '■ ' + tr('Stop Audio', 'Stopp') : '🔊 ' + tr('Read Aloud', 'Vorlesen'), readAloud, acts);
+  }
+  button('btn small', '✕', closeStory, acts).setAttribute('aria-label', tr('Close story', 'Story schließen'));
+  image(s.image, s.imageAlt, 'hero', d);
+  var c = el('div', 'content', null, d);
+  el('h2', '', s.title, c).id = 'reader-title';
+  el('p', 'muted', s.summary, c);
+  s.paragraphs.forEach(function (p) { el('p', '', p, c); });
+  var box = el('div', 'box', null, c);
+  el('div', 'label', tr('Key takeaways', 'Wichtigste Punkte'), box);
+  var ol = el('ol', '', null, box);
+  s.keyTakeaways.forEach(function (k, i) {
+    var li = el('li', '', null, ol);
+    el('span', 'accent mono', '0' + (i + 1) + '.', li);
+    el('span', '', k, li);
+  });
+  if (s.relatedLinks && s.relatedLinks.length) {
+    var rb = el('div', 'box', null, c);
+    el('div', 'label', tr('Verified Official Videos, Making Of & Interviews', 'Geprüfte offizielle Videos, Making-Of & Interviews'), rb);
+    var ls = el('div', 'links', null, rb);
+    ls.style.marginTop = '8px';
+    s.relatedLinks.forEach(function (l) {
+      var a = link('', null, l.url, ls);
+      el('span', '', l.label + ' ↗', a);
+      el('span', 'kind', l.kind + ' · ' + l.outlet, a);
+    });
+  }
+  var foot = el('div', 'row between', null, c);
+  var fa = el('div', 'row', null, foot);
+  storyActions(s, fa);
+  if (s.externalLink) link('btn', s.externalLink.label + ' ↗', s.externalLink.url, fa);
+  button('btn', tr('Close', 'Schließen'), closeStory, foot);
+}
+
+document.getElementById('reader').addEventListener('close', function () { if (activeStory) closeStory(); });
+document.getElementById('reader').addEventListener('click', function (e) { if (e.target === this) closeStory(); });
+
+NXT.start('stories', render);
+
+// Direktlink: stories.html?story=inside-oxygene  oder  stories.html?q=Kraftwerk
+(function () {
+  var id = NXT.param('story');
+  var target = STORIES.filter(function (s) { return s.id === id; })[0];
+  if (target) openStory(target);
+  var q = NXT.param('q');
+  if (q) { keyword = q; render(); }
+})();
+</script>
+</body>
+</html>

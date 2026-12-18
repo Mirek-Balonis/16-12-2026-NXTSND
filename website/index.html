@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXTSND — Network for Music Technology</title>
+<meta name="description" content="NXTSND — Network for music technology. Stories, NXTDB open tool database, Studio, Workshops and Visuals.">
+<link rel="stylesheet" href="css/module.css">
+<style>
+/* Nur für diese Seite */
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 24px; }
+.hero h1 { margin: 0; }
+.modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.module { display: flex; flex-direction: column; gap: 8px; padding: 18px; text-decoration: none; }
+.module:hover { border-color: var(--accent); }
+.module h2 { font-size: 22px; margin: 0; }
+.module p { color: var(--muted); font-size: 14px; margin: 0; flex: 1; }
+.module .go { color: var(--accent); font-weight: 800; font-size: 13px; }
+@media (max-width: 900px) { .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .modules { grid-template-columns: minmax(0, 1fr); } .hero { padding: 18px; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="js/module.js"></script>
+<script>
+// WEBSITE-STARTSEITE – führt zu allen Modulen der Website.
+// Neues Modul hinzufügen: unten in MODULES einen Eintrag ergänzen (und in js/module.js in PAGES).
+var tr = NXT.tr, el = NXT.el, link = NXT.link;
+
+var MODULES = [
+  { href: 'stories.html', name: 'STORIES',
+    en: 'Next sound or end of music? Stories about music technology, read aloud, with links into Studio and Visuals.',
+    de: 'Nächster Sound oder Ende der Musik? Geschichten über Musiktechnologie, zum Vorlesen, mit Links ins Studio und zu Visuals.' },
+  { href: 'nextdb.html', name: 'NXTDB',
+    en: 'The open tool database: synthesizers, DAWs, effects, sound libraries and open hardware.',
+    de: 'Die offene Werkzeug-Datenbank: Synthesizer, DAWs, Effekte, Sound-Bibliotheken und offene Hardware.' },
+  { href: '../Studio.html', name: 'STUDIO',
+    en: 'Make music in the browser: Drum, Analog, Acoustic and the master clock.',
+    de: 'Musik im Browser machen: Drum, Analog, Acoustic und die Master-Clock.' },
+  { href: 'workshops.html', name: 'WORKSHOPS',
+    en: 'Tutorials and live events for Bitwig, Ableton, Maschine, modular hardware and open DSP.',
+    de: 'Tutorials und Live-Termine zu Bitwig, Ableton, Maschine, Modular-Hardware und Open-DSP.' },
+  { href: 'visuals.html', name: 'VISUALS',
+    en: 'Best of classic electronic cinema: music videos, making-ofs and interviews.',
+    de: 'Klassiker elektronischer Musikvideos: Videos, Making-Ofs und Interviews.' }
+];
+
+function render() {
+  var app = document.getElementById('app');
+  app.replaceChildren();
+
+  var hero = el('section', 'panel hero', null, app);
+  var t = el('div', '', null, hero);
+  el('h1', '', tr('Learn to make music', 'Musik machen lernen'), t);
+  el('div', 'eyebrow', 'NXTSND · ' + tr('Network for music technology.', 'Netzwerk für Musiktechnologie.'), t);
+  var acts = el('div', 'row', null, hero);
+  link('btn primary', 'STORIES', 'stories.html', acts);
+  link('btn', tr('Open studio', 'Studio öffnen'), '../Studio.html', acts);
+
+  var grid = el('section', 'modules', null, app);
+  MODULES.forEach(function (m) {
+    var a = link('card module', null, m.href, grid);
+    el('h2', '', m.name, a);
+    el('p', '', tr(m.en, m.de), a);
+    el('span', 'go', tr('Open', 'Öffnen') + ' →', a);
+  });
+}
+
+NXT.start('start', render);
+</script>
+</body>
+</html>

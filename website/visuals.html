@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXTSND · VISUALS</title>
+<link rel="stylesheet" href="css/module.css">
+<style>
+/* Nur für diese Seite */
+.deck { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: start; }
+.deck dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; font-size: 13px; }
+.deck dt { margin-bottom: 2px; }
+.deck dd { margin: 0; }
+.deck dd.gear { color: var(--accent-text); }
+.player { aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.dossier { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.dossier ol { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; font-size: 13px; }
+.dossier ol li { display: flex; gap: 8px; }
+.tag { display: inline-block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; }
+.tag.official { border-color: var(--accent); color: var(--accent-text); }
+.vlist { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.vitem { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.vitem:first-child { border-top: 0; }
+.vitem.sel { background: var(--accent-soft); }
+.vitem .open { all: unset; cursor: pointer; display: block; }
+.vitem .open:focus-visible { outline: 2px solid var(--accent); }
+.vitem .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 3px 0; }
+.vitem .gear { color: var(--accent-text); }
+.vitem .summary { font-size: 13px; color: var(--muted); }
+.num { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--muted); font-size: 12px; padding-top: 2px; }
+.acts { display: flex; gap: 6px; align-items: flex-start; }
+.dir { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.entry { padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--subtle); }
+@media (max-width: 900px) {
+  .deck, .dossier, .dir { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .deck dl { grid-template-columns: 1fr; }
+  .vitem { grid-template-columns: 26px 1fr; }
+  .vitem .acts { grid-column: 2; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="js/module.js"></script>
+<script src="data/keywords.js"></script>
+<script src="data/interviews.js"></script>
+<script src="data/visuals.js"></script>
+<script>
+// VISUALS – kuratierte YouTube-Playlist klassischer elektronischer Musikvideos.
+// Daten: data/visuals.js, data/interviews.js, data/keywords.js
+// Eigene Videos, Merkliste und eigene Playlist-Adresse bleiben im Browser gespeichert.
+var tr = NXT.tr, el = NXT.el, button = NXT.button, link = NXT.link;
+var CATALOG = window.NXT_VISUALS, INTERVIEWS = window.NXT_INTERVIEWS, KEYWORDS = window.NXT_KEYWORDS;
+var STORAGE_YT = 'nxtsnd_visuals_youtube_playlist_v1';   // gleiche Schlüssel wie im Original
+var STORAGE_CUSTOM = 'nxtsnd_custom_visuals_v1';
+var STORAGE_SAVED = 'nxtsnd_saved_visuals_v1';
+var COLLECTIONS = ['All', 'Core Icons', 'Making Of & Interviews', 'Clavier Book', 'Industrial & Avant', 'Synth & Fairlight', 'Modern AV & AI'];
+var ARTISTS = ['Aphex Twin', 'Björk', 'Kraftwerk', 'The Residents', 'Cabaret Voltaire', 'Yello'];
+var ROLES = ['All', 'Band / Artist', 'Video Artist / Director', 'Pioneer / Composer'];
+
+var custom = NXT.read(STORAGE_CUSTOM, []);
+var saved = NXT.read(STORAGE_SAVED, []);
+var playlistUrl = NXT.readText(STORAGE_YT);
+var collection = 'All', artist = null, savedOnly = false, query = '';
+var selectedId = CATALOG[0].id, deckMode = 'video', roleFilter = 'All';
+var showEmbed = false, showAdd = false, embedError = '';
+
+function allVideos() { return custom.concat(CATALOG); }
+
+// YouTube-Adresse in eine Einbettungs-Adresse umwandeln (wie im Original, datensparsam über youtube-nocookie.com)
+function embedUrl(raw) {
+  var s = (raw || '').trim();
+  if (!s) return null;
+  var list = s.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+  var vid = s.match(/[?&]v=([a-zA-Z0-9_-]{11})/) || s.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/) || s.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
+  var base = 'https://www.youtube-nocookie.com/embed/';
+  if (list && !vid) return base + 'videoseries?list=' + encodeURIComponent(list[1]);
+  if (vid && list) return base + encodeURIComponent(vid[1]) + '?list=' + encodeURIComponent(list[1]);
+  if (vid) return base + encodeURIComponent(vid[1]);
+  return null;
+}
+
+function visible() {
+  var q = query.trim().toLowerCase();
+  return allVideos().filter(function (v) {
+    if (collection !== 'All') {
+      if (collection === 'Clavier Book') { if (v.collection !== 'Clavier Book' && !v.fromBook) return false; }
+      else if (v.collection !== collection) return false;
+    }
+    if (artist && v.artist.toLowerCase().indexOf(artist.toLowerCase()) < 0) return false;
+    if (savedOnly && saved.indexOf(v.id) < 0) return false;
+    if (q) {
+      var hay = [v.artist, v.title, String(v.year), v.director, v.visualStyle, v.gearAndSound, v.fromBook || '', v.sourceChannel || '', v.summary,
+        v.makingOf ? v.makingOf.title : ''].concat(v.makingOf ? v.makingOf.notes : [],
+        (v.interviews || []).map(function (i) { return i.label + ' ' + i.outlet; })).join(' ').toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+
+function visibleDirectory() {
+  var q = (query.trim() || artist || '').toLowerCase();
+  return INTERVIEWS.filter(function (e) {
+    if (roleFilter !== 'All' && e.role !== roleFilter) return false;
+    if (!q) return true;
+    var hay = [e.name, e.role, e.focus, e.summary].concat(e.connectedNames,
+      e.interviews.map(function (i) { return i.title + ' ' + i.outlet + ' ' + (i.durationOrNote || ''); })).join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+
+function select(id) { selectedId = id; deckMode = 'video'; render(); }
+function resetFilters() { collection = 'All'; artist = null; savedOnly = false; query = ''; }
+function toggleSave(id) {
+  saved = saved.indexOf(id) >= 0 ? saved.filter(function (x) { return x !== id; }) : saved.concat(id);
+  NXT.write(STORAGE_SAVED, saved);
+  render();
+}
+function deleteCustom(id) {
+  custom = custom.filter(function (v) { return v.id !== id; });
+  saved = saved.filter(function (x) { return x !== id; });
+  NXT.write(STORAGE_CUSTOM, custom);
+  NXT.write(STORAGE_SAVED, saved);
+  render();
+}
+
+function addVideo(form) {
+  var f = function (n) { return (form.elements[n].value || '').trim(); };
+  var a = f('artist'), t = f('title');
+  if (!a || !t) return;
+  var year = parseInt(f('year'), 10);
+  var yt = f('url');
+  var v = {
+    id: 'vis-custom-' + Date.now(),
+    num: String(allVideos().length + 1).padStart(2, '0'),
+    artist: a, title: t, year: isFinite(year) ? year : 1984,
+    director: f('director') || 'Archive / Official Video',
+    visualStyle: 'User-curated classic electronic visual',
+    gearAndSound: 'Electronic / Audiovisual archive',
+    collection: f('collection'),
+    summary: f('summary') || 'Added to the NXTSND Visuals YouTube playlist.',
+    youtubeUrl: yt || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(a + ' ' + t + ' official music video'),
+    youtubeQuery: a + ' ' + t + ' official music video',
+    customEmbedUrl: yt || undefined,
+    isUserAdded: true
+  };
+  custom = [v].concat(custom);
+  NXT.write(STORAGE_CUSTOM, custom);
+  selectedId = v.id;
+  showAdd = false;
+  render();
+}
+
+function input(form, label, name, type, placeholder, cls) {
+  var l = el('label', cls || '', label, form);
+  var i = el('input', '', null, l);
+  i.name = name; i.type = type || 'text'; i.placeholder = placeholder || '';
+  return i;
+}
+
+function render() {
+  var app = document.getElementById('app');
+  var hadFocus = document.activeElement && document.activeElement.id === 'vis-search';
+  app.replaceChildren();
+  var vids = allVideos();
+  var list = visible();
+  var active = list.filter(function (v) { return v.id === selectedId; })[0] || list[0] || vids[0];
+  var idx = list.indexOf(active);
+
+  // Kopf
+  var head = el('section', 'panel', null, app);
+  var top = el('div', 'row between', null, head);
+  top.style.alignItems = 'flex-end';
+  var t = el('div', '', null, top);
+  t.style.maxWidth = '760px';
+  el('div', 'eyebrow', '🎬 NXTSND · ' + tr('YouTube Visuals Playlist', 'YouTube Visuals-Playlist'), t);
+  el('h1', '', tr('VISUALS — Best of Classic Electronic Cinema', 'VISUALS — Klassiker elektronischer Musikvideos'), t);
+  el('p', '', tr('Landmark electronic music videos and visual art: Aphex Twin, Björk, Kraftwerk, The Residents, Cabaret Voltaire, Yello, and pioneers featured in the Clavier book.',
+    'Meilensteine elektronischer Musikvideos und Videokunst: Aphex Twin, Björk, Kraftwerk, The Residents, Cabaret Voltaire, Yello und Pioniere aus dem Clavier-Buch.'), t);
+  el('div', 'label', vids.length + ' ' + tr('Films & Videos', 'Filme & Videos') + ' · 1963 – 2019 · Chris Cunningham / Michel Gondry / Dieter Meier / Rebecca Allen', t);
+  var ta = el('div', 'row', null, top);
+  button('btn' + (showEmbed ? ' on' : ''), '🔗 ' + (playlistUrl ? tr('Change YT Playlist', 'YT-Playlist ändern') : tr('Embed YT Playlist', 'YT-Playlist einbetten')),
+    function () { showEmbed = !showEmbed; embedError = ''; render(); }, ta);
+  button('btn' + (showAdd ? ' on' : ''), showAdd ? '✕ ' + tr('Close', 'Schließen') : '+ ' + tr('Add Video', 'Video hinzufügen'), function () { showAdd = !showAdd; render(); }, ta);
+  link('btn primary', '▶ ' + tr('Open YouTube Mix', 'YouTube-Mix öffnen') + ' ↗', active ? active.youtubeUrl : 'https://www.youtube.com/watch?v=5ZT3gTu4Sjw', ta);
+
+  if (showEmbed) {
+    var ef = el('form', 'form', null, head);
+    var l = input(ef, tr('Paste your YouTube Classic Electronic playlist or video URL to watch directly inside the NXTSND screening deck:', 'YouTube-Playlist- oder Video-Link einfügen, um ihn direkt im NXTSND-Player zu sehen:'),
+      'yt', 'url', 'https://www.youtube.com/playlist?list=... or https://www.youtube.com/watch?v=...', 'wide');
+    l.value = playlistUrl;
+    var er = el('div', 'row wide', null, ef);
+    var sb = el('button', 'btn primary', 'Load Player', er);
+    sb.type = 'submit';
+    if (playlistUrl) button('btn', 'Clear', function () { playlistUrl = ''; NXT.writeText(STORAGE_YT, ''); render(); }, er);
+    if (embedError) el('span', 'note', embedError, er);
+    ef.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = l.value.trim();
+      if (!embedUrl(v)) { embedError = 'Paste a youtube.com/playlist?list=... or youtube.com/watch?v=... URL.'; render(); return; }
+      embedError = ''; playlistUrl = v; NXT.writeText(STORAGE_YT, v); showEmbed = false; render();
+    });
+  }
+  if (showAdd) {
+    var af = el('form', 'form', null, head);
+    input(af, 'Artist', 'artist', 'text', 'e.g. Autechre, Boards of Canada').required = true;
+    input(af, 'Track / Film Title', 'title', 'text', 'e.g. Gantz Graf').required = true;
+    input(af, 'Year', 'year', 'number').value = '1984';
+    var cl = el('label', '', 'Collection', af);
+    var cs = el('select', '', null, cl);
+    cs.name = 'collection';
+    COLLECTIONS.slice(1).forEach(function (c) { el('option', '', c, cs).value = c; });
+    input(af, 'Director', 'director', 'text', 'e.g. Alex Rutterford');
+    input(af, 'YouTube URL (optional — embeds directly in player)', 'url', 'url', 'https://www.youtube.com/watch?v=...');
+    input(af, 'Visual Note', 'summary', 'text', 'Why it matters visually...', 'wide');
+    var ab = el('button', 'btn primary', 'Add', af);
+    ab.type = 'submit';
+    af.addEventListener('submit', function (e) { e.preventDefault(); addVideo(af); });
+  }
+
+  // Player-Bereich
+  if (active) {
+    var deckSec = el('section', 'panel', null, app);
+    var deck = el('div', 'deck', null, deckSec);
+    var info = el('div', '', null, deck);
+    var m = el('div', 'row label', null, info);
+    el('span', 'accent', 'NOW SELECTED · #' + active.num, m);
+    el('span', '', '· ' + active.year + ' · ' + active.collection, m);
+    if (active.fromBook) el('span', '', '· ' + active.fromBook, m);
+    if (active.sourceChannel) el('span', 'tag' + (active.isOfficialChannel ? ' official' : ''), active.sourceChannel, m);
+    el('h2', '', active.artist + ' — ' + active.title, info).style.fontSize = '24px';
+    el('p', 'muted', active.summary, info);
+    var dl = el('dl', '', null, info);
+    [['Director / Visuals', active.director, ''], ['Visual Language', active.visualStyle, ''], ['Instruments & Sound', active.gearAndSound, 'gear']].forEach(function (x) {
+      var d = el('div', '', null, dl);
+      el('dt', 'label', x[0], d);
+      el('dd', x[2], x[1], d);
+    });
+    var acts = el('div', 'row', null, info);
+    link('btn primary', '▶ ' + (active.isOfficialChannel ? 'Official Video (YT)' : 'Watch on YouTube') + ' ↗', active.youtubeUrl, acts);
+    if (active.makingOf) button('btn' + (deckMode === 'makingOf' ? ' on' : ''), deckMode === 'makingOf' ? 'Back to Official Video' : '🎬 Play Making Of Here',
+      function () { deckMode = deckMode === 'makingOf' ? 'video' : 'makingOf'; render(); }, acts);
+    if (active.relatedStoryId) link('btn', '📖 Read Story Dossier', 'stories.html?story=' + encodeURIComponent(active.relatedStoryId), acts);
+    if (active.studioPreset) link('btn', '🎛 Play Sound in Studio', '../Studio.html', acts);
+    var nav = el('div', 'row', null, acts);
+    button('btn small', '‹ Prev', function () { if (list.length) select(list[idx <= 0 ? list.length - 1 : idx - 1].id); }, nav).setAttribute('aria-label', 'Previous visual in playlist');
+    el('span', 'label', (idx >= 0 ? idx + 1 : 1) + ' / ' + (list.length || 1), nav);
+    button('btn small', 'Next ›', function () { if (list.length) select(list[idx >= list.length - 1 ? 0 : idx + 1].id); }, nav).setAttribute('aria-label', 'Next visual in playlist');
+
+    var src = null;
+    if (deckMode === 'makingOf' && active.makingOf) src = embedUrl(active.makingOf.youtubeUrl);
+    else if (active.customEmbedUrl) src = embedUrl(active.customEmbedUrl);
+    else if (playlistUrl) src = embedUrl(playlistUrl);
+    else src = embedUrl(active.youtubeUrl);
+    var pl = el('div', 'player', null, deck);
+    if (src) {
+      var f = el('iframe', '', null, pl);
+      f.title = 'YouTube Player — ' + active.artist + ' ' + active.title;
+      f.src = src;
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.loading = 'lazy';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+    } else {
+      var card = el('div', 'empty', null, pl);
+      el('h3', '', active.artist, card);
+      el('p', '', active.title + ' · Directed by ' + active.director, card);
+      link('btn primary', tr('Launch on YouTube', 'Auf YouTube öffnen') + ' ↗', active.youtubeUrl, card);
+    }
+
+    if (active.makingOf || (active.interviews && active.interviews.length)) {
+      var dos = el('div', 'dossier', null, deckSec);
+      if (active.makingOf) {
+        var mo = el('div', 'card panel', null, dos);
+        el('div', 'eyebrow', '🎬 SPECIAL INFO & MAKING OF · ' + active.makingOf.title, mo);
+        var mr = el('div', 'row', null, mo);
+        mr.style.marginTop = '8px';
+        link('btn small', 'Making Of (YT) ↗', active.makingOf.youtubeUrl, mr);
+        if (active.makingOf.altYoutubeUrl) link('btn small', (active.makingOf.altLabel || 'Archive Clip (YT)') + ' ↗', active.makingOf.altYoutubeUrl, mr);
+        var ol = el('ol', '', null, mo);
+        active.makingOf.notes.forEach(function (n, i) {
+          var li = el('li', '', null, ol);
+          el('span', 'accent mono', '0' + (i + 1) + '.', li);
+          el('span', '', n, li);
+        });
+      }
+      if (active.interviews && active.interviews.length) {
+        var iv = el('div', 'card panel', null, dos);
+        el('div', 'eyebrow', '🎙 INTERVIEWS & OFFICIAL LINKS', iv);
+        var ls = el('div', 'links', null, iv);
+        ls.style.marginTop = '8px';
+        active.interviews.forEach(function (x) {
+          var a = link('', null, x.url, ls);
+          el('span', 'kind', '[' + x.kind + ']', a);
+          el('span', '', x.label + ' · ' + x.outlet + ' ↗', a);
+        });
+      }
+    }
+  }
+
+  // Filter
+  var fsec = el('section', '', null, app);
+  var tabs = el('div', 'row', null, fsec);
+  tabs.setAttribute('role', 'tablist');
+  COLLECTIONS.forEach(function (c) {
+    var b = button('btn' + (collection === c ? ' on' : ''), c === 'All' ? tr('All Visuals', 'Alle Visuals') + ' (' + vids.length + ')' : c,
+      function () { collection = c; artist = null; render(); }, tabs);
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', collection === c);
+  });
+  var row = el('div', 'row between', null, fsec);
+  row.style.margin = '10px 0';
+  var quick = el('div', 'row', null, row);
+  ARTISTS.forEach(function (a) {
+    button('chip' + (artist === a ? ' on' : ''), a, function () { artist = artist === a ? null : a; render(); }, quick);
+  });
+  button('chip' + (savedOnly ? ' on' : ''), '🔖 ' + tr('Queue', 'Merkliste') + ' (' + saved.length + ')', function () { savedOnly = !savedOnly; render(); }, quick);
+  var s = el('input', 'search', null, row);
+  s.type = 'search';
+  s.id = 'vis-search';
+  s.value = query;
+  s.placeholder = tr('Search band, video artist, Synclavier, Fairlight, AI...', 'Nach Band, Videokünstler, Synclavier, Fairlight, KI suchen...');
+  s.setAttribute('aria-label', tr('Search', 'Suchen'));
+  s.addEventListener('input', function () { query = s.value; render(); });
+  if (hadFocus) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+  var kw = el('div', 'panel keywords', null, fsec);
+  kw.style.padding = '12px';
+  KEYWORDS.forEach(function (g) {
+    var r = el('div', 'group', null, kw);
+    el('span', 'label', g.label, r);
+    g.keywords.forEach(function (k) {
+      var on = query.trim().toLowerCase() === k.toLowerCase();
+      button('chip' + (on ? ' on' : ''), k, function () { artist = null; query = on ? '' : k; render(); }, r);
+    });
+  });
+
+  // Playlist
+  var vl = el('section', 'vlist', null, app);
+  if (!list.length) {
+    var e = el('div', 'empty', tr('No videos match this filter.', 'Keine Videos für diesen Filter.'), vl);
+    el('br', '', null, e);
+    button('btn small', tr('Show all visuals', 'Alle Visuals zeigen'), function () { resetFilters(); render(); }, e).style.marginTop = '10px';
+  }
+  list.forEach(function (v) {
+    var isSel = active && active.id === v.id;
+    var a = el('article', 'vitem' + (isSel ? ' sel' : ''), null, vl);
+    el('span', 'num', v.num, a);
+    var open = button('open', null, function () { select(v.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }, a);
+    var h = el('h3', '', v.artist + ' — ' + v.title + ' ', open);
+    el('span', 'muted', String(v.year), h).style.fontWeight = '500';
+    var m = el('div', 'meta', null, open);
+    el('span', '', 'Dir. ' + v.director, m);
+    if (v.sourceChannel) el('span', 'tag' + (v.isOfficialChannel ? ' official' : ''), v.sourceChannel, m);
+    if (v.makingOf) el('strong', '', '+ Making Of', m);
+    el('span', 'gear', '· ' + v.gearAndSound, m);
+    if (v.fromBook) el('span', '', '· ' + v.fromBook, m);
+    el('div', 'summary', v.visualStyle + ' — ' + v.summary, open);
+    var acts = el('div', 'acts', null, a);
+    link('btn small' + (isSel ? ' primary' : ''), '▶ Watch YT', v.youtubeUrl, acts);
+    if (v.studioPreset) link('btn small', '🎛 Studio', '../Studio.html', acts).title = 'Open Studio';
+    var isSaved = saved.indexOf(v.id) >= 0;
+    var sv = button('btn small' + (isSaved ? ' on' : ''), isSaved ? '★' : '☆', function () { toggleSave(v.id); }, acts);
+    sv.setAttribute('aria-label', isSaved ? 'Remove from queue' : 'Save to queue');
+    sv.title = isSaved ? 'In your queue' : 'Add to queue';
+    if (v.isUserAdded) button('btn small', '🗑', function () { deleteCustom(v.id); }, acts).setAttribute('aria-label', 'Delete custom video');
+  });
+
+  // Verzeichnis: Bands, Videokünstler, Interviews
+  var dsec = el('section', 'panel', null, app);
+  dsec.style.marginTop = '28px';
+  el('div', 'eyebrow', '🎙 ' + tr('CONNECTED ARCHIVE · INTERVIEWS ABOUT WORK', 'VERNETZTES ARCHIV · INTERVIEWS ÜBER IHRE ARBEIT'), dsec);
+  el('h2', '', tr('Music Bands, Video Artists & Creative Process Interviews', 'Bands, Videokünstler & Interviews über ihre Arbeit'), dsec);
+  el('p', 'muted', tr('Follow direct links between bands, video directors, official channels, making-of films, and verified interviews discussing their instruments, editing, and visual craft.',
+    'Direkte Verbindungen zwischen Bands, Regisseuren, offiziellen Kanälen, Making-Of-Filmen und geprüften Interviews über Sound, Schnitt und visuelle Arbeit.'), dsec);
+  var roles = el('div', 'row', null, dsec);
+  ROLES.forEach(function (r) {
+    button('chip' + (roleFilter === r ? ' on' : ''), r === 'All' ? 'All (' + INTERVIEWS.length + ')' : r, function () { roleFilter = r; render(); }, roles);
+  });
+  var dir = el('div', 'dir', null, dsec);
+  var entries = visibleDirectory();
+  if (!entries.length) el('div', 'empty', tr('No matching profiles.', 'Keine passenden Profile.'), dir);
+  entries.forEach(function (en) {
+    var c = el('div', 'card entry', null, dir);
+    var top = el('div', 'row between', null, c);
+    var nm = el('div', '', null, top);
+    el('div', 'label', en.role + ' · ' + en.era, nm);
+    el('h3', '', en.name, nm);
+    link('btn small', en.officialLabel + ' ↗', en.officialUrl, top);
+    el('div', 'gear accent', en.focus, c).style.fontSize = '12px';
+    el('p', 'muted', en.summary, c).style.fontSize = '13px';
+    var lk = el('div', 'row', null, c);
+    el('span', 'label', 'Linked:', lk);
+    en.connectedNames.forEach(function (n) {
+      button('chip', n, function () { artist = null; collection = 'All'; query = n; render(); }, lk);
+    });
+    var ls = el('div', 'links', null, c);
+    en.interviews.forEach(function (x) {
+      var a = link('', null, x.url, ls);
+      el('span', 'kind', '[' + x.kind + ']', a);
+      el('span', '', x.title + ' — ' + x.outlet + (x.durationOrNote ? ' · ' + x.durationOrNote : '') + ' ↗', a);
+    });
+    var fa = el('div', 'row', null, c);
+    if (en.relatedVideoIds.length) button('btn small', '▶ Load Video in Deck', function () { resetFilters(); select(en.relatedVideoIds[0]); window.scrollTo({ top: 0, behavior: 'smooth' }); }, fa);
+    if (en.relatedStoryIds.length) link('btn small', '📖 Open Story', 'stories.html?story=' + encodeURIComponent(en.relatedStoryIds[0]), fa);
+  });
+}
+
+// Direktlink: visuals.html?video=vis-aphex-windowlicker  oder  visuals.html?q=Kraftwerk
+(function () {
+  var v = NXT.param('video'), q = NXT.param('q');
+  if (v && allVideos().some(function (x) { return x.id === v; })) selectedId = v;
+  else if (q) query = q;
+})();
+NXT.start('visuals', render);
+</script>
+</body>
+</html>

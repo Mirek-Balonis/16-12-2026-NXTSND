@@ -1,0 +1,47 @@
+# Website-Portierung: Stories, Workshops, Visuals
+
+Stand 18.12.2026 · [Claude – KI-Partner] · Auftrag: Issue #23 (Mirek: „Bitte stories, workshops, visuals importieren“).
+Mirek hat entschieden: **My Stack, Workplan, Umfrage (Survey) und Diskussion werden nicht importiert.**
+
+## Quelle
+
+- Live-Seite https://nxtsnd.page.gd/ (am 18.12.2026 im Browser geöffnet und mit Bildschirmfotos verglichen).
+- Quellcode `archiv/src.zip` (React). Alle 227 geprüften Texte und Links (Titel, Zusammenfassungen, Absätze, YouTube-Links) aus den Datendateien stehen genau so auch im Programm der Live-Seite. Die Daten sind also aktuell.
+- Umgesetzt als einfache HTML-Seiten ohne Framework, wie `nextdb.html`.
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Website-Startseite mit Links zu allen Modulen (START oben in der Navigation und das Logo führen hierher) |
+| `stories.html` | 11 Stories, Themen-Reiter, Schlagworte, Story-Leser mit Vorlesen, Interviews, Damals & Heute |
+| `workshops.html` | 14 Tutorials und Termine, Filter, Suche, Merkliste, eigene Einträge |
+| `visuals.html` | 35 Videos, YouTube-Player, Making-Of, Interviews, Filter, Merkliste, eigene Videos, eigene Playlist |
+| `data/*.js` | Alle Inhalte. Neue Einträge hier nach dem gleichen Muster ergänzen. |
+| `css/module.css` | Gemeinsame Gestaltung (Farben aus dem Original-Theme „Blocks“ dunkel und „Paper“ hell) |
+| `js/module.js` | Gemeinsame Kopfzeile, Navigation, Sprache EN/DE, Hell/Dunkel |
+| `assets/stories/` | Bilder der Stories |
+
+Direktlinks zwischen den Modulen: `stories.html?story=inside-oxygene`, `visuals.html?video=vis-jarre-oxygene`, `visuals.html?q=Kraftwerk`.
+
+## Browser-Speicherung
+
+Gleiche Schlüssel wie im Original: `nxtsnd_lang_v1`, `nxtsnd_theme_v3`, `nxtsnd_saved_workshops_v1`, `nxtsnd_custom_workshops_v1`, `nxtsnd_saved_visuals_v1`, `nxtsnd_custom_visuals_v1`, `nxtsnd_visuals_youtube_playlist_v1`.
+Browser-Daten gehören immer zu einer Adresse. Merklisten und eigene Einträge von nxtsnd.page.gd erscheinen deshalb **nicht automatisch** auf github.io. Es gibt keine Export-Funktion im Original; bei Bedarf müssen die Einträge neu angelegt werden.
+
+## Offene Abweichungen vom Original
+
+1. **Hardware-Fotos fehlen** (12 Bilder: Akai MPC60, Fairlight CMI, Moog, VCS3, Oberheim DMX, DX7, MPC Live, TR-808, TR-8, Minimoog, Subsequent 37, Home-Studio). Im Original steht nur „via Wikimedia Commons (CC BY-SA / Public Domain)“, ohne Fotograf und Lizenz pro Bild. Nach Issue #23 werden ungeklärte lizenzpflichtige Dateien nicht veröffentlicht. Statt der Bilder steht eine Fläche mit Bildbeschreibung. Sobald Herkunft und Urheber geklärt sind, die Bilder mit diesen Namen in `assets/stories/` ablegen, dann erscheinen sie automatisch: `akai-mpc60.jpg`, `fairlight-cmi.jpg`, `new-home-studio-1.jpg`, `moog-modular-3p.jpg`, `ems-vcs3.jpg`, `oberheim-dmx-large.jpg`, `old-dx7-2.jpg`, `new-mpc-live-1.jpg`, `roland-tr-808.jpg`, `new-tr8-2.jpg`, `minimoog-model-d.jpg`, `new-moog-subsequent-4.jpg`.
+   Übernommen wurden nur die zwei KI-Bilder aus `archiv/src.zip` (verkleinert) und das Titelbild von Episode 1.
+2. **Episode-1-Video:** Die Videodatei fehlt auch auf der Live-Seite (der Server liefert statt des Videos eine HTML-Seite). Gezeigt wird das Titelbild.
+3. **Studio-Knöpfe** („Load Moroder Pulse in Studio“ usw.) öffnen `../Studio.html`. Die Klang-Voreinstellungen des alten React-Studios gibt es dort nicht.
+4. **Riemann-Synth in der Story** „The Ghost on the Critical Line“ ist nicht übernommen (eigene Klangmaschine im alten Studio).
+5. **Workplan-Knöpfe** („+ Workplan“, „Plan“) sind entfernt, weil Workplan nicht importiert wird.
+6. **Rechte-Debatte mit Umfrage und Diskussion** unter den Stories ist entfernt (Mireks Entscheidung).
+7. Schriften: Statt Google Fonts werden Systemschriften genutzt (keine Verbindung zu Google, weniger Ladezeit).
+8. Die Kopfzeile verlinkt nur die vorhandenen Module (Start, Stories, NXTDB, Studio, Workshops, Visuals). Im Original ist die Startseite gleich die Stories-Seite; hier gibt es eine eigene kleine Startseite. `nextdb.html` hat noch seine eigene Gestaltung und Kopfzeile.
+
+## Geprüft (18.12.2026, automatisch im Browser, 1400 px und 390 px)
+
+Seiten laden ohne Programmfehler, keine seitliche Verschiebung auf dem Handy, Filter und Suche, EN/DE, Story-Leser öffnen und schließen, Direktlinks, Merkliste und eigene Einträge bleiben nach Neuladen erhalten, Vor/Zurück im Visuals-Player, Making-Of-Umschaltung.
+Nicht geprüft: YouTube-Wiedergabe (im Testsystem gesperrt) und Vorlesen mit Ton. Das bitte im echten Browser testen.
