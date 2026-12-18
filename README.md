@@ -487,6 +487,50 @@ Status: Acoustic.html V0.1 auf GitHub gespeichert. Enthält synthetischen Demo-K
 - **Oktaven:** Keyboard −1 / 0 / +1 (C2 bis C6) direkt über den Tasten, Pattern-Oktave OCT im Bereich PATTERN. Dafür 30 zusätzliche tiefe Aufnahmen, die erst bei Oktave −1 geladen werden.
 - **Knackser bei der Harfe** (Mirek, Handy über Bluetooth): In den Harfenaufnahmen kein hörbarer Fehler gefunden; die Harfe hielt aber viele Töne lange und rechnete rund 50 % mehr als das Piano. Entlastung: kürzerer Nachklang, höchstens 20 Töne gleichzeitig, größere Audiopuffer auf Handys, mehr Vorausplanung, weiches Ausblenden bei STOP, Limiter für Spitzen. **Wirkung auf dem Handy noch nicht bestätigt.**
 
+## 14. NXTSND-Website – modulare Portierung (Vorbereitung, 18.12.2026)
+
+Auftrag: [Issue #20](https://github.com/Mirek-Balonis/16-12-2026-NXTSND/issues/20). Vorlage ist https://nxtsnd.page.gd/. Die Website wird separat unter website/ vorbereitet; bestehendes Studio, Instrumente, Themes, library/, buch/, archiv/ und Root-index.html bleiben unverändert.
+
+### Zielstruktur (mit Mirek besprochen)
+
+```text
+website/
+  index.html
+  nextdb.html
+  converter.html
+  stories.html
+  workshops.html
+  visuals.html
+  mystack.html
+  workplan.html
+  survey.html
+  discussion.html
+  assets/
+  css/
+  js/
+  data/
+```
+
+Jeder Hauptbereich ist direkt aufrufbar und unabhängig austauschbar. NXT CONVERTER ist ein eigenständiges Modul. Gemeinsame Navigation, Gestaltung und Ressourcen; relative Links, keine neue Framework-Abhängigkeit ohne Absprache. Originalfunktionen, Inhalte, 74 NXTDB-Tools und EN/DE erhalten. Dateinamen und genaue Datenaufteilung anhand des Originals verifizieren. Instrumentenraster und Transportregeln gelten für Instrumente, nicht pauschal für redaktionelle Seiten.
+
+### Bewertung nach Abschnitt 9
+
+1. Machbarkeit: statische HTML/CSS/JS-Seiten sind für GitHub Pages geeignet; serverseitige Funktionen und externe APIs zuerst inventarisieren.
+2. Aufwand: Original übernehmen, anschließend jeweils einen Bereich modularisieren und testen.
+3. Browserlast: nur benötigte Ressourcen laden, gemeinsame Dateien wiederverwenden, keine unnötigen Bibliotheken.
+4. Verständlichkeit: lesbare HTML-Dateien, klare Namen, ein Hauptbereich pro Datei.
+5. Selbstständigkeit: jedes Modul direkt testen und separat bearbeiten; gemeinsame Schnittstellen dokumentieren.
+
+### Ablauf und Freigabe
+
+- Vollständiges Original-Backup (Quellprojekt oder InfinityFree-Webroot inklusive versteckter Konfiguration, soweit relevant; keine Zugangsdaten veröffentlichen). Bestand, Links, Daten, Rechte und Abhängigkeiten erfassen.
+- Browserdaten (Theme, Sprache, Workplan, My Stack, Umfrage, Diskussion, Studio-Projekte) prüfen; origin-gebundene Daten vor Umzug exportieren und Import testen. Keine Daten löschen.
+- Original in website/ übernehmen, zuerst Navigation und nextdb.html sowie converter.html modularisieren; weitere Bereiche einzeln. Keine leeren Ersatzseiten als fertigen Import ausgeben.
+- GitHub Pages Test unter /website/; Desktop/Handy, Navigation, Funktionen, Daten, EN/DE und Lizenzangaben vergleichen. Helga koordiniert und prüft, Claude QA, Mirek gibt frei. Keine gleichzeitigen Änderungen an derselben Datei.
+- Studio nur über Link anbinden; Master-Clock und Audio unverändert. Alte Adresse bleibt aktiv; Umleitung oder Domainwechsel erst nach Mireks Freigabe.
+
+Status: Planung vorbereitet, Originaldateien noch nicht verfügbar bzw. geprüft. Kein Import, keine Veröffentlichung und keine Änderung an Programmdateien.
+
 ## Projektteam
 
 - Mirek Balonis – Projektinhaber, kreative Leitung und Musikproduktion.
