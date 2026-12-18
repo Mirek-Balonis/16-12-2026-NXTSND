@@ -8,6 +8,7 @@
 
   // Seiten in der Navigation. Neue Module hier eintragen.
   var PAGES = [
+    { id: 'start', href: '../index.html', label: 'START' },
     { id: 'stories', href: 'stories.html', label: 'STORIES' },
     { id: 'nextdb', href: 'nextdb.html', label: 'NXTDB' },
     { id: 'studio', href: '../Studio.html', label: 'STUDIO' },
