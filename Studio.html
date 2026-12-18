@@ -1027,7 +1027,8 @@
     function shortTag(file) {
       if (!file) return "";
       const base = file.replace(".html", "").toUpperCase();
-      return base === "ACOUSTIC" ? "AC" : base.charAt(0);
+      // Kürzel: erster Buchstabe; ACOUSTIC = AC, SYNTH = SY (S ist schon Solo)
+      return { ACOUSTIC: "AC", SYNTH: "SY" }[base] || base.charAt(0);
     }
     function instrumentLabel(file, i) {
       if (!file) return "CH " + (i + 1);
@@ -1220,7 +1221,7 @@
     }
     async function refresh() {
       try {
-        files = ["Drum.html", "Analog.html", "Acoustic.html"];
+        files = ["Drum.html", "Analog.html", "Acoustic.html", "Synth.html", "Riffer.html"];
         channels.forEach((c) => {
           let old = c.sel.value;
           c.sel.replaceChildren(

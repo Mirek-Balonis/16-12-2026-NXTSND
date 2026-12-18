@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="de">
+<script>
+  // Im Studio bekommt das Instrument seinen Mixer-Kanal als AudioContext (wie DRUM, ANALOG, ACOUSTIC).
+  if (parent !== window && typeof parent.instrumentContext === "function") {
+    const ch = Number(new URLSearchParams(location.search).get("channel"));
+    window.AudioContext = window.webkitAudioContext = function () {
+      return parent.instrumentContext(ch);
+    };
+  }
+</script>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NXT SYNTH</title>
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #111; color: #e8dfc7; font: 12px Arial, Helvetica, sans-serif; }
+    /* Allein geöffnet: Holzrahmen wie ANALOG. Im Studio (eingebettet) kein eigener Rahmen. */
+    html.solo body:not(.minimal) { padding: 14px;
+      background: repeating-linear-gradient(90deg, #6d3f1d 0 3px, #8a5428 3px 7px, #5e3517 7px 9px, #93602f 9px 14px); }
+    main { background: #161513; padding: 4px; }
+    html.solo body:not(.minimal) main { padding: 16px; box-shadow: inset 0 0 0 1px #000, 0 6px 20px #000a; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    h1 { margin: 0; font: 700 26px Arial, sans-serif; letter-spacing: 5px; color: #e8dfc7; }
+    h1 small { font-size: 18px; color: #aaa; letter-spacing: 2px; }
+    header p { margin: 2px 0 0; font-size: 11px; letter-spacing: 1px; color: #aaa; }
+    .screen { min-width: 140px; height: 40px; padding: 0 12px; display: flex; align-items: center; background: #0a0c09;
+      border: 2px solid #3a3a36; color: #ffa52d; font: 14px monospace; letter-spacing: 1px; }
+    section { margin-top: 10px; padding: 10px; border: 1px solid #3a3833; background: #1b1a18; }
+    section > h3 { margin: 0 0 8px; font: 700 11px Arial, sans-serif; letter-spacing: 3px; color: #ffa52d; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
+    .row label { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; letter-spacing: 1px; color: #ffa52d; }
+    button, select, input { height: 30px; padding: 0 8px; border: 1px solid #55524b; border-radius: 3px; background: #2c2b28;
+      color: #e8dfc7; font: 11px Arial, sans-serif; }
+    input[type="number"] { width: 64px; }
+    button { cursor: pointer; }
+    button.on { background: #ffa52d; color: #111; border-color: #ffa52d; }
+    button:disabled, select:disabled { opacity: .45; cursor: default; }
+    .hint { font-size: 10px; color: #999; letter-spacing: .5px; }
+    /* Raster: 17 gleich breite Spalten, 30 px Zeilen, 2 px Abstand (README Abschnitt 6) */
+    #steps, #grid, .lane { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 2px; }
+    #steps { margin-bottom: 2px; }
+    #steps span { text-align: center; font-size: 11px; color: #bbb; }
+    #grid { grid-auto-rows: 30px; }
+    #grid button, .lane > * { height: 30px; min-width: 0; padding: 0; border: 1px solid #2a2a2a; border-radius: 4px;
+      background: linear-gradient(#9a9a96, #6d6d69); }
+    #grid .rowname, .lane .rowname { background: linear-gradient(#5a5955, #3c3b38); color: #e8dfc7; font: 11px monospace;
+      display: flex; align-items: center; justify-content: center; }
+    /* Aktive Zelle = Klasse "active" wie in ANALOG, damit die Studio-Designs sie erkennen */
+    html body #grid button[data-c].active { background: linear-gradient(#ffc061, #f08a12); box-shadow: 0 0 6px #ff9d2a88; }
+    html body #grid button[data-c].tail { background: #a8701f; border-color: #d9a35c; }
+    html body #grid button[data-c].off { opacity: .25; }
+    #grid button.playhead, .lane .playhead { outline: 2px solid #fff; outline-offset: -2px; }
+    #grid .beat { filter: brightness(1.12); }
+    .transport { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .transport .expand { margin-left: auto; }
+    body.minimal header, body.minimal section, body.minimal footer { display: none; }
+    body.minimal .transport > :not(#play):not(#stop):not(.expand) { display: none; }
+    footer { margin-top: 10px; font-size: 11px; color: #888; }
+    /* Silberne Drehregler (Drehregler-Standard, README Abschnitt 6) */
+    .knobs { display: grid; grid-template-columns: repeat(auto-fit, 56px); gap: 4px; }
+    .control { display: grid; grid-template-rows: 26px 36px 16px; justify-items: center; align-items: center; }
+    .control > span:first-child { font-size: 10px; color: #ccc; text-align: center; }
+    .control .value { font: 10px monospace; color: #ffa52d; }
+    .dial { width: 36px; height: 36px; padding: 3px; border-radius: 50%; cursor: ns-resize; touch-action: none;
+      background: repeating-conic-gradient(#aaa 0deg 1deg, transparent 1deg 30deg); }
+    .dial .cap { width: 30px; height: 30px; border-radius: 50%; position: relative;
+      background: conic-gradient(#777, #ddd, #555, #bbb, #777); border: 3px solid #292929; box-shadow: 0 3px 5px #000; }
+    .dial .cap:before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 8px; background: #fff; }
+    .dial:focus { outline: 1px solid #ffa52d; }
+    /* Keyboard */
+    .keyboard { display: flex; position: relative; height: 70px; margin-top: 6px; touch-action: none; user-select: none; }
+    .keyboard button { flex: 1; min-width: 0; height: 100%; padding: 0 0 4px; position: relative; display: flex;
+      align-items: flex-end; justify-content: center; background: #e2ded5; color: #222; border: 1px solid #333;
+      border-radius: 0 0 3px 3px; font-size: 9px; }
+    .keyboard button.black { position: absolute; height: 60%; z-index: 2; background: #24211e; color: #ddd; }
+    .keyboard button.out { background: #8f8a80; color: #55504a; }
+    .keyboard button.black.out { background: #4a463f; color: #8f8a80; }
+    .keyboard button.held { background: #ffa52d; color: #111; }
+    @media (max-width: 520px) { h1 { font-size: 20px; letter-spacing: 3px; } #steps span { font-size: 9px; } }
+    /* Im Studio: Regler-Reihe und Leisten über die volle Breite, Keyboard-Tasten behalten ihre Form */
+    html body main section > .knobs, html body main section > .row { flex: 1 1 100%; width: 100%; }
+    html body main .keyboard { flex: 1 1 100%; width: 100%; }
+    html body main .keyboard button { height: 100% !important; min-height: 0 !important; max-width: none !important;
+      padding: 0 0 4px !important; border-radius: 0 0 3px 3px !important; font: 9px Arial, sans-serif !important; }
+    html body main .keyboard button.black { height: 60% !important; }
+</style>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>NXT SYNTH <small>V1.0</small></h1>
+      <p>POLYPHONIC SYNTHESIZER · SYNTH &amp; KEYS · 9 SOUNDS</p>
+    </div>
+    <div class="screen" id="status">READY</div>
+  </header>
+  <div class="nxt-grid-block">
+    <div id="steps"></div>
+    <div id="grid"></div>
+  </div>
+  <div class="transport">
+    <button id="play">▶ PLAY</button><button id="stop">■ STOP</button>
+    <button id="clear">CLEAR</button><button id="undo">UNDO</button>
+    <button class="expand" type="button" aria-expanded="false">EXPAND ▾</button>
+  </div>
+  <section>
+    <h3>SOUND</h3>
+    <div class="row">
+      <label>SOUND <select id="sound"></select></label>
+      <span class="hint" id="soundInfo"></span>
+    </div>
+    <div class="knobs" id="soundKnobs" style="margin-top: 8px"></div>
+  </section>
+  <section>
+    <h3>RIFF GEN</h3>
+    <div class="row">
+      <button id="gBass" title="Grundton und Oktave im Achtel-Puls">OCTAVE BASS</button>
+      <button id="gStabs" title="Akkord-Stöße auf den Offbeats">OFFBEAT STABS</button>
+      <button id="gArp" title="Gebrochener Akkord auf und ab">ARPEGGIO</button>
+      <button id="gNew" title="Neuer Riff in deiner Tonart">NEW RIFF</button>
+      <button id="evolve" title="Verändert den Riff nach jedem Durchlauf leicht">EVOLVE OFF</button>
+      <button id="keep" title="Aktuellen Riff als Original merken">KEEP</button>
+      <button id="orig" title="Zurück zum gemerkten Original">ORIGINAL</button>
+    </div>
+    <p class="hint">Disco- und Club-Riffs in deiner Tonart. Gefällt einer? KEEP drücken.</p>
+  </section>
+  <section>
+    <h3>KEY &amp; STEPS</h3>
+    <div class="row">
+      <label>BPM <input id="bpm" type="number" min="40" max="240" value="120" /></label>
+      <label>ROOT <select id="root"></select></label>
+      <label>SCALE <select id="scale"></select></label>
+      <label>OCT <select id="oct"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>RATE <select id="rate"><option value="16">1/16</option><option value="8">1/8</option></select></label>
+      <label title="Länge neuer Noten in Steps">NOTE LEN <select id="len"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>8</option></select></label>
+      <label>LOOP <select id="loop"><option>4</option><option>8</option><option>12</option><option selected>16</option></select></label>
+    </div>
+  </section>
+  <section>
+    <h3>KEYBOARD</h3>
+    <div class="row">
+      <label>OCT <button id="kDown" aria-label="Keyboard eine Oktave tiefer">‹</button><span id="kOct" style="min-width: 56px; text-align: center; color: #e8dfc7"></span><button id="kUp" aria-label="Keyboard eine Oktave höher">›</button></label>
+      <button id="lock" class="on" title="Tasten außerhalb der Tonleiter spielen den nächsten Ton der Tonleiter">SCALE LOCK</button>
+      <label title="Gehaltene Taste wiederholt sich im Tempo">REPEAT <select id="rep"><option value="0">OFF</option><option value="1">1/4</option><option value="2">1/8</option><option value="4">1/16</option><option value="8">1/32</option></select></label>
+      <span class="hint">PC: A W S E D F T G Z H U J K</span>
+    </div>
+    <div class="keyboard" id="keys"></div>
+  </section>
+  <footer>Lokaler Web-Audio-Synthesizer · Klick auf Raster = Note setzen (Länge: NOTE LEN) · erneuter Klick löscht · Regler ziehen oder Mausrad.</footer>
+</main>
+<script>
+    // ---- Gemeinsame Bausteine (wie in ANALOG): Studio-Anschluss, Regler, Tonleiter, Keyboard ----
+    const $ = (id) => document.getElementById(id),
+      clamp = (x, a, b) => Math.max(a, Math.min(b, x)),
+      inStudio = parent !== window;
+    if (!inStudio) document.documentElement.classList.add("solo");
+    // Tempo: im Studio gilt das Master-Tempo, allein das eigene BPM-Feld.
+    const bpm = () =>
+      inStudio && typeof parent.nxtMasterTempo === "function" ? parent.nxtMasterTempo() : clamp(+$("bpm").value || 120, 40, 240);
+    const NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+    const SCALES = {
+      Minor: [0, 2, 3, 5, 7, 8, 10],
+      Major: [0, 2, 4, 5, 7, 9, 11],
+      Dorian: [0, 2, 3, 5, 7, 9, 10],
+      Phrygian: [0, 1, 3, 5, 7, 8, 10],
+      Pentatonic: [0, 3, 5, 7, 10],
+      HarmonicMinor: [0, 2, 3, 5, 7, 8, 11],
+      Chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    };
+    NAMES.forEach((n, i) => $("root").add(new Option(n, i)));
+    Object.keys(SCALES).forEach((n) => $("scale").add(new Option(n, n)));
+    // Ton der Stufe d (0 = Grundton) in der gewählten Tonleiter und Oktave
+    function degree(d) {
+      const sc = SCALES[$("scale").value],
+        o = Math.floor(d / sc.length);
+      return 12 * (+$("oct").value + 1 + o) + +$("root").value + sc[((d % sc.length) + sc.length) % sc.length];
+    }
+    const inScale = (n) => SCALES[$("scale").value].includes((((n - +$("root").value) % 12) + 12) % 12);
+    const snap = (n) => {
+      for (const d of [0, -1, 1, -2, 2]) if (inScale(n + d)) return n + d;
+      return n;
+    };
+    const noteName = (n) => NAMES[n % 12] + (Math.floor(n / 12) - 1);
+    const mtof = (n) => 440 * Math.pow(2, (n - 69) / 12);
+
+    // Silberne Drehregler: ziehen (hoch/runter), Mausrad oder Pfeiltasten
+    const P = {},
+      DEFS = {};
+    function setKnob(k, v) {
+      const [, , min, max, , step, fmt] = DEFS[k];
+      P[k] = clamp(Math.round(v / step) * step, min, max);
+      const e = $("k_" + k);
+      e.querySelector(".cap").style.transform = `rotate(${((P[k] - min) / (max - min)) * 270 - 135}deg)`;
+      e.querySelector(".value").textContent = fmt ? fmt(P[k]) : +P[k].toFixed(2);
+      onKnob(k);
+    }
+    function knobs(box, list) {
+      for (const d of list) {
+        const [k, label, min, max, def, step] = d;
+        DEFS[k] = d;
+        const e = document.createElement("div");
+        e.className = "control";
+        e.id = "k_" + k;
+        e.innerHTML = `<span>${label}</span><div class="dial" tabindex="0" role="slider" aria-label="${label}"><div class="cap"></div></div><span class="value"></span>`;
+        box.append(e);
+        const dial = e.querySelector(".dial");
+        dial.onpointerdown = (ev) => {
+          dial.setPointerCapture(ev.pointerId);
+          const y = ev.clientY,
+            start = P[k];
+          dial.onpointermove = (m) => setKnob(k, start + ((y - m.clientY) * (max - min)) / 140);
+          dial.onpointerup = dial.onpointercancel = () => (dial.onpointermove = null);
+        };
+        dial.onwheel = (ev) => {
+          ev.preventDefault();
+          setKnob(k, P[k] - (Math.sign(ev.deltaY) * (max - min)) / 30);
+        };
+        dial.onkeydown = (ev) => {
+          const up = ["ArrowUp", "ArrowRight"].includes(ev.key),
+            down = ["ArrowDown", "ArrowLeft"].includes(ev.key);
+          if (up || down) {
+            ev.preventDefault();
+            setKnob(k, P[k] + (up ? step : -step));
+          }
+        };
+        P[k] = def;
+      }
+      for (const d of list) setKnob(d[0], d[4]);
+    }
+
+    // Audio: im Studio liefert das Studio den Kanal (instrumentContext), allein ein eigener AudioContext.
+    let ac, out, comp, delay, fb, delayGain;
+    function init() {
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        out = ac.createGain();
+        out.gain.value = P.vol ?? 0.6;
+        comp = ac.createDynamicsCompressor();
+        delay = ac.createDelay(1);
+        fb = ac.createGain();
+        delayGain = ac.createGain();
+        out.connect(comp);
+        out.connect(delay);
+        delay.connect(fb).connect(delay);
+        delay.connect(delayGain).connect(comp);
+        comp.connect(ac.destination);
+        onKnob("vol");
+        onKnob("space");
+      }
+      ac.resume();
+    }
+
+    // Transport: im Studio steuert die Leiste oben (Master-Clock), allein die eigenen Tasten.
+    let running = false,
+      timer,
+      next = 0,
+      index = 0,
+      visuals = [];
+    const stepDur = () => (60 / bpm()) * ($("rate").value === "8" ? 0.5 : 0.25);
+    function localStart(t) {
+      if (running) return;
+      init();
+      running = true;
+      index = 0;
+      next = t ?? ac.currentTime + 0.06;
+      onStart();
+      timer = setInterval(schedule, 25);
+      $("play").classList.add("on");
+      schedule();
+    }
+    function localStop() {
+      running = false;
+      clearInterval(timer);
+      visuals.forEach(clearTimeout);
+      visuals = [];
+      $("play").classList.remove("on");
+      document.querySelectorAll(".playhead").forEach((e) => e.classList.remove("playhead"));
+      $("status").textContent = "STOPPED";
+    }
+    function schedule() {
+      while (running && next < ac.currentTime + 0.09) {
+        const info = playStep(index, next, stepDur());
+        const delay = Math.max(0, (next - ac.currentTime) * 1000);
+        visuals.push(
+          setTimeout(() => {
+            if (!running) return;
+            document.querySelectorAll(".playhead").forEach((e) => e.classList.remove("playhead"));
+            document.querySelectorAll(`[data-c="${info.c}"]`).forEach((e) => e.classList.add("playhead"));
+            $("status").textContent = info.text;
+          }, delay),
+        );
+        if (visuals.length > 100) visuals = visuals.slice(-50);
+        next += stepDur();
+        index++;
+      }
+    }
+    window.nxtSyncStart = (t) => {
+      localStop();
+      localStart(t);
+    };
+    window.nxtSyncStop = localStop;
+    $("play").onclick = () => {
+      if (inStudio && typeof parent.nxtMasterPlay === "function") return parent.nxtMasterPlay();
+      localStart();
+    };
+    $("stop").onclick = () => {
+      if (inStudio && typeof parent.nxtMasterStop === "function") return parent.nxtMasterStop();
+      localStop();
+    };
+    // EXPAND / MINIMAL: dieselbe Taste wie bei den anderen Instrumenten
+    (() => {
+      const b = document.querySelector(".transport .expand");
+      document.body.classList.add("minimal");
+      b.onclick = () => {
+        const m = document.body.classList.toggle("minimal");
+        b.textContent = m ? "EXPAND ▾" : "MINIMAL ▴";
+        b.setAttribute("aria-expanded", String(!m));
+      };
+    })();
+
+    // Schrittnummern über dem Raster
+    $("steps").innerHTML = "<span></span>" + Array.from({ length: 16 }, (_, i) => `<span>${i + 1}</span>`).join("");
+
+    // Keyboard (C bis C über zwei Oktaven), PC-Tasten A W S E D F T G Z H U J K
+    function buildKeyboard(box, onDown, onUp) {
+      const keys = new Map(),
+        WH = 15;
+      let white = 0;
+      for (let i = 0; i <= 24; i++) {
+        const black = [1, 3, 6, 8, 10].includes(i % 12),
+          b = document.createElement("button");
+        b.type = "button";
+        b.textContent = NAMES[i % 12];
+        if (black) {
+          b.className = "black";
+          b.style.left = (white / WH) * 100 - 2.25 + "%";
+          b.style.width = "4.5%";
+        } else white++;
+        b.onpointerdown = (e) => {
+          e.preventDefault();
+          b.setPointerCapture(e.pointerId);
+          onDown(i);
+        };
+        b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => onUp(i);
+        keys.set(i, b);
+        box.append(b);
+      }
+      const PC = ["KeyA", "KeyW", "KeyS", "KeyE", "KeyD", "KeyF", "KeyT", "KeyG", "KeyY", "KeyH", "KeyU", "KeyJ", "KeyK"];
+      addEventListener("keydown", (e) => {
+        const i = PC.indexOf(e.code);
+        if (i < 0 || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,select,textarea")) return;
+        onDown(12 + i);
+      });
+      addEventListener("keyup", (e) => {
+        const i = PC.indexOf(e.code);
+        if (i >= 0) onUp(12 + i);
+      });
+      return keys;
+    }
+    // ---- NXT SYNTH (Claude, 18.12.2026) – nach dem Vorbild von SYNTH & KEYS auf nxtsnd.page.gd ----
+    // Polyphoner Synthesizer mit 9 Sounds, 8 × 16 Notenraster mit Notenlänge, RIFF GEN und Keyboard.
+    // Sound-Parameter: Wellenform A/B, Verstimmung, Filter, Hüllkurve, Vibrato.
+    const SOUNDS = [
+      ["Ladder Bass", "Klassischer Mono-Bass, warm und rund", { a: "sawtooth", b: "square", bo: -12, det: 0, mix: 0.5, cut: 650, res: 6, env: 1600, atk: 0.005, dec: 0.25, sus: 0.45, rel: 0.12, vib: 0 }],
+      ["Acid Bass", "303-Stil: resonanter, quietschender Sägezahn", { a: "sawtooth", b: "square", bo: 0, det: 0, mix: 0.15, cut: 1650, res: 14, env: 2600, atk: 0.003, dec: 0.18, sus: 0.12, rel: 0.2, vib: 0 }],
+      ["Raw Dual-Osc Bass", "Zwei verstimmte Sägezähne", { a: "sawtooth", b: "sawtooth", bo: 0, det: 12, mix: 0.5, cut: 950, res: 2.5, env: 1200, atk: 0.005, dec: 0.3, sus: 0.6, rel: 0.15, vib: 0 }],
+      ["Singing Mono Lead", "Singender Lead mit Vibrato", { a: "sawtooth", b: "triangle", bo: 12, det: 4, mix: 0.35, cut: 2800, res: 3, env: 900, atk: 0.03, dec: 0.3, sus: 0.75, rel: 0.3, vib: 6 }],
+      ["Bright Poly Brass Lead", "Helle Bläser-Fläche, polyphon", { a: "sawtooth", b: "sawtooth", bo: 0, det: 8, mix: 0.5, cut: 1300, res: 1.5, env: 3200, atk: 0.06, dec: 0.4, sus: 0.7, rel: 0.35, vib: 0 }],
+      ["Pulse Vintage Lead", "Rechteck-Lead im Vintage-Stil", { a: "square", b: "square", bo: 0, det: 6, mix: 0.45, cut: 2400, res: 2, env: 1500, atk: 0.01, dec: 0.25, sus: 0.6, rel: 0.25, vib: 3 }],
+      ["Chorus String Pad", "Breite Streicherfläche", { a: "sawtooth", b: "sawtooth", bo: 0, det: 16, mix: 0.5, cut: 2200, res: 1, env: 600, atk: 0.5, dec: 0.6, sus: 0.8, rel: 1.2, vib: 0 }],
+      ["Glass Shimmer Pad", "Gläserne Fläche, eine Oktave Glanz", { a: "triangle", b: "sine", bo: 12, det: 7, mix: 0.45, cut: 6000, res: 1, env: 0, atk: 0.4, dec: 0.8, sus: 0.7, rel: 1.6, vib: 0 }],
+      ["Lo-fi Choir Pad", "Weiche, dumpfe Chor-Fläche", { a: "triangle", b: "sawtooth", bo: 0, det: 10, mix: 0.25, cut: 1300, res: 4, env: 300, atk: 0.6, dec: 0.6, sus: 0.85, rel: 1.4, vib: 2 }],
+    ];
+    SOUNDS.forEach(([n], i) => $("sound").add(new Option(n, i)));
+    let S = { ...SOUNDS[1][2] };
+    const pct = (v) => Math.round(v * 100) + "%";
+    knobs($("soundKnobs"), [
+      ["cut", "Cutoff", 80, 10000, 1650, 10, (v) => Math.round(v) + " Hz"],
+      ["res", "Resonance", 0.1, 20, 14, 0.1],
+      ["env", "Env amt", 0, 6000, 2600, 10],
+      ["atk", "Attack", 0.002, 1.5, 0.003, 0.001, (v) => v.toFixed(3) + " s"],
+      ["rel", "Release", 0.02, 3, 0.2, 0.01, (v) => v.toFixed(2) + " s"],
+      ["det", "Detune", 0, 30, 0, 1, (v) => v + " ct"],
+      ["space", "Delay", 0, 0.7, 0.15, 0.01, pct],
+      ["vol", "Volume", 0, 1, 0.6, 0.01, pct],
+    ]);
+    function onKnob(k) {
+      if (k in S) S[k] = P[k];
+      if (!ac) return;
+      if (k === "vol") out.gain.setTargetAtTime(P.vol, ac.currentTime, 0.02);
+      if (k === "space") {
+        delay.delayTime.setTargetAtTime((60 / bpm()) * 0.75, ac.currentTime, 0.05);
+        fb.gain.setTargetAtTime(P.space * 0.8, ac.currentTime, 0.05);
+        delayGain.gain.setTargetAtTime(P.space, ac.currentTime, 0.05);
+      }
+    }
+    function loadSound(i) {
+      $("sound").value = i;
+      S = { ...SOUNDS[i][2] };
+      $("soundInfo").textContent = SOUNDS[i][1];
+      ["cut", "res", "env", "atk", "rel", "det"].forEach((k) => setKnob(k, S[k]));
+    }
+    $("sound").onchange = () => loadSound(+$("sound").value);
+
+    // Eine Stimme: zwei Oszillatoren → Tiefpass mit Hüllkurve → Lautstärke-Hüllkurve
+    function voice(n, t, vel = 0.8) {
+      init();
+      const f = mtof(n),
+        g = ac.createGain(),
+        flt = ac.createBiquadFilter(),
+        o1 = ac.createOscillator(),
+        o2 = ac.createOscillator(),
+        g1 = ac.createGain(),
+        g2 = ac.createGain();
+      o1.type = S.a;
+      o2.type = S.b;
+      o1.frequency.value = f;
+      o2.frequency.value = f * Math.pow(2, S.bo / 12);
+      o1.detune.value = -S.det / 2;
+      o2.detune.value = S.det / 2;
+      g1.gain.value = 1 - S.mix;
+      g2.gain.value = S.mix;
+      flt.type = "lowpass";
+      flt.Q.value = S.res;
+      flt.frequency.setValueAtTime(Math.min(18000, S.cut + S.env), t);
+      flt.frequency.exponentialRampToValueAtTime(Math.max(60, S.cut), t + S.atk + S.dec);
+      const peak = 0.28 * vel;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(peak, t + S.atk);
+      g.gain.setTargetAtTime(peak * S.sus, t + S.atk, S.dec / 3);
+      if (S.vib) {
+        const lfo = ac.createOscillator(),
+          lg = ac.createGain();
+        lfo.frequency.value = 5.2;
+        lg.gain.value = S.vib * 3;
+        lfo.connect(lg);
+        lg.connect(o1.detune);
+        lg.connect(o2.detune);
+        lfo.start(t);
+        o1.onended = () => lfo.stop();
+      }
+      o1.connect(g1).connect(flt);
+      o2.connect(g2).connect(flt);
+      flt.connect(g).connect(out);
+      o1.start(t);
+      o2.start(t);
+      return {
+        release(at = ac.currentTime) {
+          g.gain.cancelScheduledValues(at);
+          g.gain.setValueAtTime(g.gain.value, at);
+          g.gain.setTargetAtTime(0, at, S.rel / 4);
+          o1.stop(at + S.rel * 1.5 + 0.05);
+          o2.stop(at + S.rel * 1.5 + 0.05);
+        },
+      };
+    }
+    // Zeitlich festgelegte Note für den Sequencer
+    function playNote(n, t, dur, vel) {
+      const v = voice(n, t, vel);
+      v.release(t + Math.max(0.03, dur));
+    }
+
+    // ---- Notenraster 8 × 16: Wert = Länge in Steps (0 = keine Note) ----
+    let pat = Array.from({ length: 8 }, () => Array(16).fill(0)),
+      original = null,
+      history = [];
+    const remember = () => {
+      history.push(JSON.stringify(pat));
+      if (history.length > 40) history.shift();
+    };
+    const cells = [];
+    function buildGrid() {
+      const g = $("grid");
+      g.innerHTML = "";
+      cells.length = 0;
+      for (let r = 7; r >= 0; r--) {
+        const name = document.createElement("div");
+        name.className = "rowname";
+        name.dataset.r = r;
+        g.append(name);
+        cells[r] = [];
+        for (let c = 0; c < 16; c++) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.dataset.c = c;
+          if (c % 4 === 0) b.classList.add("beat");
+          b.onclick = () => {
+            remember();
+            if (pat[r][c]) pat[r][c] = 0;
+            else pat[r][c] = +$("len").value;
+            render();
+          };
+          cells[r][c] = b;
+          g.append(b);
+        }
+      }
+    }
+    function render() {
+      const loop = +$("loop").value;
+      document.querySelectorAll("#grid .rowname").forEach((e) => (e.textContent = NAMES[degree(+e.dataset.r) % 12]));
+      for (let r = 0; r < 8; r++)
+        for (let c = 0; c < 16; c++) {
+          const b = cells[r][c];
+          let tail = false;
+          for (let k = 1; k < 8 && c - k >= 0; k++) if (pat[r][c - k] > k) tail = true;
+          b.classList.toggle("active", !!pat[r][c]);
+          b.classList.toggle("tail", !pat[r][c] && tail);
+          b.classList.toggle("off", c >= loop);
+          b.title = noteName(degree(r)) + " · Step " + (c + 1) + (pat[r][c] ? " · Länge " + pat[r][c] : "");
+        }
+    }
+    ["root", "scale", "oct", "loop"].forEach((k) => ($(k).onchange = render));
+    $("clear").onclick = () => {
+      remember();
+      pat = pat.map((r) => r.map(() => 0));
+      render();
+    };
+    $("undo").onclick = () => {
+      if (!history.length) return;
+      pat = JSON.parse(history.pop());
+      render();
+    };
+
+    // ---- RIFF GEN: Riffs in der gewählten Tonart (Stufen 0–7; 7 = Oktave) ----
+    const empty = () => Array.from({ length: 8 }, () => Array(16).fill(0));
+    const GEN = {
+      bass() {
+        const p = empty();
+        for (let c = 0; c < 16; c += 2) p[c % 4 === 2 ? 7 : 0][c] = 1;
+        if (Math.random() < 0.7) { p[0][12] = 0; p[4][12] = 1; }
+        if (Math.random() < 0.5) { p[7][14] = 0; p[3][14] = 1; }
+        return p;
+      },
+      stabs() {
+        const p = empty(),
+          chords = [[0, 2, 4], [0, 2, 4], [3, 5, 7], [4, 6, 1]];
+        for (let c = 2; c < 16; c += 4) chords[(c - 2) / 4].forEach((r) => (p[r][c] = 1));
+        return p;
+      },
+      arp() {
+        const p = empty(),
+          shapes = [[0, 2, 4, 7, 4, 2], [0, 4, 7, 4], [0, 2, 4, 2, 7, 4, 2, 4], [7, 4, 2, 0]],
+          s = shapes[Math.floor(Math.random() * shapes.length)];
+        for (let c = 0; c < 16; c++) p[s[c % s.length]][c] = 1;
+        return p;
+      },
+      riff() {
+        const p = empty();
+        let r = 0;
+        for (let c = 0; c < 16; c++) {
+          if (Math.random() < (c % 2 ? 0.35 : 0.7)) {
+            r = clamp(r + [-2, -1, 0, 1, 2, 4][Math.floor(Math.random() * 6)], 0, 7);
+            const len = Math.random() < 0.25 ? 2 : 1;
+            p[r][c] = len;
+            c += len - 1;
+          }
+        }
+        if (!p.some((row) => row[0])) p[0][0] = 1;
+        return p;
+      },
+    };
+    function gen(kind) {
+      remember();
+      pat = GEN[kind]();
+      $("status").textContent = "RIFF · " + kind.toUpperCase();
+      render();
+    }
+    $("gBass").onclick = () => gen("bass");
+    $("gStabs").onclick = () => gen("stabs");
+    $("gArp").onclick = () => gen("arp");
+    $("gNew").onclick = () => gen(["bass", "stabs", "arp", "riff", "riff"][Math.floor(Math.random() * 5)]);
+    let evolveOn = false;
+    $("evolve").onclick = () => {
+      evolveOn = !evolveOn;
+      $("evolve").textContent = evolveOn ? "EVOLVE ON" : "EVOLVE OFF";
+      $("evolve").classList.toggle("on", evolveOn);
+      if (evolveOn && !original) original = JSON.stringify(pat);
+    };
+    $("keep").onclick = () => {
+      original = JSON.stringify(pat);
+      $("status").textContent = "KEPT";
+    };
+    $("orig").onclick = () => {
+      if (!original) return;
+      remember();
+      pat = JSON.parse(original);
+      render();
+    };
+    // Leichte Veränderung: eine Note wandert eine Stufe oder ein Step, manchmal kommt eine dazu
+    function evolve() {
+      const notes = [];
+      pat.forEach((row, r) => row.forEach((v, c) => v && notes.push([r, c])));
+      if (!notes.length) return;
+      const [r, c] = notes[Math.floor(Math.random() * notes.length)],
+        v = pat[r][c],
+        nr = clamp(r + (Math.random() < 0.5 ? -1 : 1), 0, 7);
+      pat[r][c] = 0;
+      pat[nr][c] = v;
+      if (Math.random() < 0.3) {
+        const c2 = Math.floor(Math.random() * 16);
+        if (!pat.some((row) => row[c2])) pat[[0, 2, 4][Math.floor(Math.random() * 3)]][c2] = 1;
+      }
+      render();
+    }
+
+    // ---- Sequencer ----
+    function onStart() {
+      onKnob("space");
+    }
+    function playStep(i, t, dur) {
+      const loop = +$("loop").value,
+        c = i % loop;
+      if (evolveOn && c === 0 && i > 0) setTimeout(evolve, Math.max(0, (t - ac.currentTime) * 1000));
+      for (let r = 0; r < 8; r++) if (pat[r][c]) playNote(degree(r), t, pat[r][c] * dur * 0.92, c % 4 === 0 ? 0.9 : 0.75);
+      return { c, text: `STEP ${c + 1} / ${loop} · ${bpm()} BPM` };
+    }
+
+    // ---- Keyboard: gehaltene Töne, optional SCALE LOCK und Note Repeat ----
+    let kOct = 0,
+      lockOn = true;
+    const held = new Map();
+    function kLabel() {
+      const base = 12 * (+$("oct").value + 2 + kOct);
+      $("kOct").textContent = noteName(base) + "–" + noteName(base + 24);
+      keys.forEach((b, i) => b.classList.toggle("out", lockOn && !inScale(base + i)));
+    }
+    function keyNote(i) {
+      const n = 12 * (+$("oct").value + 2 + kOct) + i;
+      return lockOn ? snap(n) : n;
+    }
+    function down(i, note) {
+      if (held.has(i)) return;
+      init();
+      const n = note ?? keyNote(i),
+        h = { n, v: voice(n, ac.currentTime, 0.85) },
+        rep = +$("rep").value;
+      if (rep) {
+        h.timer = setInterval(() => {
+          h.v.release();
+          h.v = voice(n, ac.currentTime, 0.75);
+        }, (60 / bpm() / rep) * 1000);
+      }
+      held.set(i, h);
+      keys.get(i)?.classList.add("held");
+    }
+    function up(i) {
+      const h = held.get(i);
+      if (!h) return;
+      clearInterval(h.timer);
+      h.v.release();
+      held.delete(i);
+      keys.get(i)?.classList.remove("held");
+    }
+    const keys = buildKeyboard($("keys"), (i) => down(i), up);
+    $("kDown").onclick = () => { kOct = Math.max(-2, kOct - 1); kLabel(); };
+    $("kUp").onclick = () => { kOct = Math.min(2, kOct + 1); kLabel(); };
+    $("lock").onclick = () => {
+      lockOn = !lockOn;
+      $("lock").classList.toggle("on", lockOn);
+      kLabel();
+    };
+    ["root", "scale", "oct"].forEach((k) => $(k).addEventListener("change", kLabel));
+    addEventListener("blur", () => [...held.keys()].forEach(up));
+    // Studio-Keyboard: das Studio spielt über nxtKeyDown/nxtKeyUp mit (Vorlage, README Abschnitt 6)
+    window.nxtKeyDown = (n) => down("s" + n, n);
+    window.nxtKeyUp = (n) => up("s" + n);
+
+    // Start: Acid Bass mit Octave-Bass-Riff
+    $("scale").value = "Minor";
+    buildGrid();
+    loadSound(1);
+    pat = GEN.bass();
+    original = JSON.stringify(pat);
+    render();
+    kLabel();
+</script>
+</body>
+</html>

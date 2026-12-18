@@ -22,7 +22,9 @@ Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Or
 - **Drum.html** – eigenständige Drum Machine
 - **Analog.html** – eigenständiger Analog-Synthesizer
 - **Themes.html** – zentrale Designverwaltung
-- **Acoustic.html** – eigenständiges akustisches Instrument (Piano, Cello, Harp), noch nicht im Studio eingebunden
+- **Acoustic.html** – eigenständiges akustisches Instrument (Piano, Cello, Harp und viele mehr), im Studio eingebunden
+- **Synth.html** – NXT SYNTH, polyphoner Synthesizer mit 9 Sounds und RIFF GEN (seit 18.12.2026, Abschnitt 15)
+- **Riffer.html** – NXT RIFFER, Pattern-Riffer mit Spuren PITCH, LENGTH, LOUD, REPEAT (seit 18.12.2026, Abschnitt 15)
 
 Dazu kommen:
 
@@ -209,6 +211,7 @@ Das Studio kennt keine Dateinamen. Es erkennt ein Instrument an seinem Aufbau un
 | Name | `<h1>NXT NAME</h1>`, z. B. `NXT DRUM`. Eine Versionsnummer darf als `<small>V1.0</small>` dahinter stehen. | Namenskopf: NXT orange, Name hell, Version wird weggelassen. |
 | Zusatzname | Eine Unterzeile direkt unter dem Namen (`<p>` oder im `<header>`), Teile mit „·“ getrennt, z. B. `RHYTHM COMPOSER · 4 × 16`. | Der erste Teil wird grau als „· ZUSATZNAME“ angehängt. |
 | Raster | Das Step-/Noten-Raster hat `id="grid"`, 17 Spalten (1 Beschriftung + 16 Steps), 30 px Zeilen, 2 px Abstand. | Steht im Studio ganz oben, bündig mit Leiste und Studio-Tracks. |
+| Aktive Zelle | Jede Step-Zelle ist ein `<button data-c="Spalte">`; eine gesetzte Note hat die Klasse `active`. | Die Studio-Designs färben gesetzte Noten richtig ein; der Playhead läuft über `data-c`. |
 | Transport | Tasten `id="play"` und `id="stop"` in einer Leiste mit `class="transport"`. | Werden im Studio ausgeblendet; die Leiste oben steuert alles. |
 | EXPAND/MINIMAL | Eine Taste `class="expand"` in der Transport-Leiste, die `body.minimal` umschaltet. | Wird im Studio von ▾/▴ oben gesteuert. |
 | Bereiche | Jede Funktionsgruppe ist ein `<section>` mit Bereichsname als `<h3>` oder `.screen`. | Ohne Kasten, bündig, feine Linie oben, Bereichsname 10 px orange links. |
@@ -541,6 +544,33 @@ Jeder Hauptbereich ist direkt aufrufbar und unabhängig austauschbar. NXT CONVER
 - Studio nur über Link anbinden; Master-Clock und Audio unverändert. Alte Adresse bleibt aktiv; Umleitung oder Domainwechsel erst nach Mireks Freigabe.
 
 Status: Planung vorbereitet, Originaldateien noch nicht verfügbar bzw. geprüft. Kein Import, keine Veröffentlichung und keine Änderung an Programmdateien.
+
+## 15. NXT SYNTH und NXT RIFFER (Claude, 18.12.2026)
+
+Auf Mireks Wunsch von der Website https://nxtsnd.page.gd/ (STUDIO → Riffer und Synth) als eigenständige Instrumente nachgebaut. Beide halten die Instrumenten-Vorlage aus Abschnitt 6 ein: Master-Clock, Master-Tempo, gemeinsame Tonleiter (KEYS), Studio-Keyboard, EXPAND/MINIMAL, Namenszeile. Im Studio sind sie über die Instrument-Auswahl im Mixer wählbar (Kürzel **SY** und **R**). Der Code der Website ist eine fertig gebaute App; deshalb sind die Instrumente nach Aussehen und Funktion neu geschrieben, nicht Zeile für Zeile kopiert.
+
+### NXT SYNTH (Synth.html)
+
+- **Raster 8 × 16** in der gewählten Tonart. Klick setzt eine Note mit der Länge aus NOTE LEN (1–8 Steps), erneuter Klick löscht. Lange Noten zeigen ihren Ausklang dunkler orange.
+- **SOUND:** 9 Klänge wie auf der Website – Ladder Bass, Acid Bass (303), Raw Dual-Osc Bass, Singing Mono Lead, Bright Poly Brass Lead, Pulse Vintage Lead, Chorus String Pad, Glass Shimmer Pad, Lo-fi Choir Pad. Regler: Cutoff, Resonance, Env amt, Attack, Release, Detune, Delay, Volume.
+- **RIFF GEN:** OCTAVE BASS, OFFBEAT STABS, ARPEGGIO, NEW RIFF, EVOLVE (verändert den Riff nach jedem Durchlauf leicht), KEEP, ORIGINAL.
+- **KEY & STEPS:** BPM, ROOT, SCALE, OCT, RATE (1/16, 1/8), NOTE LEN, LOOP (4–16).
+- **KEYBOARD:** polyphon, Töne werden gehalten. SCALE LOCK, REPEAT (1/4–1/32 im Tempo), OCT ‹ ›, PC-Tasten.
+- Nicht übernommen: Vocoder, Mikrofon und Sampler-Stimme der Website.
+
+### NXT RIFFER (Riffer.html)
+
+- **PITCH-Raster 12 × 16:** ein Ton pro Step, 12 Stufen der Tonleiter ab ROOT/OCT. Klick setzt den Ton des Steps, erneuter Klick löscht.
+- **Spuren unter dem Raster** (auch in MINIMAL sichtbar): **LEN** (Notenlänge), **LOUD** (Lautstärke), **REP** (1–4 Anschläge im Step). Klick schaltet 1 → 2 → 3 → 4.
+- **LANES:** pro Spur Schloss (GENERATE ändert sie nicht), ◀ ▶ (um einen Step verschieben), ⚄ (nur diese Spur würfeln). ⚄ GENERATE würfelt alle offenen Spuren.
+- **PATTERN P1 → P2:** P1 und P2 mit Wiederholungen ×1–×8. P1 spielt so oft wie eingestellt, danach P2, sobald P2 Noten hat. P1 → P2 kopiert, ⇄ SWAP tauscht, CLEAR leert das bearbeitete Pattern.
+- **KEY & STEPS:** BPM, ROOT, SCALE, OCT, STEPS (8, 12, 16), RATE, MODE (Forward, Back, Ping-pong, Random).
+- **SOUND:** WAVE (Saw, Square, Triangle, Pluck), Cutoff, Resonance, Env amt, Decay, Delay, Volume. KEYBOARD mit OCT ‹ › und PC-Tasten.
+
+### Offen
+
+- Mit Ton prüfen (bisher nur im Browser ohne Lautsprecher getestet).
+- Die Website-Version des Riffers steuert andere Spuren an; hier hat der Riffer seinen eigenen Klang. Soll er später ein anderes Instrument im Studio spielen, wird die Vorlage dafür erweitert.
 
 ## Projektteam
 
