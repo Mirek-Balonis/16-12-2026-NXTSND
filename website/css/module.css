@@ -1,0 +1,120 @@
+/* NXTSND Website · gemeinsame Gestaltung für Stories, Workshops und Visuals.
+   Farben aus dem Original-Theme "Blocks" (dunkel) und "Paper" (hell).
+   Wer Farben ändern will: nur die Variablen in den zwei Blöcken unten anpassen. */
+
+:root, body.dark {
+  --bg: #000000;
+  --surface: #000000;
+  --subtle: #0d0d0f;
+  --line: #3f3f46;
+  --strong: #ffffff;
+  --text: #ffffff;
+  --text2: #e4e4e7;
+  --muted: #a1a1aa;
+  --accent: #58cc02;
+  --accent-contrast: #000000;
+  --accent-soft: rgba(88, 204, 2, 0.16);
+  --accent-text: #7ee03a;
+}
+body.light {
+  --bg: #f4f1ea;
+  --surface: #f4f1ea;
+  --subtle: #ebe7dc;
+  --line: #c9c2b2;
+  --strong: #1c1917;
+  --text: #1c1917;
+  --text2: #292524;
+  --muted: #57534e;
+  --accent: #3f7d00;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(63, 125, 0, 0.12);
+  --accent-text: #2f5f00;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 15px/1.5 "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button, input, select { font: inherit; color: inherit; }
+.mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.hidden { display: none !important; }
+
+/* Kopfzeile mit Navigation */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.logo { font-weight: 800; letter-spacing: .08em; border: 2px solid var(--strong); padding: 2px 6px; text-decoration: none; margin-right: 6px; }
+.topnav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.topnav a { text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; color: var(--text2); }
+.topnav a:hover { border-color: var(--line); }
+.topnav a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+.tools { display: flex; gap: 4px; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
+section { margin-bottom: 28px; }
+
+/* Bausteine */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+  min-height: 34px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--subtle); color: var(--text);
+  font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.btn:hover { border-color: var(--strong); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.small { min-height: 28px; padding: 3px 9px; font-size: 12px; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.chip {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--subtle); color: var(--text2);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.card { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; }
+.panel { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 18px; }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.label { font-size: 11px; font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 4px 0 8px; font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; font-weight: 800; }
+h3 { font-size: 16px; line-height: 1.3; margin: 0 0 4px; font-weight: 800; }
+p { margin: 0 0 8px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.between { justify-content: space-between; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; color: var(--muted); cursor: pointer; white-space: nowrap; font-weight: 600; }
+.tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+.search { flex: 1; min-width: 200px; min-height: 34px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--subtle); }
+.keywords { display: grid; gap: 6px; }
+.keywords .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.keywords .group .label { width: 120px; flex-shrink: 0; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.form label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.form input, .form select { min-height: 34px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--subtle); }
+.form .wide { grid-column: 1 / -1; }
+.links { display: grid; gap: 6px; }
+.links a { display: flex; gap: 8px; align-items: baseline; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-size: 13px; background: var(--subtle); }
+.links a:hover { border-color: var(--strong); }
+.kind { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.empty { padding: 30px; text-align: center; color: var(--muted); }
+.note { font-size: 12px; color: var(--muted); }
+.img-missing { display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; background: repeating-linear-gradient(45deg, var(--subtle), var(--subtle) 10px, var(--surface) 10px, var(--surface) 20px); color: var(--muted); font-size: 12px; }
+
+@media (max-width: 640px) {
+  main { padding: 14px 12px 50px; }
+  .topbar { padding: 8px 10px; }
+  .topnav { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; }
+  .tools { margin-left: auto; }
+  .topnav a { padding: 5px 7px; font-size: 12px; white-space: nowrap; }
+  .keywords .group .label { width: 100%; }
+}
