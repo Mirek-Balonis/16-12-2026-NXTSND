@@ -52,4 +52,5 @@ Nicht geprüft: YouTube-Wiedergabe (im Testsystem gesperrt) und Vorlesen mit Ton
 - Sprache und Hell/Dunkel gelten jetzt auch in NXTDB und werden wie auf den anderen Seiten gespeichert. Die früheren eigenen EN- und ◐-Tasten von NXTDB sind durch die gleichen Tasten in der Kopfzeile ersetzt.
 - Handy: Das Menü steht in zwei Zeilen zu je drei Punkten. Vorher war VISUALS abgeschnitten.
 - Studio: Das Wort NXTSND oben links führt zur Website-Startseite. Aussehen unverändert (Bildschirmfoto vorher/nachher pixelgleich), Klang und Synchronität nicht angefasst.
-- Noch offen: Drum, Analog, Acoustic und Themes haben allein geöffnet noch keinen Weg zurück. Die Hauptadresse führt weiter direkt ins Studio (Mireks Entscheidung steht aus).
+- Hauptadresse (Root-`index.html`) führt seit 18.12.2026 zur Website-Startseite (Mireks Entscheidung).
+- Drum, Analog, Acoustic und Themes: Allein geöffnet ist das Wort NXTSND (bei Acoustic NXT) im Titel ein Link zur Website. Im Studio eingebettet passiert nichts. In der MINIMAL-Ansicht von Drum und Analog ist der Titel ausgeblendet; der Link ist dort erst nach EXPAND sichtbar.
