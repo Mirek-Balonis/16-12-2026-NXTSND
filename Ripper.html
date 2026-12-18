@@ -93,12 +93,14 @@
     .pads button.hit b, .pads button.hit span { color: #111; }
     #grid .rowname { font-size: 10px; letter-spacing: 0; overflow: hidden; white-space: nowrap; }
     @media (max-width: 520px) { .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    html body #grid button[data-c].evolved { background: linear-gradient(#59e3d8, #168ca8); }
+    .row input[type="range"] { height: 30px; width: 120px; padding: 0; accent-color: #ffa52d; }
 </style>
 <body>
 <main>
   <header>
     <div>
-      <h1>NXT RIPPER <small>V1.0</small></h1>
+      <h1>NXT RIPPER <small>V1.1</small></h1>
       <p>SAMPLE CHOPPER · 16 BANKS VOICES &amp; NOISES · 8 SLICES</p>
     </div>
     <div class="screen" id="status">READY</div>
@@ -113,6 +115,26 @@
     <button class="expand" type="button" aria-expanded="false">EXPAND ▾</button>
   </div>
   <section>
+    <h3>PATTERNS P1 – P3</h3>
+    <div class="row">
+      <button id="keep" title="Aktuelles Muster samt Bank in den nächsten freien Platz P1–P3 legen">KEEP</button>
+      <button id="p1" title="P1 laden">P1 —</button><button id="p2" title="P2 laden">P2 —</button><button id="p3" title="P3 laden">P3 —</button>
+      <button id="chain" title="P1 → P2 (→ P1 → P3) nacheinander, jedes Pattern zweimal">CHAIN OFF</button>
+      <button id="resetSlots">RESET P1/P2/P3</button>
+      <span class="hint" id="chainStatus"></span>
+    </div>
+  </section>
+  <section>
+    <h3>EVOLVE / NON-DESTRUCTIVE</h3>
+    <div class="row">
+      <label title="Wie stark EVOLVE ergänzt">INTENSITY <input id="evIntensity" type="range" min="0" max="100" value="25" /><span id="evValue">25%</span></label>
+      <button id="evGo">EVOLVE</button><button id="evOriginal">ORIGINAL</button><button id="evKeep">KEEP VARIATION</button>
+      <button id="evAuto" class="on" title="Automatisch neu variieren">AUTO / LOOP</button>
+      <label>EVOLVE EVERY <select id="evEvery"><option value="1">1 Pattern</option><option value="2" selected>2 Patterns</option><option value="3">3 Patterns</option><option value="4">4 Patterns</option></select></label>
+    </div>
+    <p class="hint">Orange = Original · Türkis = Ergänzung von EVOLVE. Das Original bleibt unverändert, bis KEEP VARIATION gedrückt wird.</p>
+  </section>
+  <section>
     <h3>VOICES &amp; NOISES</h3>
     <div class="row">
       <label>BANK <select id="bank"></select></label>
@@ -120,6 +142,14 @@
       <button id="load" title="Eigene Audiodatei laden und in 8 gleiche Slices schneiden">LOAD SAMPLE</button>
       <input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a" hidden />
       <span class="hint" id="bankInfo"></span>
+    </div>
+    <div class="row">
+      <button id="save" title="Sample + Sequenz + P1–P3 + Regler in diesem Browser speichern">SAVE</button>
+      <button id="loadAll" title="Gespeicherten Stand aus diesem Browser laden">LOAD</button>
+      <button id="exportFile" title="Sample + Sequenz als Datei herunterladen (zum Sichern oder Weitergeben)">EXPORT FILE</button>
+      <button id="importFile" title="Gespeicherte RIPPER-Datei laden">IMPORT FILE</button>
+      <button id="exportWav" title="Aktuelles Sample (alle 8 Slices) als WAV herunterladen">EXPORT WAV</button>
+      <input id="projFile" type="file" accept=".json,application/json" hidden />
     </div>
     <canvas id="wave" width="1200" height="110"></canvas>
   </section>
@@ -364,7 +394,7 @@
       });
       return keys;
     }
-    // ---- NXT RIPPER (Claude, 18.12.2026) – Sample-Chopper nach dem Vorbild von MODULE 03 RIPPER auf nxtsnd.ai.studio ----
+    // ---- NXT RIPPER V1.1 (Claude, 19.12.2026: EVOLVE, KEEP P1–P3/CHAIN, SAVE Sample + Sequenz wie in ANALOG; V1.0 18.12.2026) – Sample-Chopper nach dem Vorbild von MODULE 03 RIPPER auf nxtsnd.ai.studio ----
     // 16 Bänke „Voices & Noises“, je 8 gleich lange Slices. Alle Klänge entstehen im Browser:
     // Stimmen per Formant-Synthese (Silben aus Vokalen und Konsonanten), Geräusche aus Rauschen und Oszillatoren.
     // Eine Bank wird einmal berechnet (OfflineAudioContext) und dann wie ein normales Sample in Slices gespielt.
@@ -737,10 +767,10 @@
       }
       return revBuf;
     }
-    function playSlice(s, t, vel = 1, pitch = 1) {
-      if (!bank.buf) return;
+    function playSlice(s, t, vel = 1, pitch = 1, bk = bank) {
+      if (!bk.buf) return;
       init();
-      const buf = getBuf(),
+      const buf = bk === bank ? getBuf() : bk.buf,
         sliceDur = buf.duration / 8,
         rate = P.rate * pitch,
         len = (sliceDur * P.slen) / rate,
@@ -860,6 +890,7 @@
       for (let s = 0; s < 8; s++)
         for (let c = 0; c < 16; c++) {
           cells[s][c].classList.toggle("active", pat[s][c]);
+          cells[s][c].classList.toggle("evolved", !pat[s][c] && evMask[s][c]);
           cells[s][c].classList.toggle("off", c >= n);
         }
     }
@@ -913,11 +944,265 @@
       onKnob("space");
     }
     function playStep(i, t, dur) {
-      const n = +$("len").value,
-        c = i % n;
-      for (let s = 0; s < 8; s++) if (pat[s][c]) playSlice(s, t, c % 4 === 0 ? 1 : 0.8);
-      return { c, text: `STEP ${c + 1} / ${n} · ${bpm()} BPM` };
+      let n = +$("len").value,
+        slot = null,
+        local = i,
+        part = 0;
+      if (chainOn && slots[0] && slots[1]) {
+        // Kette wie in ANALOG: P1 → P2 (→ P1 → P3), jedes Pattern zweimal
+        const order = slots[2] ? [0, 1, 0, 2] : [0, 1],
+          total = order.reduce((a, k) => a + slots[k].len * 2, 0);
+        let q = (((i - chainStart) % total) + total) % total;
+        for (const k of order) {
+          const span = slots[k].len * 2;
+          if (q < span) { part = k; slot = slots[k]; local = q; n = slot.len; break; }
+          q -= span;
+        }
+      }
+      const c = local % n;
+      if (!slot && i && i % (n * +$("evEvery").value) === 0 && $("evAuto").classList.contains("on")) {
+        setTimeout(evMake, Math.max(0, (t - ac.currentTime) * 1000));
+      }
+      const bk = slot ? cache[slot.bank] || bank : bank,
+        p = slot ? slot.pat : pat;
+      for (let s = 0; s < 8; s++) if (p[s][c] || (!slot && evMask[s][c])) playSlice(s, t, c % 4 === 0 ? 1 : 0.8, 1, bk);
+      if (slot) setTimeout(() => ($("chainStatus").textContent = `PLAY P${part + 1} · ${Math.floor(local / n) + 1}/2`), Math.max(0, (t - ac.currentTime) * 1000));
+      return { c, text: (slot ? `P${part + 1} · ` : "") + `STEP ${c + 1} / ${n} · ${bpm()} BPM` };
     }
+
+    // ---------- EVOLVE (nicht zerstörend, wie in ANALOG) ----------
+    let evMask = Array.from({ length: 8 }, () => Array(16).fill(false));
+    function evReset() {
+      evMask = Array.from({ length: 8 }, () => Array(16).fill(false));
+    }
+    function evMake() {
+      evReset();
+      const n = +$("len").value,
+        intensity = +$("evIntensity").value / 100,
+        used = [...new Set(pat.flatMap((row, s) => (row.some(Boolean) ? [s] : [])))],
+        pool = used.length ? used : [0, 1, 2, 3];
+      for (let c = 0; c < n; c++) {
+        if (pat.some((row) => row[c])) {
+          // Auf besetzten Steps selten einen zweiten Slice dazu (Schichtung)
+          if (Math.random() < intensity * 0.25) {
+            const free = [0, 1, 2, 3, 4, 5, 6, 7].filter((s) => !pat[s][c]);
+            evMask[free[Math.floor(Math.random() * free.length)]][c] = true;
+          }
+        } else if (Math.random() < intensity) evMask[pool[Math.floor(Math.random() * pool.length)]][c] = true;
+      }
+      render();
+    }
+    $("evGo").onclick = evMake;
+    $("evOriginal").onclick = () => {
+      $("evAuto").classList.remove("on");
+      evReset();
+      render();
+    };
+    $("evKeep").onclick = () => {
+      remember();
+      pat = pat.map((row, s) => row.map((v, c) => v || evMask[s][c]));
+      evReset();
+      render();
+    };
+    $("evAuto").onclick = () => $("evAuto").classList.toggle("on");
+    $("evIntensity").oninput = () => {
+      $("evValue").textContent = $("evIntensity").value + "%";
+      evMake();
+    };
+
+    // ---------- KEEP P1–P3 und CHAIN (wie in ANALOG) ----------
+    let slots = [null, null, null],
+      chainOn = false,
+      chainStart = 0;
+    function refreshChain() {
+      for (let i = 0; i < 3; i++) {
+        $("p" + (i + 1)).textContent = "P" + (i + 1) + (slots[i] ? " ✓" : " —");
+        $("p" + (i + 1)).title = slots[i] ? "P" + (i + 1) + " laden · " + (cache[slots[i].bank]?.name || "") : "leer";
+      }
+      $("chain").textContent = chainOn ? "CHAIN ON" : "CHAIN OFF";
+      $("chain").classList.toggle("on", chainOn);
+      $("keep").disabled = slots.every(Boolean);
+      if (!chainOn) $("chainStatus").textContent = "";
+    }
+    $("keep").onclick = () => {
+      const i = slots.findIndex((x) => !x);
+      if (i < 0) return;
+      slots[i] = { pat: pat.map((r) => r.slice()), len: +$("len").value, bank: $("bank").value };
+      if (i >= 1) {
+        chainOn = true;
+        chainStart = index;
+      }
+      refreshChain();
+      $("status").textContent = "P" + (i + 1) + " KEPT";
+    };
+    for (let i = 0; i < 3; i++)
+      $("p" + (i + 1)).onclick = async () => {
+        const x = slots[i];
+        if (!x) return;
+        remember();
+        evReset();
+        pat = x.pat.map((r) => r.slice());
+        $("len").value = x.len;
+        if ($("bank").value !== x.bank && (x.bank !== "own" || cache.own)) {
+          $("bank").value = x.bank;
+          await selectBank(x.bank);
+        }
+        chainOn = false;
+        refreshChain();
+        render();
+      };
+    $("chain").onclick = () => {
+      if (!slots[0] || !slots[1]) return;
+      chainOn = !chainOn;
+      chainStart = index;
+      refreshChain();
+    };
+    $("resetSlots").onclick = () => {
+      slots = [null, null, null];
+      chainOn = false;
+      refreshChain();
+    };
+    refreshChain();
+
+    // ---------- SAVE / LOAD: Sample + Sequenz ----------
+    // Im Browser (IndexedDB, damit auch große eigene Samples passen) oder als Datei.
+    const KNOBS = ["cut", "rate", "slen", "space", "vol"],
+      FIELDS = ["bank", "len", "rate", "hits", "rot", "spread", "evIntensity", "evEvery", "bpm"];
+    function snapshotState() {
+      const own = cache.own
+        ? { name: cache.own.name, bpm: cache.own.bpm, sampleRate: cache.own.buf.sampleRate, data: cache.own.buf.getChannelData(0) }
+        : null;
+      return {
+        app: "NXT RIPPER",
+        version: 1,
+        pat,
+        evMask,
+        slots,
+        chainOn,
+        knobs: Object.fromEntries(KNOBS.map((k) => [k, P[k]])),
+        fields: Object.fromEntries(FIELDS.map((k) => [k, $(k).value])),
+        toggles: { choke: $("choke").classList.contains("on"), rev: $("rev").classList.contains("on"), evAuto: $("evAuto").classList.contains("on") },
+        own,
+      };
+    }
+    async function applyState(x) {
+      remember();
+      if (x.own) {
+        const data = x.own.data instanceof Float32Array ? x.own.data : Float32Array.from(x.own.data);
+        const buf = new AudioBuffer({ length: data.length, sampleRate: x.own.sampleRate, numberOfChannels: 1 });
+        buf.copyToChannel(data, 0);
+        cache.own = { buf, labels: Array.from({ length: 8 }, (_, i) => "S" + (i + 1)), bpm: x.own.bpm, name: x.own.name };
+      }
+      for (const [k, v] of Object.entries(x.fields || {})) if ($(k) && !(k === "bank" && v === "own" && !cache.own)) $(k).value = v;
+      for (const [k, v] of Object.entries(x.knobs || {})) setKnob(k, v);
+      for (const [k, v] of Object.entries(x.toggles || {})) $(k).classList.toggle("on", !!v);
+      $("evValue").textContent = $("evIntensity").value + "%";
+      pat = x.pat;
+      evMask = x.evMask || evMask;
+      slots = Array.from({ length: 3 }, (_, i) => x.slots?.[i] ?? null);
+      // Bänke der Patterns vorbereiten, damit die Kette sofort klingt
+      for (const sl of slots) if (sl && sl.bank !== "own" && !cache[sl.bank]) await selectBank(sl.bank);
+      chainOn = !!x.chainOn && !!slots[0] && !!slots[1];
+      chainStart = index;
+      await selectBank($("bank").value);
+      refreshChain();
+      render();
+    }
+    function db() {
+      return new Promise((ok, no) => {
+        const r = indexedDB.open("nxtsnd-ripper", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("state");
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => no(r.error);
+      });
+    }
+    $("save").onclick = async () => {
+      try {
+        const d = await db();
+        await new Promise((ok, no) => {
+          const tx = d.transaction("state", "readwrite");
+          tx.objectStore("state").put(snapshotState(), "last");
+          tx.oncomplete = ok;
+          tx.onerror = () => no(tx.error);
+        });
+        $("status").textContent = "SAVED" + (cache.own ? " + SAMPLE" : "");
+      } catch (e) {
+        $("status").textContent = "SAVE FAILED";
+      }
+    };
+    $("loadAll").onclick = async () => {
+      try {
+        const d = await db(),
+          x = await new Promise((ok, no) => {
+            const r = d.transaction("state").objectStore("state").get("last");
+            r.onsuccess = () => ok(r.result);
+            r.onerror = () => no(r.error);
+          });
+        if (!x) return ($("status").textContent = "NOTHING SAVED");
+        await applyState(x);
+        $("status").textContent = "LOADED";
+      } catch (e) {
+        $("status").textContent = "LOAD FAILED";
+      }
+    };
+    function download(blob, name) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    // Sample als 16-Bit-PCM (Base64) in der Datei, damit sie klein bleibt und überall lesbar ist
+    function toB64(f32) {
+      const i16 = new Int16Array(f32.length);
+      for (let i = 0; i < f32.length; i++) i16[i] = Math.max(-1, Math.min(1, f32[i])) * 32767;
+      let bin = "";
+      const u8 = new Uint8Array(i16.buffer);
+      for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+      return btoa(bin);
+    }
+    function fromB64(b64) {
+      const bin = atob(b64),
+        u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const i16 = new Int16Array(u8.buffer),
+        f = new Float32Array(i16.length);
+      for (let i = 0; i < i16.length; i++) f[i] = i16[i] / 32767;
+      return f;
+    }
+    $("exportFile").onclick = () => {
+      const x = snapshotState();
+      if (x.own) x.own = { ...x.own, data: undefined, pcm16: toB64(x.own.data) };
+      download(new Blob([JSON.stringify(x)], { type: "application/json" }), "NXT-RIPPER-" + new Date().toISOString().slice(0, 10) + ".json");
+      $("status").textContent = "EXPORTED";
+    };
+    $("importFile").onclick = () => $("projFile").click();
+    $("projFile").onchange = async () => {
+      const f = $("projFile").files[0];
+      if (!f) return;
+      try {
+        const x = JSON.parse(await f.text());
+        if (x.app !== "NXT RIPPER") throw 0;
+        if (x.own?.pcm16) x.own.data = fromB64(x.own.pcm16);
+        await applyState(x);
+        $("status").textContent = "IMPORTED";
+      } catch (e) {
+        $("status").textContent = "IMPORT FAILED";
+      }
+      $("projFile").value = "";
+    };
+    $("exportWav").onclick = () => {
+      if (!bank.buf) return;
+      const a = bank.buf.getChannelData(0),
+        sr = bank.buf.sampleRate,
+        v = new DataView(new ArrayBuffer(44 + a.length * 2));
+      const w = (o, str) => [...str].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+      w(0, "RIFF"); v.setUint32(4, 36 + a.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true);
+      v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, a.length * 2, true);
+      for (let i = 0; i < a.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, a[i])) * 32767, true);
+      download(new Blob([v], { type: "audio/wav" }), (bank.name || "ripper").replace(/[^A-Za-z0-9 ._-]+/g, "").trim().replace(/ +/g, "-") + ".wav");
+    };
 
     // Tasten 1–8 am Computer spielen die Pads
     addEventListener("keydown", (e) => {

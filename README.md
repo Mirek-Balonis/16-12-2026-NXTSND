@@ -586,6 +586,14 @@ Nachbau von MODULE 03 · SAMPLE CHOPPER „RIPPER“ der Website (nxtsnd.ai.stud
 - **SOUND:** Cutoff, Rate/Pitch (25–200 %), Slice Len (5–100 %), Delay, Volume; CHOKE (neuer Slice beendet den alten), REVERSE (jeder Slice rückwärts).
 - **GENERATE / STEPS:** EUCLID (HITS, ROTATE, SPREAD = auf wie viele Slices verteilt), RANDOM, CLEAR, UNDO; BPM, RATE, STEPS.
 
+**V1.1 (19.12.2026) – wie in ANALOG:**
+
+- **EVOLVE / NON-DESTRUCTIVE:** INTENSITY, EVOLVE, ORIGINAL, KEEP VARIATION, AUTO / LOOP, EVOLVE EVERY 1–4 Patterns. EVOLVE ergänzt Schläge (türkis), das Original (orange) bleibt unverändert, bis KEEP VARIATION gedrückt wird.
+- **KEEP P1–P3 und CHAIN:** KEEP legt Muster, Länge und Bank in den nächsten freien Platz. Ab P2 läuft die Kette automatisch: P1 → P2 (bzw. P1 → P2 → P1 → P3), jedes Pattern zweimal, jedes mit seiner eigenen Bank. Klick auf P1–P3 lädt das Pattern, RESET P1/P2/P3 leert die Plätze.
+- **SAVE / LOAD:** speichert Sample + Sequenz + P1–P3 + Regler im Browser (IndexedDB, damit auch große eigene Samples passen; nur auf diesem Gerät).
+- **EXPORT FILE / IMPORT FILE:** dasselbe als Datei (JSON, eigenes Sample als 16-Bit-PCM darin) – zum Sichern oder auf ein anderes Gerät bringen.
+- **EXPORT WAV:** die aktuelle Bank bzw. das eigene Sample (alle 8 Slices) als WAV herunterladen.
+
 Hinweis: Anfangs wurde „Ripper“ als „Riffer“ verstanden; deshalb gibt es beide Instrumente (Abschnitt 15 und 16).
 
 ## Projektteam
