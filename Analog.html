@@ -1436,6 +1436,13 @@
       localStart(t);
     };
     window.nxtSyncStop = localStop;
+    // Studio-Keyboard (Claude, 18.12.2026): Das Studio spielt hier Töne über nxtKeyDown(note).
+    // Wie das eigene LIVE KEYBOARD ein kurzer Ton; die Klangerzeugung bleibt unverändert.
+    window.nxtKeyDown = (n) => {
+      init();
+      voice(n, ac.currentTime, 0.35, 0.8);
+    };
+    window.nxtKeyUp = () => {};
     $("play").onclick = () => {
       if (parent !== window && typeof parent.nxtMasterPlay === "function")
         return parent.nxtMasterPlay();

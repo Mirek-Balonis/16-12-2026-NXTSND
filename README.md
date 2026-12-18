@@ -191,7 +191,7 @@ NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprünglich
 
 Diese Regeln gelten für Drum, Analog und **jedes künftige Instrument**, sobald es im Studio läuft. Allein geöffnet behält jedes Instrument sein eigenes Aussehen.
 
-1. **Namenskopf:** Ganz oben eine Zeile, bei allen Instrumenten gleich groß (12 px, fett, Großbuchstaben): **NXTSND** (orange) + **Name** (hell) + **· Zusatzname** (grau). Beispiele: „NXTSND DRUM 909 · RHYTHM COMPOSER“, „NXTSND ANALOG · MODULAR SYNTHESIZER“. Keine Versionsnummer. Der große eigene Titel, Untertitel, Statusanzeigen wie READY und die Fußzeile werden im Studio ausgeblendet.
+1. **Namenskopf:** Ganz oben eine Zeile, in EXPAND **und** MINIMAL direkt über dem Raster (seit 18.12.2026), bei allen Instrumenten gleich groß (12 px, fett, Großbuchstaben): **NXTSND** (orange) + **Name** (hell) + **· Zusatzname** (grau). Beispiele: „NXTSND DRUM 909 · RHYTHM COMPOSER“, „NXTSND ANALOG · MODULAR SYNTHESIZER“. Keine Versionsnummer. Der große eigene Titel, Untertitel, Statusanzeigen wie READY und die Fußzeile werden im Studio ausgeblendet.
 2. **Raster zuerst:** Direkt unter dem Namenskopf steht das Noten-/Step-Raster, genau wie in MINIMAL. Beim Aufklappen springt nichts.
 3. **Danach die übrigen Bereiche** in ihrer bisherigen Reihenfolge.
 4. **Gleicher Rand:** Alle Bereiche liegen bündig mit dem Raster, ohne eigene Kästen und ohne seitlichen Innenabstand. Bereiche werden nur durch eine feine Linie oben getrennt. Kleine Module (z. B. OSC, FILTER) dürfen als Karten nebeneinander stehen, ihre Außenkanten bleiben bündig mit dem Raster.
@@ -215,8 +215,19 @@ Das Studio kennt keine Dateinamen. Es erkennt ein Instrument an seinem Aufbau un
 | Tasten | Normale `<button>` und `<select>`. | 30 px hoch, nur so breit wie nötig, 4 px Abstand. |
 | Regler | Silberne Drehregler nach dem Drehregler-Standard. | Bleiben unverändert. |
 | Master-Clock | Funktionen `nxtSyncStart(zeit)` und `nxtSyncStop()`; Tempo-Feld `id="bpm"`. | Synchroner Start/Stopp und Master-Tempo aus dem Studio. |
+| Tonleiter | Auswahllisten `id="root"` (Werte 0–11, C = 0) und `id="scale"` (Major, Minor, Dorian, Phrygian, Pentatonic, HarmonicMinor, Chromatic). | Bekommt die gemeinsame Tonleiter aus KEYS; die eigenen Listen sind im Studio gesperrt. |
+| Keyboard | Funktionen `nxtKeyDown(note)` und `nxtKeyUp(note)` (MIDI-Notennummer, C4 = 60). | Das Studio-Keyboard spielt das Instrument mit, solange es aktiviert ist. |
 
 Ein Instrument, das diese Vorlage einhält, braucht im Studio keine eigene Anpassung. Wenn ein neues Instrument etwas braucht, das hier nicht passt, wird zuerst die Vorlage erweitert (und hier dokumentiert), nicht ein Sonderfall für ein einzelnes Instrument gebaut.
+
+#### Gemeinsame Tonleiter und Studio-Keyboard (Claude, 18.12.2026)
+
+Unten im Studio steht die Leiste **KEYS** mit ROOT, SCALE, OCT und einem Keyboard (C3–C5). Sie bleibt beim Scrollen unten sichtbar.
+
+- **ROOT / SCALE** gelten für alle Instrumente mit Tonleiter (zurzeit ANALOG und ACOUSTIC), wie bisher in ACOUSTIC. So spielen alle in derselben Harmonie. Die eigenen ROOT-/SCALE-Listen der Instrumente sind im Studio gesperrt. Stellt ein Instrument seine Tonleiter selbst um (P1–P3, UNDO, Favorit, AUTO PROFIL), setzt das Studio sie sofort zurück. Allein geöffnet bleibt jedes Instrument unverändert.
+- **Keyboard** spielt alle aktivierten Instrumente gleichzeitig: geladen, nicht stumm (M) und nicht durch Solo (S) eines anderen stumm. Rechts steht, welche gerade mitspielen. DRUM hat keine Tonhöhe und spielt nicht mit.
+- Graue Tasten liegen außerhalb der Tonleiter und spielen den nächsten Ton der Tonleiter. Der Punkt markiert den Grundton. Am Computer spielen A W S E D F T G Z H U J K die Töne C bis C.
+- ACOUSTIC spielt die Studio-Tasten wie sein eigenes Keyboard (mit ARP und HOLD). ANALOG spielt wie sein LIVE KEYBOARD einen kurzen Ton.
 
 #### Gleiche Kanten
 

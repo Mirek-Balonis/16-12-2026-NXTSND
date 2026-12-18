@@ -1111,7 +1111,7 @@
       }
       init();
       ctx.resume();
-      c.frame.src = encodeURIComponent(c.sel.value) + "?channel=" + i + "&v=20261218-2";
+      c.frame.src = encodeURIComponent(c.sel.value) + "?channel=" + i + "&v=20261218-3";
       updateTabLabel(c, i);
       show(i);
     }
@@ -1273,7 +1273,7 @@
     channels[2].mute = true;
     for (let i = 0; i < 3; i++) {
       let c = channels[i];
-      c.frame.src = c.sel.value + "?channel=" + i + "&v=20261218-2";
+      c.frame.src = c.sel.value + "?channel=" + i + "&v=20261218-3";
       updateTabLabel(c, i);
     }
     syncNavState();
@@ -2012,6 +2012,7 @@
     // Aufbau immer gleich: NXTSND (orange) + Name (hell) + · Zusatzname (grau),
     // z. B. "NXTSND DRUM 909 · RHYTHM COMPOSER" und "NXTSND ANALOG · MODULAR SYNTHESIZER".
     // Der Zusatzname ist der erste Teil der Unterzeile des Instruments. Gilt auch für künftige Instrumente.
+    // Seit 18.12.2026 auch in MINIMAL: das aktive Instrument zeigt immer genau eine Namenszeile über dem Raster.
     (() => {
       const css = `
         .nxt-name { display: none; order: -3; margin: 0; padding: 2px 0 4px; font: 700 12px/1.2 Arial, sans-serif;
@@ -2019,12 +2020,19 @@
           overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(255,255,255,.08); }
         .nxt-name b { color: #e8dfc7; font-weight: 700; }
         .nxt-name i { color: #999; font-style: normal; font-weight: 400; letter-spacing: 2px; }
-        html body:not(.minimal) .nxt-name { display: block; }`;
+        html body .nxt-name { display: block; }
+        /* Auch in MINIMAL: genau eine Namenszeile direkt über dem Raster, eigener Titel ausgeblendet (18.12.2026) */
+        html body.minimal main { display: flex !important; flex-direction: column; }
+        html body.minimal .nxt-name { order: -3; }
+        html body.minimal main > #grid, html body.minimal .nxt-grid-block { order: -1; }
+        html body.minimal main > h1, html body.minimal main > header:has(h1),
+        html body.minimal main > :is(h1, header:has(h1)) + p { display: none !important; }`;
       function nameOf(doc, src) {
         const h = doc.querySelector("main h1");
         let t = (h?.textContent || src.replace(/.*\//, "").replace(/\.html.*/i, "")).replace(/\s+/g, " ").trim();
         t = t.replace(/\s*V\d+(\.\d+)*\s*$/i, ""); // Versionsnummer weglassen
-        if (!/^NXTSND/i.test(t)) t = "NXTSND " + t;
+        t = t.replace(/^NXT(SND)?\s+/i, ""); // "NXT ACOUSTIC" und "NXTSND ANALOG" gleich behandeln
+        t = "NXTSND " + t;
         return t.toUpperCase();
       }
       function add(c) {
@@ -2057,6 +2065,240 @@
         c.frame.addEventListener("load", () => add(c));
         add(c);
       });
+    })();
+  </script><script>
+    // Gemeinsame Tonleiter und Studio-Keyboard (Claude, 18.12.2026).
+    // SCALE: Grundton (ROOT) und Tonleiter (SCALE) wie in ACOUSTIC, aber für ALLE Instrumente im Studio.
+    //   Jedes Instrument mit den Auswahllisten id="root" und id="scale" (Vorlage, README Abschnitt 6)
+    //   bekommt dieselbe Tonleiter. Seine eigenen Listen sind im Studio gesperrt, wie das Tempo-Feld.
+    //   Lädt ein Instrument ein Pattern mit anderer Tonleiter (P1–P3, UNDO, Favorit), stellt das Studio
+    //   sofort wieder die gemeinsame Tonleiter ein. Allein geöffnet bleibt jedes Instrument unverändert.
+    // KEYS: Ein Keyboard unten im Studio spielt alle aktivierten Instrumente gleichzeitig.
+    //   Aktiviert = Instrument geladen, nicht stumm (M) und nicht durch Solo (S) eines anderen stumm.
+    //   Ein Instrument macht mit, wenn es nxtKeyDown(note) und nxtKeyUp(note) anbietet (Drum nicht).
+    //   Tasten außerhalb der Tonleiter sind grau und spielen den nächsten Ton der Tonleiter.
+    //   Am Computer spielen A W S E D F T G Z H U J K die Töne C bis C.
+    (() => {
+      const NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+      const SCALES = {
+        Major: [0, 2, 4, 5, 7, 9, 11],
+        Minor: [0, 2, 3, 5, 7, 8, 10],
+        Dorian: [0, 2, 3, 5, 7, 9, 10],
+        Phrygian: [0, 1, 3, 5, 7, 8, 10],
+        Pentatonic: [0, 3, 5, 7, 10],
+        HarmonicMinor: [0, 2, 3, 5, 7, 8, 11],
+        Chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      };
+      const css = `
+        #studioKeys { position: sticky; bottom: 0; z-index: 20; margin: 4px 0 0; padding: 4px 0 0;
+          border-top: 1px solid rgba(255,255,255,.08); background: inherit; background-color: #1b1a18; }
+        #studioKeys .kbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 4px; }
+        #studioKeys .kbar strong { font: 700 12px/30px Arial, sans-serif; letter-spacing: 3px; color: #ffa52d; margin-right: 4px; }
+        #studioKeys .kbar label { display: inline-flex; align-items: center; gap: 4px; font: 400 10px Arial, sans-serif;
+          letter-spacing: 1px; color: #ffa52d; }
+        #studioKeys .kbar select, #studioKeys .kbar button, #studioKeys .kbar output { height: 30px; }
+        #studioKeys .kbar button { min-width: 30px; }
+        #studioKeys .kbar output { display: inline-flex; align-items: center; justify-content: center; min-width: 78px;
+          font: 11px Arial, sans-serif; color: #e8dfc7; }
+        #studioKeys .targets { margin-left: auto; font: 400 10px/30px Arial, sans-serif; letter-spacing: 1px; color: #999;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #studioKeys .targets b { color: #e8dfc7; font-weight: 700; }
+        #studioKeyboard { display: flex; position: relative; height: 64px; touch-action: none; user-select: none; }
+        #studioKeyboard button { flex: 1; min-width: 0; height: 100% !important; min-height: 0 !important; padding: 0 !important;
+          position: relative; background: #e2ded5 !important; color: #222 !important; border: 1px solid #333 !important;
+          border-radius: 0 0 3px 3px !important; font: 9px Arial, sans-serif !important; display: flex;
+          align-items: flex-end; justify-content: center; padding-bottom: 4px !important; }
+        #studioKeyboard button.black { position: absolute; height: 60% !important; z-index: 2; background: #24211e !important;
+          color: #ddd !important; }
+        #studioKeyboard button.off { background: #8f8a80 !important; color: #55504a !important; }
+        #studioKeyboard button.black.off { background: #4a463f !important; color: #8f8a80 !important; }
+        #studioKeyboard button.held, #studioKeyboard button.black.held { background: #ffa52d !important; color: #111 !important; }
+        #studioKeyboard button.root::after { content: ""; position: absolute; top: 5px; left: calc(50% - 3px);
+          width: 6px; height: 6px; border-radius: 50%; background: #c8752e; }
+        @media (pointer: coarse) { #studioKeyboard { height: 84px; } }`;
+      const st = document.createElement("style");
+      st.textContent = css;
+      document.head.append(st);
+
+      // Aufbau: Leiste mit SCALE und Oktave, darunter das Keyboard (C bis C über zwei Oktaven)
+      const box = document.createElement("div");
+      box.id = "studioKeys";
+      box.innerHTML =
+        '<div class="kbar"><strong>KEYS</strong>' +
+        '<label title="Grundton für alle Instrumente">ROOT <select id="studioRoot"></select></label>' +
+        '<label title="Tonleiter für alle Instrumente">SCALE <select id="studioScale"></select></label>' +
+        '<label title="Oktave des Keyboards">OCT <button id="studioOctDown" aria-label="Keyboard eine Oktave tiefer">‹</button>' +
+        '<output id="studioOct"></output><button id="studioOctUp" aria-label="Keyboard eine Oktave höher">›</button></label>' +
+        '<span class="targets" id="studioTargets"></span></div><div id="studioKeyboard"></div>';
+      $("frames").after(box);
+      const rootSel = $("studioRoot"),
+        scaleSel = $("studioScale");
+      NAMES.forEach((n, i) => rootSel.add(new Option(n, i)));
+      Object.keys(SCALES).forEach((n) => scaleSel.add(new Option(n, n)));
+      rootSel.value = "0";
+      scaleSel.value = "Minor";
+
+      const inScale = (n) => SCALES[scaleSel.value].includes((n - rootSel.value + 120) % 12);
+      // Töne außerhalb der Tonleiter rücken auf den nächsten Ton der Tonleiter (wie in ACOUSTIC).
+      const snap = (n) => {
+        for (const d of [0, -1, 1, -2, 2]) if (inScale(n + d)) return n + d;
+        return n;
+      };
+
+      // Tonleiter an ein Instrument weitergeben
+      function applyHarmony(c) {
+        try {
+          const doc = c.frame.contentDocument,
+            r = doc?.getElementById("root"),
+            s = doc?.getElementById("scale");
+          if (!r || !s || r.tagName !== "SELECT" || s.tagName !== "SELECT") return;
+          for (const sel of [r, s]) {
+            if (sel.dataset.nxtStudio) continue;
+            sel.dataset.nxtStudio = "1";
+            sel.disabled = true;
+            sel.title = "Tonleiter kommt vom Studio (KEYS unten)";
+            // Pfeiltasten direkt neben der Liste ebenfalls sperren
+            const p = sel.parentElement;
+            if (p && p.querySelectorAll("select").length === 1)
+              p.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          }
+          const hasScale = [...s.options].some((o) => o.value === scaleSel.value);
+          let changed = false;
+          if (r.value !== rootSel.value) {
+            r.value = rootSel.value;
+            changed = true;
+          }
+          if (hasScale && s.value !== scaleSel.value) {
+            s.value = scaleSel.value;
+            changed = true;
+          }
+          if (changed) s.dispatchEvent(new Event("change"));
+        } catch (e) {}
+      }
+      function watch(c) {
+        try {
+          const doc = c.frame.contentDocument;
+          if (!doc || doc.nxtHarmonyWatch) return;
+          doc.nxtHarmonyWatch = true;
+          const later = () => setTimeout(() => applyHarmony(c), 0);
+          doc.addEventListener("click", later, true);
+          doc.addEventListener("change", later, true);
+        } catch (e) {}
+        applyHarmony(c);
+      }
+      channels.forEach((c) => {
+        c.frame.addEventListener("load", () => watch(c));
+        watch(c);
+      });
+      function harmonyChanged() {
+        channels.forEach(applyHarmony);
+        markKeys();
+      }
+      rootSel.onchange = scaleSel.onchange = harmonyChanged;
+      // Manche Instrumente stellen ihre Tonleiter auch ohne Klick um (z. B. ACOUSTIC mit AUTO PROFIL).
+      // Deshalb prüft das Studio zweimal pro Sekunde, ob alle noch die gemeinsame Tonleiter haben.
+      setInterval(() => channels.forEach(applyHarmony), 500);
+
+      // Welche Instrumente spielt das Keyboard?
+      function targets() {
+        const solo = channels.some((c) => c.solo);
+        return channels.filter((c) => {
+          if (!c.sel.value || c.mute || (solo && !c.solo)) return false;
+          try {
+            return typeof c.frame.contentWindow.nxtKeyDown === "function";
+          } catch (e) {
+            return false;
+          }
+        });
+      }
+      function showTargets() {
+        const t = targets().map((c) => instrumentLabel(c.sel.value));
+        $("studioTargets").innerHTML = t.length
+          ? "SPIELT <b>" + t.join(" · ") + "</b>"
+          : "KEIN INSTRUMENT AKTIV · M/S PRÜFEN";
+      }
+      setInterval(showTargets, 500);
+      showTargets();
+
+      // Keyboard
+      let oct = 0;
+      const keys = new Map(),
+        held = new Map();
+      function setOct(v) {
+        oct = Math.max(-2, Math.min(2, v));
+        $("studioOct").value = $("studioOct").textContent =
+          (oct > 0 ? "+" : oct < 0 ? "−" : "") + Math.abs(oct) + " · C" + (3 + oct) + "–C" + (5 + oct);
+        $("studioOctDown").disabled = oct === -2;
+        $("studioOctUp").disabled = oct === 2;
+      }
+      $("studioOctDown").onclick = () => setOct(oct - 1);
+      $("studioOctUp").onclick = () => setOct(oct + 1);
+      setOct(0);
+      function markKeys() {
+        for (const [n, b] of keys) {
+          b.classList.toggle("off", !inScale(n));
+          b.classList.toggle("root", n % 12 === +rootSel.value);
+        }
+      }
+      function press(k) {
+        if (held.has(k)) return;
+        init();
+        ctx.resume();
+        const note = snap(k) + 12 * oct,
+          list = targets();
+        held.set(k, { note, list });
+        keys.get(k)?.classList.add("held");
+        list.forEach((c) => {
+          try {
+            c.frame.contentWindow.nxtKeyDown(note);
+          } catch (e) {}
+        });
+      }
+      function release(k) {
+        const h = held.get(k);
+        if (!h) return;
+        held.delete(k);
+        keys.get(k)?.classList.remove("held");
+        h.list.forEach((c) => {
+          try {
+            c.frame.contentWindow.nxtKeyUp?.(h.note);
+          } catch (e) {}
+        });
+      }
+      const kb = $("studioKeyboard");
+      let white = 0;
+      const WHITES = 15; // C3 bis C5
+      for (let n = 48; n <= 72; n++) {
+        const black = [1, 3, 6, 8, 10].includes(n % 12),
+          b = document.createElement("button");
+        b.type = "button";
+        b.textContent = NAMES[n % 12];
+        if (black) {
+          b.className = "black";
+          b.style.left = (white / WHITES) * 100 - 2.25 + "%";
+          b.style.width = "4.5%";
+        } else white++;
+        b.onpointerdown = (e) => {
+          e.preventDefault();
+          b.setPointerCapture(e.pointerId);
+          press(n);
+        };
+        b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => release(n);
+        keys.set(n, b);
+        kb.append(b);
+      }
+      markKeys();
+      const PC_KEYS = ["KeyA", "KeyW", "KeyS", "KeyE", "KeyD", "KeyF", "KeyT", "KeyG", "KeyY", "KeyH", "KeyU", "KeyJ", "KeyK"];
+      addEventListener("keydown", (e) => {
+        const i = PC_KEYS.indexOf(e.code);
+        if (i < 0 || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,select,textarea")) return;
+        press(60 + i);
+      });
+      addEventListener("keyup", (e) => {
+        const i = PC_KEYS.indexOf(e.code);
+        if (i >= 0) release(60 + i);
+      });
+      addEventListener("blur", () => [...held.keys()].forEach(release));
     })();
   </script></html
 >
