@@ -871,7 +871,7 @@
             ><option>Random</option></select
           ></label
         ><label><input id="evolve" type="checkbox" /> INFINITY</label
-        ><label><input id="poly" type="checkbox" /> POLY</label
+        ><label><input id="poly" type="checkbox" checked /> POLY</label
         ><label><input id="lock" type="checkbox" /> LOCK MODE</label></div
       ><div class="toolbar"
         ><button id="keep">KEEP</button><button id="p1">P1 —</button><button id="p2">P2 —</button
@@ -1139,18 +1139,32 @@
     function evMake() {
       evReset();
       let len = clamp(val("length"), 1, 16),
-        candidates = [];
+        intensity = val("evIntensity") / 100,
+        chordGaps = [2, 3, 4, 5, 7];
       for (let c = 0; c < len; c++) {
-        if (!$("poly").checked && pattern.some((row) => row[c])) continue;
+        let baseRows = [];
+        for (let r = 0; r < 8; r++) if (pattern[r][c]) baseRows.push(r);
+        if (!$("poly").checked && baseRows.length) continue;
         let rows = [];
         for (let r = 0; r < 8; r++)
           if (!pattern[r][c] && !locks[r][c] && !rowLocks[r]) rows.push(r);
-        if ($("poly").checked) {
-          for (let r of rows) candidates.push([r, c]);
-        } else if (rows.length) candidates.push([rows[Math.floor(Math.random() * rows.length)], c]);
+        if (!rows.length) continue;
+        if ($("poly").checked && baseRows.length) {
+          // Polyphone Akkord-Ergänzung über EVOLVE: bevorzugte harmonische Intervalle (Terz/Quarte/Quinte/Oktave)
+          let harmonic = rows.filter((r) => baseRows.every((b) => chordGaps.includes(Math.abs(r - b))));
+          let pool = harmonic.length ? harmonic : rows;
+          let added = 0;
+          for (let r of pool.sort(() => Math.random() - 0.5)) {
+            if (added >= 2) break;
+            if (Math.random() < intensity) {
+              evMask[r][c] = true;
+              added++;
+            }
+          }
+        } else if (Math.random() < intensity) {
+          evMask[rows[Math.floor(Math.random() * rows.length)]][c] = true;
+        }
       }
-      for (let [r, c] of candidates)
-        if (Math.random() < val("evIntensity") / 100) evMask[r][c] = true;
       render();
     }
     function render() {
@@ -1205,8 +1219,7 @@
         let r0 = Math.floor(Math.random() * 8),
           on = Math.random() < val("density") / 100;
         for (let r = 0; r < 8; r++)
-          if (!locks[r][c] && !rowLocks[r])
-            pattern[r][c] = on && (r === r0 || ($("poly").checked && Math.random() < 0.13));
+          if (!locks[r][c] && !rowLocks[r]) pattern[r][c] = on && r === r0;
       }
       render();
     }
@@ -2130,27 +2143,6 @@
       };
       new MutationObserver(sync).observe(p, { attributes: true, attributeFilter: ["class"] });
       sync();
-    })();
-  </script><script>
-    // Weg zurück zur Website (Claude – KI-Partner, 18.12.2026, Issue #25).
-    // Nur wenn diese Datei allein geöffnet ist: Das Wort NXTSND (bzw. NXT) im Titel wird ein Link zur Website.
-    // Im Studio (eingebettet) passiert nichts; Klang, Regler und Synchronität werden nicht berührt.
-    (() => {
-      if (window.top !== window) return;
-      const h = document.querySelector("h1");
-      const t = h && h.firstChild;
-      if (!t || t.nodeType !== 3) return;
-      const m = t.textContent.match(/^(\s*)(NXTSND|NXT)/);
-      if (!m) return;
-      const a = document.createElement("a");
-      a.href = "website/index.html";
-      a.title = "Zur NXTSND-Website";
-      a.setAttribute("aria-label", "Zur NXTSND-Website");
-      a.textContent = m[2];
-      a.style.color = "inherit";
-      a.style.textDecoration = "none";
-      t.textContent = t.textContent.slice(m[0].length);
-      h.insertBefore(a, t);
     })();
   </script></html
 >

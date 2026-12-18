@@ -1,250 +1,5387 @@
 {
- "version": 1,
- "hinweis": "Beschreibung aller Instrumente für NXT ACOUSTIC. start=true: gehört zum Startumfang. Aufbau siehe library/README.md.",
- "instrumente": [
-  {
-   "id": "salamander",
-   "label": "PIANO",
-   "gruppe": "Tasten",
-   "start": true
-  },
-  {
-   "id": "cello",
-   "label": "CELLO",
-   "gruppe": "Streicher",
-   "start": true
-  },
-  {
-   "id": "harp",
-   "label": "HARP",
-   "gruppe": "Zupfinstrumente",
-   "start": true
-  },
-  {
-   "id": "marimba",
-   "label": "MARIMBA",
-   "gruppe": "Schlagwerk",
-   "info": "Warmes Holz, kurz und perkussiv",
-   "quelle": "Versilian Studios",
-   "lizenz": "CC0",
-   "path": "library/marimba/",
-   "preview": "library/marimba/preview.mp3",
-   "attack": 0.002,
-   "damp": 0.3,
-   "shift": 0,
-   "notes": [
-    [
-     "C5",
-     72
-    ],
-    [
-     "F4",
-     65
-    ],
-    [
-     "C3",
-     48
-    ],
-    [
-     "G3",
-     55
-    ],
-    [
-     "B3",
-     59
-    ],
-    [
-     "G5",
-     79
-    ],
-    [
-     "B5",
-     83
-    ],
-    [
-     "F2",
-     41
-    ],
-    [
-     "F6",
-     89,
-     [
-      2
-     ]
-    ]
-   ],
-   "levels": [
-    [
-     2,
-     110
-    ],
-    [
-     1,
-     50
-    ]
-   ],
-   "bytes": 289785
-  },
-  {
-   "id": "vibraphone",
-   "label": "VIBRAPHONE",
-   "gruppe": "Schlagwerk",
-   "info": "Metallisch weich, klingt lange nach",
-   "quelle": "Versilian Studios",
-   "lizenz": "CC0",
-   "path": "library/vibraphone/",
-   "preview": "library/vibraphone/preview.mp3",
-   "attack": 0.002,
-   "damp": 0.35,
-   "shift": 0,
-   "notes": [
-    [
-     "C4",
-     60
-    ],
-    [
-     "G4",
-     67
-    ],
-    [
-     "E4",
-     64
-    ],
-    [
-     "D5",
-     74
-    ],
-    [
-     "B4",
-     71
-    ],
-    [
-     "A3",
-     57
-    ],
-    [
-     "F5",
-     77
-    ],
-    [
-     "A5",
-     81
-    ],
-    [
-     "C6",
-     84
-    ]
-   ],
-   "levels": [
-    [
-     2,
-     110
-    ],
-    [
-     1,
-     50
-    ]
-   ],
-   "bytes": 1273657
-  },
-  {
-   "id": "contrabass",
-   "label": "CONTRABASS",
-   "gruppe": "Streicher",
-   "info": "Gezupft, klingt eine Oktave tiefer als das Keyboard",
-   "quelle": "Versilian Studios",
-   "lizenz": "CC0",
-   "path": "library/contrabass/",
-   "preview": "library/contrabass/preview.mp3",
-   "attack": 0.002,
-   "damp": 0.12,
-   "shift": -12,
-   "notes": [
-    [
-     "C2",
-     36
-    ],
-    [
-     "E2",
-     39.9
-    ],
-    [
-     "A2",
-     45.25,
-     [
-      1
-     ]
-    ],
-    [
-     "Cs3",
-     49.02,
-     [
-      1
-     ]
-    ],
-    [
-     "E3",
-     52.02,
-     [
-      1
-     ]
-    ],
-    [
-     "Gs3",
-     55.73,
-     [
-      1
-     ]
-    ],
-    [
-     "B3",
-     58.87,
-     [
-      1
-     ]
-    ],
-    [
-     "Fs2",
-     41.94,
-     [
-      1
-     ]
-    ],
-    [
-     "D2",
-     38.06,
-     [
-      1
-     ]
-    ],
-    [
-     "As1",
-     34
-    ],
-    [
-     "E1",
-     28
-    ],
-    [
-     "G1",
-     31,
-     [
-      2
-     ]
-    ]
-   ],
-   "levels": [
-    [
-     1,
-     45
-    ],
-    [
-     2,
-     105
-    ]
-   ],
-   "bytes": 697070,
-   "stufen": "1–2"
-  }
- ]
+  "version": 1,
+  "hinweis": "Komplette sichere CC0/CC-BY-Klangbibliothek für NXT ACOUSTIC (71 Instrumente). Alle Instrumente sind lizenzsicher (CC0 / CC BY 3.0) und kleiner oder gleich 2x Salamander Piano (<= 12,2 MB).",
+  "instrumente": [
+    {
+      "id": "salamander",
+      "label": "PIANO",
+      "gruppe": "Tasten",
+      "start": true
+    },
+    {
+      "id": "cello",
+      "label": "CELLO",
+      "gruppe": "Streicher",
+      "start": true
+    },
+    {
+      "id": "harp",
+      "label": "HARP",
+      "gruppe": "Zupfinstrumente",
+      "start": true
+    },
+    {
+      "id": "marimba",
+      "label": "MARIMBA",
+      "gruppe": "Schlagwerk",
+      "info": "Warmes Holz, kurz und perkussiv",
+      "quelle": "Versilian Studios",
+      "lizenz": "CC0",
+      "path": "library/marimba/",
+      "preview": "library/marimba/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.3,
+      "shift": 0,
+      "notes": [
+        [
+          "C5",
+          72
+        ],
+        [
+          "F4",
+          65
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "F2",
+          41
+        ],
+        [
+          "F6",
+          89,
+          [
+            2
+          ]
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 322114
+    },
+    {
+      "id": "vibraphone",
+      "label": "VIBRAPHONE",
+      "gruppe": "Schlagwerk",
+      "info": "Metallisch weich, klingt lange nach",
+      "quelle": "Versilian Studios",
+      "lizenz": "CC0",
+      "path": "library/vibraphone/",
+      "preview": "library/vibraphone/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.35,
+      "shift": 0,
+      "notes": [
+        [
+          "C4",
+          60
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "B4",
+          71
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "C6",
+          84
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 1320976
+    },
+    {
+      "id": "contrabass",
+      "label": "CONTRABASS",
+      "gruppe": "Streicher",
+      "info": "Gezupft, klingt eine Oktave tiefer als das Keyboard",
+      "quelle": "Versilian Studios",
+      "lizenz": "CC0",
+      "path": "library/contrabass/",
+      "preview": "library/contrabass/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.12,
+      "shift": -12,
+      "notes": [
+        [
+          "C2",
+          36
+        ],
+        [
+          "E2",
+          39.9
+        ],
+        [
+          "A2",
+          45.25,
+          [
+            1
+          ]
+        ],
+        [
+          "Cs3",
+          49.02,
+          [
+            1
+          ]
+        ],
+        [
+          "E3",
+          52.02,
+          [
+            1
+          ]
+        ],
+        [
+          "Gs3",
+          55.73,
+          [
+            1
+          ]
+        ],
+        [
+          "B3",
+          58.87,
+          [
+            1
+          ]
+        ],
+        [
+          "Fs2",
+          41.94,
+          [
+            1
+          ]
+        ],
+        [
+          "D2",
+          38.06,
+          [
+            1
+          ]
+        ],
+        [
+          "As1",
+          34
+        ],
+        [
+          "E1",
+          28
+        ],
+        [
+          "G1",
+          31,
+          [
+            2
+          ]
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          45
+        ],
+        [
+          2,
+          105
+        ]
+      ],
+      "bytes": 754426,
+      "stufen": "1–2"
+    },
+    {
+      "id": "violin-section",
+      "label": "VIOLIN SECTION",
+      "gruppe": "Streicher",
+      "info": "Streichergruppe, warm gestrichen mit Vibrato",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/violin-section/",
+      "preview": "library/violin-section/preview.mp3",
+      "attack": 0.03,
+      "damp": 0.16,
+      "shift": 0,
+      "notes": [
+        [
+          "D4",
+          62
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "D6",
+          86
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1570423
+    },
+    {
+      "id": "solo-violin",
+      "label": "SOLO VIOLIN",
+      "gruppe": "Streicher",
+      "info": "Solo-Violine, ausdrucksvolles Arco-Vibrato",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/solo-violin/",
+      "preview": "library/solo-violin/preview.mp3",
+      "attack": 0.025,
+      "damp": 0.15,
+      "shift": 0,
+      "notes": [
+        [
+          "E4",
+          64
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "A6",
+          93
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1793233
+    },
+    {
+      "id": "viola-section",
+      "label": "VIOLA SECTION",
+      "gruppe": "Streicher",
+      "info": "Bratschen-Ensemble, sattes mittleres Register mit Vibrato",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/viola-section/",
+      "preview": "library/viola-section/preview.mp3",
+      "attack": 0.03,
+      "damp": 0.16,
+      "shift": 0,
+      "notes": [
+        [
+          "D4",
+          62
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "D6",
+          86
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1683808
+    },
+    {
+      "id": "flute",
+      "label": "FLUTE",
+      "gruppe": "Holzbläser",
+      "info": "Querflöte, klarer getragener Ton",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/flute/",
+      "preview": "library/flute/preview.mp3",
+      "attack": 0.02,
+      "damp": 0.14,
+      "shift": 0,
+      "notes": [
+        [
+          "E4",
+          64
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "A6",
+          93
+        ],
+        [
+          "C7",
+          96,
+          [
+            1
+          ]
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1413722,
+      "stufen": "1–2"
+    },
+    {
+      "id": "clarinet",
+      "label": "CLARINET",
+      "gruppe": "Holzbläser",
+      "info": "Klarinette, runder holziger Klang über 3 Oktaven",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/clarinet/",
+      "preview": "library/clarinet/preview.mp3",
+      "attack": 0.018,
+      "damp": 0.14,
+      "shift": 0,
+      "notes": [
+        [
+          "F4",
+          65
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "F3",
+          53
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "Fs6",
+          90
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1638285
+    },
+    {
+      "id": "oboe",
+      "label": "OBOE",
+      "gruppe": "Holzbläser",
+      "info": "Oboe, singendes Vibrato mit feiner Präsenz",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/oboe/",
+      "preview": "library/oboe/preview.mp3",
+      "attack": 0.018,
+      "damp": 0.14,
+      "shift": 0,
+      "notes": [
+        [
+          "F4",
+          65
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "F6",
+          89
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1186199
+    },
+    {
+      "id": "bassoon",
+      "label": "BASSOON",
+      "gruppe": "Holzbläser",
+      "info": "Fagott, warmes tiefes Holzblasinstrument",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/bassoon/",
+      "preview": "library/bassoon/preview.mp3",
+      "attack": 0.02,
+      "damp": 0.14,
+      "shift": 0,
+      "notes": [
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "Ds5",
+          75,
+          [
+            2
+          ]
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "A2",
+          45
+        ],
+        [
+          "F2",
+          41
+        ],
+        [
+          "Cs2",
+          37
+        ],
+        [
+          "As1",
+          34
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1464337,
+      "stufen": "1–2"
+    },
+    {
+      "id": "piccolo",
+      "label": "PICCOLO",
+      "gruppe": "Holzbläser",
+      "info": "Piccoloflöte, helles hohes Register",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/piccolo/",
+      "preview": "library/piccolo/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.12,
+      "shift": 12,
+      "notes": [
+        [
+          "G4",
+          67
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "G6",
+          91
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 412145
+    },
+    {
+      "id": "recorder",
+      "label": "ALTO RECORDER",
+      "gruppe": "Holzbläser",
+      "info": "Barocke Altblockflöte, weicher gehaltener Ton",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/recorder/",
+      "preview": "library/recorder/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.12,
+      "shift": 0,
+      "notes": [
+        [
+          "F4",
+          65
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "E6",
+          88
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 787958
+    },
+    {
+      "id": "trumpet",
+      "label": "TRUMPET",
+      "gruppe": "Blechbläser",
+      "info": "Orchester-Trompete, strahlend und dynamisch",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/trumpet/",
+      "preview": "library/trumpet/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.14,
+      "shift": 0,
+      "notes": [
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "F3",
+          53
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "C6",
+          84
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1470944
+    },
+    {
+      "id": "french-horn",
+      "label": "FRENCH HORN",
+      "gruppe": "Blechbläser",
+      "info": "Waldhorn in F, edler warmer Orchesterklang",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/french-horn/",
+      "preview": "library/french-horn/preview.mp3",
+      "attack": 0.025,
+      "damp": 0.16,
+      "shift": 0,
+      "notes": [
+        [
+          "C4",
+          60
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "D5",
+          74,
+          [
+            1
+          ]
+        ],
+        [
+          "F3",
+          53
+        ],
+        [
+          "F5",
+          77,
+          [
+            1
+          ]
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "G2",
+          43
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 638768,
+      "stufen": "1–2"
+    },
+    {
+      "id": "trombone",
+      "label": "TROMBONE",
+      "gruppe": "Blechbläser",
+      "info": "Tenorposaune, kräftiges warmes Blech",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/trombone/",
+      "preview": "library/trombone/preview.mp3",
+      "attack": 0.02,
+      "damp": 0.15,
+      "shift": 0,
+      "notes": [
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "F4",
+          65
+        ],
+        [
+          "Cs4",
+          61
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "F3",
+          53
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "F2",
+          41
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 558214
+    },
+    {
+      "id": "tuba",
+      "label": "TUBA",
+      "gruppe": "Blechbläser",
+      "info": "Tuba, tiefes Fundament (klingt eine Oktave tiefer)",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/tuba/",
+      "preview": "library/tuba/preview.mp3",
+      "attack": 0.025,
+      "damp": 0.16,
+      "shift": -12,
+      "notes": [
+        [
+          "D4",
+          62,
+          [
+            1
+          ]
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "F3",
+          53
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "F2",
+          41
+        ],
+        [
+          "Ds2",
+          39
+        ],
+        [
+          "As1",
+          34
+        ],
+        [
+          "F1",
+          29,
+          [
+            1
+          ]
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 612657,
+      "stufen": "1–2"
+    },
+    {
+      "id": "upright-piano",
+      "label": "UPRIGHT PIANO",
+      "gruppe": "Tasten",
+      "info": "Intimes Klavier mit direktem Holzcharakter",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/upright-piano/",
+      "preview": "library/upright-piano/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.18,
+      "shift": 0,
+      "notes": [
+        [
+          "G4",
+          67
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "G2",
+          43,
+          [
+            1
+          ]
+        ],
+        [
+          "G6",
+          91
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 805425,
+      "stufen": "1–2"
+    },
+    {
+      "id": "harpsichord",
+      "label": "HARPSICHORD",
+      "gruppe": "Tasten",
+      "info": "Französisches Cembalo, brillant gezupfte Saiten",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/harpsichord/",
+      "preview": "library/harpsichord/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.16,
+      "shift": 0,
+      "notes": [
+        [
+          "D4",
+          62
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "Fs3",
+          54
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "Gs2",
+          44
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "C2",
+          36
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 626523
+    },
+    {
+      "id": "folk-harp",
+      "label": "FOLK HARP",
+      "gruppe": "Zupfinstrumente",
+      "info": "Keltische Hakenharfe, feiner intimer Zupfklang",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/folk-harp/",
+      "preview": "library/folk-harp/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "E4",
+          64
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "Gs2",
+          44
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "C2",
+          36
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 716431
+    },
+    {
+      "id": "glockenspiel",
+      "label": "GLOCKENSPIEL",
+      "gruppe": "Schlagwerk",
+      "info": "Orchester-Glockenspiel, glasklare Metallstäbe",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/glockenspiel/",
+      "preview": "library/glockenspiel/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.35,
+      "shift": 0,
+      "notes": [
+        [
+          "G4",
+          67
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "G6",
+          91,
+          [
+            1
+          ]
+        ],
+        [
+          "Gs6",
+          92,
+          [
+            2
+          ]
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 270071,
+      "stufen": "1–2"
+    },
+    {
+      "id": "xylophone",
+      "label": "XYLOPHONE",
+      "gruppe": "Schlagwerk",
+      "info": "Orchester-Xylophon, kurzer harter Holzanschlag",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/xylophone/",
+      "preview": "library/xylophone/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.2,
+      "shift": 0,
+      "notes": [
+        [
+          "G4",
+          67
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "G6",
+          91
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 120548
+    },
+    {
+      "id": "tubular-bells",
+      "label": "TUBULAR BELLS",
+      "gruppe": "Schlagwerk",
+      "info": "Röhrenglocken, festlicher langer Nachklang",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/tubular-bells/",
+      "preview": "library/tubular-bells/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.4,
+      "shift": 0,
+      "notes": [
+        [
+          "E4",
+          64,
+          [
+            1
+          ]
+        ],
+        [
+          "D4",
+          62,
+          [
+            2
+          ]
+        ],
+        [
+          "Fs4",
+          66,
+          [
+            1
+          ]
+        ],
+        [
+          "C4",
+          60,
+          [
+            2
+          ]
+        ],
+        [
+          "Gs4",
+          68,
+          [
+            2
+          ]
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "C5",
+          72,
+          [
+            1
+          ]
+        ],
+        [
+          "D5",
+          74,
+          [
+            1
+          ]
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 578818,
+      "stufen": "1–2"
+    },
+    {
+      "id": "balafon",
+      "label": "BALAFON",
+      "gruppe": "Schlagwerk",
+      "info": "Westafrikanisches Holz-Xylophon mit Resonanzkörper",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/balafon/",
+      "preview": "library/balafon/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "F4",
+          65
+        ],
+        [
+          "Cs4",
+          61
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "F6",
+          89
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 118289
+    },
+    {
+      "id": "tenor-sax",
+      "label": "TENOR SAX",
+      "gruppe": "Holzbläser",
+      "info": "Tenorsaxophon, warmer direkter Jazz- und Soloklang",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/tenor-sax/",
+      "preview": "library/tenor-sax/preview.mp3",
+      "attack": 0.018,
+      "damp": 0.14,
+      "shift": 0,
+      "notes": [
+        [
+          "E4",
+          64
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "Fs3",
+          54
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "Gs2",
+          44
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          48
+        ]
+      ],
+      "bytes": 1944562
+    },
+    {
+      "id": "ocarina",
+      "label": "OCARINA",
+      "gruppe": "Holzbläser",
+      "info": "Okarina, klarer reiner Flötenklang",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/ocarina/",
+      "preview": "library/ocarina/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.12,
+      "shift": 0,
+      "notes": [
+        [
+          "A4",
+          69
+        ],
+        [
+          "B4",
+          71
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "Cs5",
+          73
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "Ds5",
+          75
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "Cs6",
+          85
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 747625
+    },
+    {
+      "id": "kalimba",
+      "label": "KALIMBA",
+      "gruppe": "Schlagwerk",
+      "info": "Afrikanisches Daumenklavier (Kenia), warm und organisch",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/kalimba/",
+      "preview": "library/kalimba/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "Cs4",
+          61
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "B4",
+          71
+        ],
+        [
+          "Cs5",
+          73
+        ],
+        [
+          "Ds5",
+          75
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "B5",
+          83
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 335665
+    },
+    {
+      "id": "steinway-piano",
+      "label": "STEINWAY GRAND",
+      "gruppe": "Tasten",
+      "info": "Konzertflügel Steinway B, klar und voll",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/steinway-piano/",
+      "preview": "library/steinway-piano/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "E5",
+          76
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "Gs6",
+          92
+        ],
+        [
+          "As6",
+          94
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "Fs3",
+          54
+        ],
+        [
+          "D7",
+          98
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "Fs7",
+          102
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "As7",
+          106
+        ],
+        [
+          "Fs2",
+          42
+        ],
+        [
+          "D8",
+          110
+        ],
+        [
+          "D2",
+          38
+        ],
+        [
+          "Fs8",
+          114
+        ],
+        [
+          "As1",
+          34
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 1839950
+    },
+    {
+      "id": "kawai-piano",
+      "label": "KAWAI GRAND",
+      "gruppe": "Tasten",
+      "info": "Kawai-Konzertflügel, warm und ausgeglichen",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/kawai-piano/",
+      "preview": "library/kawai-piano/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "Fs3",
+          54
+        ],
+        [
+          "As5",
+          82,
+          [
+            1
+          ]
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "Fs6",
+          90
+        ],
+        [
+          "Fs2",
+          42
+        ],
+        [
+          "C7",
+          96
+        ],
+        [
+          "Ds7",
+          99
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "A1",
+          33
+        ],
+        [
+          "G7",
+          103,
+          [
+            1
+          ]
+        ],
+        [
+          "C8",
+          108
+        ],
+        [
+          "Ds1",
+          27
+        ],
+        [
+          "As0",
+          22
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 1037868
+    },
+    {
+      "id": "knight-upright",
+      "label": "KNIGHT UPRIGHT",
+      "gruppe": "Tasten",
+      "info": "Klassisches englisches Klavier, intimer Klang",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/knight-upright/",
+      "preview": "library/knight-upright/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "G4",
+          67
+        ],
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "B4",
+          71
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "Ds5",
+          75
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "Ds3",
+          51
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "B2",
+          47
+        ],
+        [
+          "F6",
+          89
+        ],
+        [
+          "F2",
+          41
+        ],
+        [
+          "A6",
+          93
+        ],
+        [
+          "Cs2",
+          37
+        ],
+        [
+          "Cs7",
+          97
+        ],
+        [
+          "A1",
+          33
+        ],
+        [
+          "F7",
+          101
+        ],
+        [
+          "F1",
+          29
+        ],
+        [
+          "A7",
+          105
+        ],
+        [
+          "C8",
+          108
+        ],
+        [
+          "Cs1",
+          25
+        ],
+        [
+          "A0",
+          21
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 1116488
+    },
+    {
+      "id": "yamaha-upright",
+      "label": "YAMAHA UPRIGHT",
+      "gruppe": "Tasten",
+      "info": "Yamaha-Klavier, direkt und brillant",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/yamaha-upright/",
+      "preview": "library/yamaha-upright/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "C4",
+          60
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "G2",
+          43
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "G1",
+          31
+        ],
+        [
+          "G6",
+          91
+        ],
+        [
+          "C1",
+          24
+        ],
+        [
+          "C7",
+          96,
+          [
+            2
+          ]
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 585433
+    },
+    {
+      "id": "pipe-organ",
+      "label": "PIPE ORGAN",
+      "gruppe": "Tasten",
+      "info": "Kirchenorgel mit sanftem und vollem Register",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/pipe-organ/",
+      "preview": "library/pipe-organ/preview.mp3",
+      "attack": 0.02,
+      "damp": 0.32,
+      "shift": 0,
+      "notes": [
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "Ds5",
+          75
+        ],
+        [
+          "Fs3",
+          54
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "Ds3",
+          51
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "A2",
+          45
+        ],
+        [
+          "Ds6",
+          87
+        ],
+        [
+          "Fs2",
+          42
+        ],
+        [
+          "Fs6",
+          90
+        ],
+        [
+          "Ds2",
+          39
+        ],
+        [
+          "A6",
+          93
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 1686277
+    },
+    {
+      "id": "renaissance-organ",
+      "label": "RENAISSANCE ORGAN",
+      "gruppe": "Tasten",
+      "info": "Historische Renaissance-Orgel (8'- und Vollregister)",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/renaissance-organ/",
+      "preview": "library/renaissance-organ/preview.mp3",
+      "attack": 0.02,
+      "damp": 0.3,
+      "shift": 0,
+      "notes": [
+        [
+          "E4",
+          64
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "Gs2",
+          44
+        ],
+        [
+          "Fs2",
+          42
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "D2",
+          38
+        ],
+        [
+          "C2",
+          36
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 1805134
+    },
+    {
+      "id": "harpsichord-flemish",
+      "label": "HARPSICHORD FLEMISH",
+      "gruppe": "Tasten",
+      "info": "Flämisches Cembalo, perlend mit zwei Registern",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/harpsichord-flemish/",
+      "preview": "library/harpsichord-flemish/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "E4",
+          64
+        ],
+        [
+          "D4",
+          62,
+          [
+            1
+          ]
+        ],
+        [
+          "C4",
+          60,
+          [
+            1
+          ]
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "As4",
+          70,
+          [
+            1
+          ]
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "Cs5",
+          73,
+          [
+            2
+          ]
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "Cs3",
+          49,
+          [
+            2
+          ]
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "Fs2",
+          42
+        ],
+        [
+          "E6",
+          88,
+          [
+            2
+          ]
+        ],
+        [
+          "D2",
+          38,
+          [
+            1
+          ]
+        ],
+        [
+          "Gs6",
+          92,
+          [
+            2
+          ]
+        ],
+        [
+          "As1",
+          34,
+          [
+            1
+          ]
+        ],
+        [
+          "C7",
+          96,
+          [
+            2
+          ]
+        ],
+        [
+          "Fs1",
+          30,
+          [
+            1
+          ]
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 941282
+    },
+    {
+      "id": "harpsichord-english",
+      "label": "HARPSICHORD ENGLISH",
+      "gruppe": "Tasten",
+      "info": "Englisches Cembalo (Laute & Normalregister)",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/harpsichord-english/",
+      "preview": "library/harpsichord-english/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "D4",
+          62
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "Fs3",
+          54
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "C3",
+          48,
+          [
+            2
+          ]
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "Fs2",
+          42
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "As1",
+          34
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 997214
+    },
+    {
+      "id": "harpsichord-italian",
+      "label": "HARPSICHORD ITALIAN",
+      "gruppe": "Tasten",
+      "info": "Italienisches Cembalo, klar und präsent",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/harpsichord-italian/",
+      "preview": "library/harpsichord-italian/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "As3",
+          58
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "Cs4",
+          61
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "Cs3",
+          49
+        ],
+        [
+          "B2",
+          47
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "B4",
+          71
+        ],
+        [
+          "Gs2",
+          44
+        ],
+        [
+          "Fs2",
+          42
+        ],
+        [
+          "Ds5",
+          75
+        ],
+        [
+          "Ds2",
+          39
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "B1",
+          35
+        ],
+        [
+          "As1",
+          34
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "Fs1",
+          30
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 640497
+    },
+    {
+      "id": "harpsichord-classic",
+      "label": "HARPSICHORD CLASSIC",
+      "gruppe": "Tasten",
+      "info": "Klassisches Cembalo, silbriger Obertonklang",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/harpsichord-classic/",
+      "preview": "library/harpsichord-classic/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "C4",
+          60
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "Cs3",
+          49
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "Ds5",
+          75
+        ],
+        [
+          "G2",
+          43
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "D2",
+          38
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "B1",
+          35
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "Gs1",
+          32
+        ],
+        [
+          "F6",
+          89
+        ],
+        [
+          "F1",
+          29
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 736833
+    },
+    {
+      "id": "tx81z-fm-piano",
+      "label": "TX81Z FM PIANO",
+      "gruppe": "Tasten",
+      "info": "Klassisches 80er-FM-E-Piano (Yamaha TX81Z)",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/tx81z-fm-piano/",
+      "preview": "library/tx81z-fm-piano/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "Gs6",
+          92
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "C7",
+          96
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "E7",
+          100
+        ],
+        [
+          "Gs1",
+          32
+        ],
+        [
+          "Gs7",
+          104
+        ],
+        [
+          "E1",
+          28
+        ],
+        [
+          "C8",
+          108
+        ],
+        [
+          "C1",
+          24
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 942960
+    },
+    {
+      "id": "tx81z-piano1",
+      "label": "TX81Z PIANO 1",
+      "gruppe": "Tasten",
+      "info": "Digitales FM-Piano mit perkussivem Anschlag",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/tx81z-piano1/",
+      "preview": "library/tx81z-piano1/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "Gs6",
+          92
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "C7",
+          96
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "E7",
+          100
+        ],
+        [
+          "Gs1",
+          32
+        ],
+        [
+          "Gs7",
+          104
+        ],
+        [
+          "E1",
+          28
+        ],
+        [
+          "C8",
+          108
+        ],
+        [
+          "C1",
+          24
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 1009921
+    },
+    {
+      "id": "tx81z-clavisynth",
+      "label": "TX81Z CLAVISYNTH",
+      "gruppe": "Tasten",
+      "info": "Funkiges FM-Clavinet / Synth-Keyboard",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/tx81z-clavisynth/",
+      "preview": "library/tx81z-clavisynth/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.22,
+      "shift": 0,
+      "notes": [
+        [
+          "C4",
+          60
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "Gs2",
+          44
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "Gs1",
+          32
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "E1",
+          28
+        ],
+        [
+          "Gs6",
+          92
+        ],
+        [
+          "C1",
+          24
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 690573
+    },
+    {
+      "id": "violin-pizz",
+      "label": "VIOLIN PIZZICATO",
+      "gruppe": "Streicher",
+      "info": "Gezupfte Geigengruppe, knackig und lebendig",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/violin-pizz/",
+      "preview": "library/violin-pizz/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "A4",
+          69
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "D6",
+          86
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 207761
+    },
+    {
+      "id": "viola-pizz",
+      "label": "VIOLA PIZZICATO",
+      "gruppe": "Streicher",
+      "info": "Gezupfte Bratschen, warm und mittig",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/viola-pizz/",
+      "preview": "library/viola-pizz/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "A4",
+          69
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "F4",
+          65
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "D6",
+          86,
+          [
+            1
+          ]
+        ],
+        [
+          "C3",
+          48
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 196902
+    },
+    {
+      "id": "cello-pizz",
+      "label": "CELLO PIZZICATO",
+      "gruppe": "Streicher",
+      "info": "Gezupfte Cellogruppe, rund und tragend",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/cello-pizz/",
+      "preview": "library/cello-pizz/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "A3",
+          57
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "F3",
+          53
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "B2",
+          47
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "G2",
+          43
+        ],
+        [
+          "B4",
+          71
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "C2",
+          36
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 296339
+    },
+    {
+      "id": "contrabass-pizz",
+      "label": "BASS PIZZICATO",
+      "gruppe": "Streicher",
+      "info": "Gezupfter Kontrabass, tief und holzig",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/contrabass-pizz/",
+      "preview": "library/contrabass-pizz/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.3,
+      "shift": -12,
+      "notes": [
+        [
+          "Fs2",
+          42,
+          [
+            1
+          ]
+        ],
+        [
+          "E2",
+          40
+        ],
+        [
+          "Gs2",
+          44,
+          [
+            1
+          ]
+        ],
+        [
+          "A2",
+          45,
+          [
+            1
+          ]
+        ],
+        [
+          "D2",
+          38,
+          [
+            1
+          ]
+        ],
+        [
+          "C2",
+          36
+        ],
+        [
+          "Cs3",
+          49,
+          [
+            1
+          ]
+        ],
+        [
+          "As1",
+          34
+        ],
+        [
+          "E3",
+          52,
+          [
+            1
+          ]
+        ],
+        [
+          "G1",
+          31
+        ],
+        [
+          "Fs1",
+          30
+        ],
+        [
+          "E1",
+          28
+        ],
+        [
+          "Gs3",
+          56,
+          [
+            1
+          ]
+        ],
+        [
+          "B3",
+          59,
+          [
+            1
+          ]
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 227902
+    },
+    {
+      "id": "psaltery-bowed",
+      "label": "PSALTERY BOWED",
+      "gruppe": "Streicher",
+      "info": "Gestrichenes Psalterium, schwebend und ätherisch",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/psaltery-bowed/",
+      "preview": "library/psaltery-bowed/preview.mp3",
+      "attack": 0.03,
+      "damp": 0.38,
+      "shift": 0,
+      "notes": [
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "Fs6",
+          90
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 628420
+    },
+    {
+      "id": "dan-tranh",
+      "label": "DAN TRANH",
+      "gruppe": "Zupfinstrumente",
+      "info": "Vietnamesische Wölbbrettzither, perlend und klar",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/dan-tranh/",
+      "preview": "library/dan-tranh/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.32,
+      "shift": 0,
+      "notes": [
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "Cs4",
+          61
+        ],
+        [
+          "B4",
+          71
+        ],
+        [
+          "B3",
+          59,
+          [
+            2
+          ]
+        ],
+        [
+          "Cs5",
+          73
+        ],
+        [
+          "Ds5",
+          75
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "Fs3",
+          54
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "Ds3",
+          51
+        ],
+        [
+          "Cs3",
+          49
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "B2",
+          47
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 498965
+    },
+    {
+      "id": "strumstick",
+      "label": "STRUMSTICK",
+      "gruppe": "Zupfinstrumente",
+      "info": "Dreisaitige Folk-Zupflaute, luftig und akustisch",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/strumstick/",
+      "preview": "library/strumstick/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "G4",
+          67
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "B4",
+          71
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "Cs4",
+          61
+        ],
+        [
+          "Cs5",
+          73
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "Fs3",
+          54
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "D3",
+          50
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 724330
+    },
+    {
+      "id": "psaltery-plucked",
+      "label": "PSALTERY PLUCKED",
+      "gruppe": "Zupfinstrumente",
+      "info": "Gezupftes Psalterium, mittelalterlich und hell",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/psaltery-plucked/",
+      "preview": "library/psaltery-plucked/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.3,
+      "shift": 0,
+      "notes": [
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "Fs6",
+          90
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 313432
+    },
+    {
+      "id": "saxello",
+      "label": "SAXELLO",
+      "gruppe": "Holzbläser",
+      "info": "Seltenes gebogenes Sopransaxophon, singend und direkt",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/saxello/",
+      "preview": "library/saxello/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "D5",
+          74
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "As3",
+          58
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 827510
+    },
+    {
+      "id": "soprano-recorder",
+      "label": "SOPRANO RECORDER",
+      "gruppe": "Holzbläser",
+      "info": "Barocke Sopranblockflöte, hell und klar",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/soprano-recorder/",
+      "preview": "library/soprano-recorder/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "C6",
+          84
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "Fs6",
+          90
+        ],
+        [
+          "G6",
+          91
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "As6",
+          94
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 599829
+    },
+    {
+      "id": "tenor-recorder",
+      "label": "TENOR RECORDER",
+      "gruppe": "Holzbläser",
+      "info": "Barocke Tenorblockflöte, warm und holzig",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/tenor-recorder/",
+      "preview": "library/tenor-recorder/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "C5",
+          72
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "C6",
+          84
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 563406
+    },
+    {
+      "id": "bass-recorder",
+      "label": "BASS RECORDER",
+      "gruppe": "Holzbläser",
+      "info": "Barocke Bassblockflöte, weich und tief",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/bass-recorder/",
+      "preview": "library/bass-recorder/preview.mp3",
+      "attack": 0.018,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "Fs3",
+          54
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 476134
+    },
+    {
+      "id": "ocarina-small",
+      "label": "SMALL OCARINA",
+      "gruppe": "Holzbläser",
+      "info": "Kleine hohe Ton-Okarina, zart und glockenrein",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/ocarina-small/",
+      "preview": "library/ocarina-small/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "G6",
+          91
+        ],
+        [
+          "Gs6",
+          92
+        ],
+        [
+          "F6",
+          89
+        ],
+        [
+          "A6",
+          93
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "As6",
+          94
+        ],
+        [
+          "B6",
+          95
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "As5",
+          82
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 431250
+    },
+    {
+      "id": "harmonica-c",
+      "label": "HARMONICA C",
+      "gruppe": "Holzbläser",
+      "info": "Hohner Special 20 Mundharmonika in C, bluesig und warm",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/harmonica-c/",
+      "preview": "library/harmonica-c/preview.mp3",
+      "attack": 0.012,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "G5",
+          79
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "G4",
+          67,
+          [
+            1
+          ]
+        ],
+        [
+          "G6",
+          91
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "C7",
+          96
+        ],
+        [
+          "C4",
+          60
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 579789
+    },
+    {
+      "id": "harmonica-f",
+      "label": "HARMONICA F",
+      "gruppe": "Holzbläser",
+      "info": "Hohner Special 20 Mundharmonika in F, strahlend",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/harmonica-f/",
+      "preview": "library/harmonica-f/preview.mp3",
+      "attack": 0.012,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "C6",
+          84
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "F6",
+          89
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "A6",
+          93,
+          [
+            2
+          ]
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "C7",
+          96
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "F7",
+          101,
+          [
+            2
+          ]
+        ],
+        [
+          "F4",
+          65
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 596813
+    },
+    {
+      "id": "harmonica-super64",
+      "label": "HARMONICA SUPER 64",
+      "gruppe": "Holzbläser",
+      "info": "Chromatische Hohner Super 64, voll und ausdrucksstark",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/harmonica-super64/",
+      "preview": "library/harmonica-super64/preview.mp3",
+      "attack": 0.012,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "C5",
+          72
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "G6",
+          91
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 793423
+    },
+    {
+      "id": "old-trombone",
+      "label": "VINTAGE TROMBONE",
+      "gruppe": "Blechbläser",
+      "info": "Historische Posaune, markant und kernig",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/old-trombone/",
+      "preview": "library/old-trombone/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "F3",
+          53
+        ],
+        [
+          "Ds3",
+          51
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "As2",
+          46
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "A2",
+          45
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "G2",
+          43
+        ],
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "F2",
+          41
+        ],
+        [
+          "F4",
+          65
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 1092960
+    },
+    {
+      "id": "trumpet-harmon",
+      "label": "TRUMPET HARMON",
+      "gruppe": "Blechbläser",
+      "info": "Trompete mit Harmon-Dämpfer, jazzig und intim",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/trumpet-harmon/",
+      "preview": "library/trumpet-harmon/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "As4",
+          70
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "As3",
+          58
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 691940
+    },
+    {
+      "id": "trumpet-straight",
+      "label": "TRUMPET STRAIGHT",
+      "gruppe": "Blechbläser",
+      "info": "Trompete mit Spitzdämpfer, scharf und fokussiert",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/trumpet-straight/",
+      "preview": "library/trumpet-straight/preview.mp3",
+      "attack": 0.015,
+      "damp": 0.25,
+      "shift": 0,
+      "notes": [
+        [
+          "As4",
+          70
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "As3",
+          58
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 700868
+    },
+    {
+      "id": "french-horn-mute",
+      "label": "FRENCH HORN MUTE",
+      "gruppe": "Blechbläser",
+      "info": "Gedämpftes Waldhorn, geheimnisvoll und fern",
+      "quelle": "Versilian Studios (VSCO 2 CE)",
+      "lizenz": "CC0",
+      "path": "library/french-horn-mute/",
+      "preview": "library/french-horn-mute/preview.mp3",
+      "attack": 0.018,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "F3",
+          53
+        ],
+        [
+          "D5",
+          74,
+          [
+            1
+          ]
+        ],
+        [
+          "Ds3",
+          51
+        ],
+        [
+          "F5",
+          77,
+          [
+            1
+          ]
+        ],
+        [
+          "As2",
+          46
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 566698
+    },
+    {
+      "id": "timpani",
+      "label": "TIMPANI",
+      "gruppe": "Schlagwerk",
+      "info": "Orchesterpauken, tief und resonant",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/timpani/",
+      "preview": "library/timpani/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.35,
+      "shift": -12,
+      "notes": [
+        [
+          "D3",
+          50
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "B2",
+          47
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "Fs2",
+          42
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 206660
+    },
+    {
+      "id": "wine-glasses",
+      "label": "WINE GLASSES",
+      "gruppe": "Schlagwerk",
+      "info": "Gespielte Weingläser, kristallin und schwebend",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/wine-glasses/",
+      "preview": "library/wine-glasses/preview.mp3",
+      "attack": 0.04,
+      "damp": 0.45,
+      "shift": 0,
+      "notes": [
+        [
+          "As5",
+          82
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "Ds5",
+          75
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 200321
+    },
+    {
+      "id": "hand-chimes",
+      "label": "HAND CHIMES",
+      "gruppe": "Schlagwerk",
+      "info": "Klangstäbe / Hand Chimes, klar und obertonreich",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/hand-chimes/",
+      "preview": "library/hand-chimes/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.4,
+      "shift": 0,
+      "notes": [
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "Gs5",
+          80
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "Fs6",
+          90
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "Gs6",
+          92
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "As6",
+          94
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "C7",
+          96
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 410482
+    },
+    {
+      "id": "tubular-bells-2",
+      "label": "TUBULAR BELLS 2",
+      "gruppe": "Schlagwerk",
+      "info": "Röhrenglocken (Set 2), festlich mit zwei Anschlägen",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/tubular-bells-2/",
+      "preview": "library/tubular-bells-2/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.42,
+      "shift": 0,
+      "notes": [
+        [
+          "A5",
+          81
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "C6",
+          84
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "D6",
+          86
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "F6",
+          89
+        ],
+        [
+          "C5",
+          72
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 741972
+    },
+    {
+      "id": "tubular-glock",
+      "label": "TUBULAR GLOCK",
+      "gruppe": "Schlagwerk",
+      "info": "Röhren-Glockenspiel, zart und silbrig",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/tubular-glock/",
+      "preview": "library/tubular-glock/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.35,
+      "shift": 0,
+      "notes": [
+        [
+          "D4",
+          62
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "A4",
+          69
+        ]
+      ],
+      "levels": [
+        [
+          2,
+          110
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "bytes": 427567
+    },
+    {
+      "id": "kalimba-tanzania",
+      "label": "KALIMBA TANZANIA",
+      "gruppe": "Schlagwerk",
+      "info": "Daumenklavier aus Tansania, warm und perkussiv",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/kalimba-tanzania/",
+      "preview": "library/kalimba-tanzania/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "Cs5",
+          73
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "F4",
+          65
+        ],
+        [
+          "As5",
+          82
+        ],
+        [
+          "Cs4",
+          61
+        ],
+        [
+          "Cs6",
+          85
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "E6",
+          88
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "Gs6",
+          92
+        ],
+        [
+          "Ds3",
+          51
+        ],
+        [
+          "Cs3",
+          49
+        ],
+        [
+          "Cs7",
+          97
+        ],
+        [
+          "Gs2",
+          44
+        ],
+        [
+          "G2",
+          43
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 378740
+    },
+    {
+      "id": "mbira-mavembe",
+      "label": "MBIRA MAVEMBE",
+      "gruppe": "Schlagwerk",
+      "info": "Mbira Mavembe (Simbabwe, Low G), metallisch-warm",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/mbira-mavembe/",
+      "preview": "library/mbira-mavembe/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "F4",
+          65
+        ],
+        [
+          "Ds4",
+          63
+        ],
+        [
+          "G4",
+          67
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "Cs5",
+          73
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "G3",
+          55
+        ],
+        [
+          "F3",
+          53
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "G5",
+          79
+        ],
+        [
+          "D3",
+          50
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "C3",
+          48
+        ],
+        [
+          "As2",
+          46
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 780352
+    },
+    {
+      "id": "mbira-nyamaropa",
+      "label": "MBIRA NYAMAROPA",
+      "gruppe": "Schlagwerk",
+      "info": "Mbira dzaVadzimu Nyamaropa (Simbabwe), tief und magisch",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/mbira-nyamaropa/",
+      "preview": "library/mbira-nyamaropa/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "Gs4",
+          68
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "Fs4",
+          66
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "Cs5",
+          73
+        ],
+        [
+          "Cs4",
+          61
+        ],
+        [
+          "Ds5",
+          75
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "B3",
+          59
+        ],
+        [
+          "Fs5",
+          78
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "Gs3",
+          56
+        ],
+        [
+          "A5",
+          81
+        ],
+        [
+          "B5",
+          83
+        ],
+        [
+          "E3",
+          52
+        ],
+        [
+          "Ds3",
+          51
+        ],
+        [
+          "Cs6",
+          85
+        ],
+        [
+          "As2",
+          46
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 418128
+    },
+    {
+      "id": "nyunga-nyunga",
+      "label": "NYUNGA NYUNGA",
+      "gruppe": "Schlagwerk",
+      "info": "Nyunga-Nyunga-Mbira aus Mosambik, hell und rhythmisch",
+      "quelle": "Versilian Studios (VCSL)",
+      "lizenz": "CC0",
+      "path": "library/nyunga-nyunga/",
+      "preview": "library/nyunga-nyunga/preview.mp3",
+      "attack": 0.002,
+      "damp": 0.28,
+      "shift": 0,
+      "notes": [
+        [
+          "G4",
+          67
+        ],
+        [
+          "F4",
+          65
+        ],
+        [
+          "A4",
+          69
+        ],
+        [
+          "E4",
+          64
+        ],
+        [
+          "As4",
+          70
+        ],
+        [
+          "D4",
+          62
+        ],
+        [
+          "C5",
+          72
+        ],
+        [
+          "C4",
+          60
+        ],
+        [
+          "D5",
+          74
+        ],
+        [
+          "As3",
+          58
+        ],
+        [
+          "E5",
+          76
+        ],
+        [
+          "A3",
+          57
+        ],
+        [
+          "F5",
+          77
+        ],
+        [
+          "F3",
+          53
+        ]
+      ],
+      "levels": [
+        [
+          1,
+          95
+        ]
+      ],
+      "bytes": 456566
+    }
+  ],
+  "salamanderBytes": 6116607,
+  "maxBytesLimit": 12233214
 }
