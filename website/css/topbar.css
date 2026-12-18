@@ -1,4 +1,4 @@
-/* NXTSND Website · gemeinsame Kopfzeile (Logo, Menü, EN/DE, Hell/Dunkel).
+/* NXTSND Website · gemeinsame Kopfzeile (Logo, Menü, EN/DE, Hell/Dunkel) und Fußzeile.
    Gilt für alle Website-Seiten, auch für NXTDB. Gebaut wird sie von js/module.js.
    Die Farben kommen aus den Variablen der jeweiligen Seite (--bg, --line, --strong, --text, --text2, --subtle, --accent, --accent-contrast).
    [Claude – KI-Partner, 18.12.2026, Issue #25] */
@@ -22,6 +22,19 @@
 }
 .topbar .btn:hover { border-color: var(--strong); }
 .topbar .btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+
+/* Fußzeile, auf jeder Seite gleich */
+.sitefoot {
+  max-width: 1240px; margin: 24px auto 0; padding: 22px 16px 30px;
+  border-top: 1px solid var(--line); color: var(--text2); font-size: 13px;
+  display: grid; gap: 14px;
+}
+.sitefoot a { color: var(--text2); text-decoration: none; }
+.sitefoot a:hover { color: var(--accent); }
+.sitefoot .foot-brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sitefoot .logo { font-size: 13px; }
+.sitefoot .foot-nav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-weight: 700; letter-spacing: .04em; font-size: 12px; }
+.sitefoot .foot-meta { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 12px; }
 
 /* Handy: Menü in zwei Zeilen zu je drei Punkten, damit alles sichtbar ist (vorher war VISUALS abgeschnitten). */
 @media (max-width: 640px) {

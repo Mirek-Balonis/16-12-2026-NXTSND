@@ -37,8 +37,8 @@ var MODULES = [
     en: 'The open tool database: synthesizers, DAWs, effects, sound libraries and open hardware.',
     de: 'Die offene Werkzeug-Datenbank: Synthesizer, DAWs, Effekte, Sound-Bibliotheken und offene Hardware.' },
   { href: '../Studio.html', name: 'STUDIO',
-    en: 'Make music in the browser: Drum, Analog, Acoustic and the master clock.',
-    de: 'Musik im Browser machen: Drum, Analog, Acoustic und die Master-Clock.' },
+    en: 'Make music in the browser: Drum and Analog play in sync on one master clock.',
+    de: 'Musik im Browser machen: Drum und Analog laufen synchron auf einer Master-Clock.' },
   { href: 'workshops.html', name: 'WORKSHOPS',
     en: 'Tutorials and live events for Bitwig, Ableton, Maschine, modular hardware and open DSP.',
     de: 'Tutorials und Live-Termine zu Bitwig, Ableton, Maschine, Modular-Hardware und Open-DSP.' },
@@ -53,11 +53,12 @@ function render() {
 
   var hero = el('section', 'panel hero', null, app);
   var t = el('div', '', null, hero);
-  el('h1', '', tr('Learn to make music', 'Musik machen lernen'), t);
+  // Versprechen und Haupt-Knopf: Mireks Wahl vom 18.12.2026 (Issue #27).
+  el('h1', '', tr('Understand electronic music and make it yourself', 'Elektronische Musik verstehen und selbst machen'), t);
   el('div', 'eyebrow', 'NXTSND · ' + tr('Network for music technology.', 'Netzwerk für Musiktechnologie.'), t);
   var acts = el('div', 'row', null, hero);
-  link('btn primary', 'STORIES', 'stories.html', acts);
-  link('btn', tr('Open studio', 'Studio öffnen'), '../Studio.html', acts);
+  link('btn primary', tr('Play in the studio now', 'Jetzt im Studio spielen'), '../Studio.html', acts);
+  link('btn', tr('Read a story', 'Story lesen'), 'stories.html', acts);
 
   var grid = el('section', 'modules', null, app);
   MODULES.forEach(function (m) {

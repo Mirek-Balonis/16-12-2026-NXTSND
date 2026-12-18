@@ -305,5 +305,26 @@
       b.textContent = m ? "EXPAND ▾" : "MINIMAL ▴";
       b.setAttribute("aria-expanded", String(!m));
     };
+  </script><script>
+    // Weg zurück zur Website (Claude – KI-Partner, 18.12.2026, Issue #25).
+    // Nur wenn diese Datei allein geöffnet ist: Das Wort NXTSND (bzw. NXT) im Titel wird ein Link zur Website.
+    // Im Studio (eingebettet) passiert nichts; Klang, Regler und Synchronität werden nicht berührt.
+    (() => {
+      if (window.top !== window) return;
+      const h = document.querySelector("h1");
+      const t = h && h.firstChild;
+      if (!t || t.nodeType !== 3) return;
+      const m = t.textContent.match(/^(\s*)(NXTSND|NXT)/);
+      if (!m) return;
+      const a = document.createElement("a");
+      a.href = "website/index.html";
+      a.title = "Zur NXTSND-Website";
+      a.setAttribute("aria-label", "Zur NXTSND-Website");
+      a.textContent = m[2];
+      a.style.color = "inherit";
+      a.style.textDecoration = "none";
+      t.textContent = t.textContent.slice(m[0].length);
+      h.insertBefore(a, t);
+    })();
   </script></html
 >
