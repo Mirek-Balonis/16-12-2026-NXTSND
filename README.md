@@ -26,7 +26,7 @@ Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Or
 
 Dazu kommen:
 
-- **index.html** – Startseite des Online-Links, leitet direkt zu Studio.html weiter.
+- **index.html** – Startseite des Online-Links, leitet seit 18.12.2026 zur Website-Startseite `website/index.html` weiter (vorher direkt zu Studio.html). Das Studio ist von dort einen Klick entfernt.
 - **library/** – Klangbibliothek: alle Klangdateien, ein Unterordner je Instrument. Übersicht und Regeln in `library/README.md`.
 - **buch/** – deutsche Ausgabe des Buchs (Word) und Kapitel 2 als Audio.
 - **archiv/** – ältere Projektstände, die nicht mehr benutzt werden (z. B. `archiv/src.zip`, ein früheres React-Projekt). Nichts darin wird vom Studio geladen.
