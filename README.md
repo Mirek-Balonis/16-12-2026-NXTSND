@@ -25,6 +25,7 @@ Das Projekt besteht zunächst aus vier HTML-Hauptdateien in einem gemeinsamen Or
 - **Acoustic.html** – eigenständiges akustisches Instrument (Piano, Cello, Harp und viele mehr), im Studio eingebunden
 - **Synth.html** – NXT SYNTH, polyphoner Synthesizer mit 9 Sounds und RIFF GEN (seit 18.12.2026, Abschnitt 15)
 - **Riffer.html** – NXT RIFFER, Pattern-Riffer mit Spuren PITCH, LENGTH, LOUD, REPEAT (seit 18.12.2026, Abschnitt 15)
+- **Ripper.html** – NXT RIPPER, Sample-Chopper mit 16 Bänken Voices & Noises in je 8 Slices (seit 18.12.2026, Abschnitt 16)
 
 Dazu kommen:
 
@@ -547,7 +548,7 @@ Status: Planung vorbereitet, Originaldateien noch nicht verfügbar bzw. geprüft
 
 ## 15. NXT SYNTH und NXT RIFFER (Claude, 18.12.2026)
 
-Auf Mireks Wunsch von der Website https://nxtsnd.page.gd/ (STUDIO → Riffer und Synth) als eigenständige Instrumente nachgebaut. Beide halten die Instrumenten-Vorlage aus Abschnitt 6 ein: Master-Clock, Master-Tempo, gemeinsame Tonleiter (KEYS), Studio-Keyboard, EXPAND/MINIMAL, Namenszeile. Im Studio sind sie über die Instrument-Auswahl im Mixer wählbar (Kürzel **SY** und **R**). Der Code der Website ist eine fertig gebaute App; deshalb sind die Instrumente nach Aussehen und Funktion neu geschrieben, nicht Zeile für Zeile kopiert.
+Auf Mireks Wunsch von der Website https://nxtsnd.page.gd/ (STUDIO → Riffer und Synth) als eigenständige Instrumente nachgebaut. Beide halten die Instrumenten-Vorlage aus Abschnitt 6 ein: Master-Clock, Master-Tempo, gemeinsame Tonleiter (KEYS), Studio-Keyboard, EXPAND/MINIMAL, Namenszeile. Im Studio sind sie über die Instrument-Auswahl im Mixer wählbar (Kürzel **SY** und **RF**). Der Code der Website ist eine fertig gebaute App; deshalb sind die Instrumente nach Aussehen und Funktion neu geschrieben, nicht Zeile für Zeile kopiert.
 
 ### NXT SYNTH (Synth.html)
 
@@ -572,6 +573,20 @@ Auf Mireks Wunsch von der Website https://nxtsnd.page.gd/ (STUDIO → Riffer und
 
 - Mit Ton prüfen (bisher nur im Browser ohne Lautsprecher getestet).
 - Die Website-Version des Riffers steuert andere Spuren an; hier hat der Riffer seinen eigenen Klang. Soll er später ein anderes Instrument im Studio spielen, wird die Vorlage dafür erweitert.
+
+## 16. NXT RIPPER (Claude, 18.12.2026)
+
+Nachbau von MODULE 03 · SAMPLE CHOPPER „RIPPER“ der Website (nxtsnd.ai.studio). Hält die Instrumenten-Vorlage aus Abschnitt 6 ein; im Studio wählbar mit Kürzel **RP**. Der Ripper hat keine Tonhöhe und deshalb keine ROOT-/SCALE-Listen – die gemeinsame Tonleiter betrifft ihn nicht.
+
+- **VOICES & NOISES:** 16 Bänke wie auf der Website (01 Kraftwerk — Robot Vocoder … 16 Choir — Voices & Breath FX), jede mit eigenem Tempo und 8 gleich langen Slices (je ein Schlag). Die Bank-Namen beschreiben den Stil. **Alle Klänge werden im Browser erzeugt** – Stimmen per Formant-Synthese (Silben wie RO-, -BOT, MU-, -SIK), Geräusche aus Rauschen und Oszillatoren (Sirenen, Horn, Crowd, Scratches, Glitches, Funk …). Es sind keine fremden Aufnahmen enthalten. Eine Bank wird beim ersten Wählen in Sekundenbruchteilen berechnet.
+- **LOAD SAMPLE:** eigene Audiodatei laden; sie wird in 8 gleiche Slices geschnitten (Bank „EIGENES SAMPLE“).
+- **MATCH:** allein geöffnet stellt MATCH das Tempo auf das Bank-Tempo; im Studio (Master-Tempo) wird stattdessen Rate/Pitch angepasst.
+- **Wellenform** mit den 8 Slices, der gespielte Slice leuchtet auf.
+- **Raster 8 × 16:** Zeilen = Slices P1–P8 (Name des Slices links), Klick setzt einen Schlag. **SLICE PADS** P1–P8 zum Live-Spielen, am Computer Tasten 1–8. Das Studio-Keyboard spielt P1–P8 auf den weißen Tasten ab C.
+- **SOUND:** Cutoff, Rate/Pitch (25–200 %), Slice Len (5–100 %), Delay, Volume; CHOKE (neuer Slice beendet den alten), REVERSE (jeder Slice rückwärts).
+- **GENERATE / STEPS:** EUCLID (HITS, ROTATE, SPREAD = auf wie viele Slices verteilt), RANDOM, CLEAR, UNDO; BPM, RATE, STEPS.
+
+Hinweis: Anfangs wurde „Ripper“ als „Riffer“ verstanden; deshalb gibt es beide Instrumente (Abschnitt 15 und 16).
 
 ## Projektteam
 
