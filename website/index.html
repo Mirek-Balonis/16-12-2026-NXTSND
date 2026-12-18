@@ -53,11 +53,12 @@ function render() {
 
   var hero = el('section', 'panel hero', null, app);
   var t = el('div', '', null, hero);
-  el('h1', '', tr('Learn to make music', 'Musik machen lernen'), t);
+  // Versprechen und Haupt-Knopf: Mireks Wahl vom 18.12.2026 (Issue #27).
+  el('h1', '', tr('Understand electronic music and make it yourself', 'Elektronische Musik verstehen und selbst machen'), t);
   el('div', 'eyebrow', 'NXTSND · ' + tr('Network for music technology.', 'Netzwerk für Musiktechnologie.'), t);
   var acts = el('div', 'row', null, hero);
-  link('btn primary', 'STORIES', 'stories.html', acts);
-  link('btn', tr('Open studio', 'Studio öffnen'), '../Studio.html', acts);
+  link('btn primary', tr('Play in the studio now', 'Jetzt im Studio spielen'), '../Studio.html', acts);
+  link('btn', tr('Read a story', 'Story lesen'), 'stories.html', acts);
 
   var grid = el('section', 'modules', null, app);
   MODULES.forEach(function (m) {
