@@ -303,6 +303,12 @@
     .lane:nth-child(2) .timeline i.note {
       background: #508d83;
     }
+    .lane:nth-child(3) .timeline i.note {
+      background: #c18b49;
+    }
+    #tabs button.muted-tab {
+      opacity: 0.52;
+    }
     #frames iframe {
       width: 100%;
       border: 0;
@@ -887,19 +893,14 @@
     }
     html body main #stop {
       display: none !important;
-    }
-    /* NXTSND oben links führt zurück zur Website (Claude – KI-Partner, Issue #25). Sieht aus wie vorher. */
-    main > header > strong > a {
-      color: inherit;
-      text-decoration: none;
     }</style
   ><main
     ><h1>NXTSND STUDIO</h1><small>MODULAR MIXING CONSOLE / 4 MINI TRACKS</small
     ><header
-      ><strong><a href="website/index.html" title="Zur NXTSND-Website" aria-label="Zur NXTSND-Website">NXTSND</a></strong><div class="bar" id="tabs"></div><button id="enable" title="Audio an" aria-label="Audio an">♪</button
+      ><strong>NXTSND</strong><div class="bar" id="tabs"></div><button id="enable" title="Audio an" aria-label="Audio an">♪</button
       ><select id="theme" aria-label="Theme"
         ><option>CLASSIC</option
-        ><option>STUDIO</option></select
+        ><option selected>STUDIO</option></select
       ><label title="Tempo (BPM)"
         >♩
         <input
@@ -1003,8 +1004,45 @@
       c.ds.gain.value = +c.d.value;
       c.rs.gain.value = +c.r.value;
     }
+    function syncNavState() {
+      let anySolo = channels.some((x) => x.solo);
+      channels.forEach((c, i) => {
+        c.muteButton?.classList.toggle("on", !!c.mute);
+        c.soloButton?.classList.toggle("on", !!c.solo);
+        c.navMute?.classList.toggle("on", !!c.mute);
+        c.navSolo?.classList.toggle("on", !!c.solo);
+        c.navMute?.setAttribute("aria-pressed", String(!!c.mute));
+        c.navSolo?.setAttribute("aria-pressed", String(!!c.solo));
+        const silenced = !!c.mute || (anySolo && !c.solo);
+        c.tabWrap?.classList.toggle("is-muted", silenced);
+        c.tabWrap?.classList.toggle("is-solo", !!c.solo);
+        c.tab?.classList.toggle("muted-tab", silenced);
+        updateTabLabel(c, i);
+      });
+    }
     function all() {
-      channels.forEach((_, i) => apply(i));
+      channels.forEach((c, i) => apply(i));
+      syncNavState();
+    }
+    function shortTag(file) {
+      if (!file) return "";
+      const base = file.replace(".html", "").toUpperCase();
+      return base === "ACOUSTIC" ? "AC" : base.charAt(0);
+    }
+    function instrumentLabel(file, i) {
+      if (!file) return "CH " + (i + 1);
+      return file.replace(".html", "").toUpperCase();
+    }
+    function updateTabLabel(c, i) {
+      if (!c.tab) return;
+      const full = instrumentLabel(c.sel.value, i);
+      const tag = c.sel.value ? shortTag(c.sel.value) : String(i + 1);
+      const flags = [c.mute ? "MUTE" : "", c.solo ? "SOLO" : ""].filter(Boolean).join(" · ");
+      if (c.tabName) c.tabName.textContent = tag;
+      const tip = full + (flags ? " (" + flags + ")" : "");
+      c.tab.title = tip;
+      c.tab.setAttribute("aria-label", tip);
+      if (c.tabWrap) c.tabWrap.title = tip;
     }
     function slider(parent, name, min, max, step, value, fn, cls = "") {
       let l = document.createElement("label");
@@ -1061,19 +1099,20 @@
         c.frame.classList.toggle("hidden", i !== j);
         c.el.classList.toggle("selected", i === j);
         c.tab.classList.toggle("on", i === j);
+        c.tabWrap?.classList.toggle("active", i === j);
       });
     }
     function load(i) {
       let c = channels[i];
       if (!c.sel.value) {
         c.frame.src = "about:blank";
-        c.tab.textContent = "CH " + (i + 1);
+        updateTabLabel(c, i);
         return;
       }
       init();
       ctx.resume();
-      c.frame.src = encodeURIComponent(c.sel.value) + "?channel=" + i;
-      c.tab.textContent = i + 1 + " " + c.sel.value;
+      c.frame.src = encodeURIComponent(c.sel.value) + "?channel=" + i + "&v=20261218-2";
+      updateTabLabel(c, i);
       show(i);
     }
     for (let i = 0; i < 4; i++) {
@@ -1091,7 +1130,6 @@
         b.textContent = k.toUpperCase();
         b.onclick = () => {
           c[k] = !c[k];
-          b.classList.toggle("on", c[k]);
           all();
         };
         el.append(b);
@@ -1107,11 +1145,48 @@
       c.frame = document.createElement("iframe");
       c.frame.className = "hidden";
       $("frames").append(c.frame);
+      c.tabWrap = document.createElement("div");
+      c.tabWrap.className = "inst-tab";
+      c.tabWrap.onclick = () => show(i);
       c.tab = document.createElement("button");
-      c.tab.textContent = "CH " + (i + 1);
-      c.tab.onclick = () => show(i);
+      c.tab.type = "button";
+      c.tab.className = "inst-select";
+      c.tabName = document.createElement("span");
+      c.tabName.className = "inst-name";
+      c.tabName.textContent = String(i + 1);
+      c.tab.append(c.tabName);
+      c.tab.onclick = (e) => {
+        e.stopPropagation();
+        show(i);
+      };
+      let msBox = document.createElement("span");
+      msBox.className = "inst-ms";
+      c.navMute = document.createElement("button");
+      c.navMute.type = "button";
+      c.navMute.className = "inst-m";
+      c.navMute.textContent = "M";
+      c.navMute.title = "Mute CH " + (i + 1);
+      c.navMute.setAttribute("aria-label", "Mute CH " + (i + 1));
+      c.navMute.onclick = (e) => {
+        e.stopPropagation();
+        c.mute = !c.mute;
+        all();
+      };
+      c.navSolo = document.createElement("button");
+      c.navSolo.type = "button";
+      c.navSolo.className = "inst-s";
+      c.navSolo.textContent = "S";
+      c.navSolo.title = "Solo CH " + (i + 1);
+      c.navSolo.setAttribute("aria-label", "Solo CH " + (i + 1));
+      c.navSolo.onclick = (e) => {
+        e.stopPropagation();
+        c.solo = !c.solo;
+        all();
+      };
+      msBox.append(c.navMute, c.navSolo);
+      c.tabWrap.append(c.tab, msBox);
       el.querySelector("strong").onclick = () => show(i);
-      $("tabs").append(c.tab);
+      $("tabs").append(c.tabWrap);
     }
     let ms = {};
     for (let [k, n, a, b, s, v] of [
@@ -1145,7 +1220,7 @@
     }
     async function refresh() {
       try {
-        files = ["Drum.html", "Analog.html"];
+        files = ["Drum.html", "Analog.html", "Acoustic.html"];
         channels.forEach((c) => {
           let old = c.sel.value;
           c.sel.replaceChildren(
@@ -1194,12 +1269,14 @@
     refresh();
     channels[0].sel.value = "Drum.html";
     channels[1].sel.value = "Analog.html";
-    for (let i = 0; i < 2; i++) {
+    channels[2].sel.value = "Acoustic.html";
+    channels[2].mute = true;
+    for (let i = 0; i < 3; i++) {
       let c = channels[i];
-      c.frame.src = c.sel.value + "?channel=" + i;
-      c.tab.textContent = c.sel.value.charAt(0).toUpperCase();
-      c.tab.title = c.sel.value.replace(".html", "").toUpperCase();
+      c.frame.src = c.sel.value + "?channel=" + i + "&v=20261218-2";
+      updateTabLabel(c, i);
     }
+    syncNavState();
     show(0);
     $("playAll").onclick = () => window.nxtMasterPlay();
     let transportRunning = false,
@@ -1315,9 +1392,9 @@
           row.className = "lane" + (selected === i ? " active" : "");
           const b = document.createElement("button");
           const name = c.sel.value.replace(".html", "").toUpperCase() || "EMPTY";
-          b.textContent = name.charAt(0);
-          b.title = name;
-          b.setAttribute("aria-label", name);
+          b.textContent = c.sel.value ? shortTag(c.sel.value) : "E";
+          b.title = name + (c.mute ? " (MUTE)" : "");
+          b.setAttribute("aria-label", b.title);
           const t = document.createElement("div");
           t.className = "timeline";
           t.title = "Track auswählen – Raster ist eine Übersicht, keine Arrangement-Engine";
@@ -1404,16 +1481,17 @@
       $("expandMixer").before(add);
       function update() {
         let n = 0;
-        channels.forEach((c) => {
+        channels.forEach((c, i) => {
           const active = !!c.sel.value;
-          c.tab.hidden = c.el.hidden = !active;
+          c.tabWrap.hidden = c.el.hidden = !active;
           if (active) {
             n++;
-            c.tab.textContent = c.sel.value.charAt(0).toUpperCase();
-            c.tab.title = c.sel.value.replace(".html", "").toUpperCase();
+            updateTabLabel(c, i);
           }
         });
+        syncNavState();
         $("mixer").style.setProperty("--occupied", Math.max(1, n));
+        $("tabs").style.setProperty("--occupied", Math.max(1, n));
         add.replaceChildren(
           new Option("+", ""),
           ...files.map((f) => new Option(f.replace(".html", ""), f)),
@@ -1468,7 +1546,7 @@
     //   ♩ = Tempo, ▶/■ = Play/Stop, + = Instrument, ▾/▴ = EXPAND/MINIMAL, ⛶ = Vollbild. Volle Namen als Tooltip.
     (() => {
       const css = `
-        .transport > #play, .transport > #stop, .transport > .expand { display: none !important; }
+        .transport > #play, .transport > #stop, .transport > .expand, header > .expand { display: none !important; }
         body.minimal .transport { display: none !important; }
         /* 4 px Versatz: auch in MINIMAL ohne seitlichen Innenabstand, wie in EXPAND */
         html body.minimal main { padding-left: 0 !important; padding-right: 0 !important; }`;
@@ -1484,7 +1562,7 @@
             st.textContent = css;
             doc.head.append(st);
           }
-          const own = doc.querySelector(".transport > .expand");
+          const own = doc.querySelector(".transport > .expand, header > .expand, #expand");
           const minimal = doc.body.classList.contains("minimal");
           if (own && minimal === expanded()) own.click();
         } catch (e) {}
@@ -1587,17 +1665,147 @@
       st.textContent = `
         html body main > header { display: grid !important; grid-template-columns: repeat(${COLS}, minmax(0, 1fr)) !important;
           gap: ${GAP}px !important; margin-inline: 0 !important; align-items: center; }
-        html body main > header > button, html body main > header #tabs button,
+        html body main > header > button,
         html body main > header > select, html body main > header > label {
           width: 100% !important; min-width: 0 !important; height: 30px !important; margin: 0 !important; }
         html body main > header > label input { width: 100% !important; min-width: 0; }
         html body main > header > #addInstrument { width: 100% !important; }
         html body main > header > strong { overflow: hidden; white-space: nowrap; }
+        /* Instrumenten-Buttons: exakt so gross wie Tempo (2 Spalten x 30 px) mit integriertem M/S */
+        html body main > header #tabs {
+          display: contents !important;
+        }
+        html body main > header #tabs .inst-tab {
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          gap: 2px !important;
+          width: 100% !important;
+          min-width: 0 !important;
+          height: 30px !important;
+          min-height: 30px !important;
+          padding: 2px 3px 2px 5px !important;
+          margin: 0 !important;
+          box-sizing: border-box !important;
+          background: #333 !important;
+          color: #eee !important;
+          border: 1px solid #777 !important;
+          border-radius: 4px !important;
+          cursor: pointer !important;
+          overflow: hidden !important;
+        }
+        html body main > header #tabs .inst-tab[hidden] {
+          display: none !important;
+        }
+        html body main > header #tabs .inst-tab:hover {
+          border-color: #b89867 !important;
+        }
+        html body main > header #tabs .inst-tab.active {
+          background: #f90 !important;
+          color: #111 !important;
+          border-color: #ffc46b !important;
+        }
+        html body main > header #tabs .inst-tab.is-solo {
+          border-color: #62e3d3 !important;
+          box-shadow: inset 0 0 0 1px rgba(98, 227, 211, 0.55) !important;
+        }
+        html body main > header #tabs .inst-tab .inst-select {
+          display: flex !important;
+          align-items: center !important;
+          justify-content: flex-start !important;
+          flex: 1 1 auto !important;
+          width: auto !important;
+          min-width: 0 !important;
+          height: 100% !important;
+          min-height: 0 !important;
+          padding: 0 2px !important;
+          margin: 0 !important;
+          background: transparent !important;
+          color: inherit !important;
+          border: 0 !important;
+          border-radius: 0 !important;
+          box-shadow: none !important;
+          text-align: left !important;
+          overflow: hidden !important;
+        }
+        html body main > header #tabs .inst-tab.is-muted .inst-select {
+          opacity: 0.45 !important;
+        }
+        html body main > header #tabs .inst-tab .inst-name {
+          font: 700 12px/1 Arial, sans-serif !important;
+          letter-spacing: 0.04em !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+        }
+        html body main > header #tabs .inst-tab .inst-ms {
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 2px !important;
+          flex: 0 0 auto !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        html body main > header #tabs .inst-tab .inst-m,
+        html body main > header #tabs .inst-tab .inst-s {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          width: 18px !important;
+          min-width: 18px !important;
+          max-width: 18px !important;
+          height: 22px !important;
+          min-height: 22px !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          font: 700 10px/1 Arial, sans-serif !important;
+          border-radius: 3px !important;
+          background: rgba(0, 0, 0, 0.28) !important;
+          color: inherit !important;
+          border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        }
+        html body main > header #tabs .inst-tab.active .inst-m,
+        html body main > header #tabs .inst-tab.active .inst-s {
+          background: rgba(0, 0, 0, 0.14) !important;
+          border-color: rgba(0, 0, 0, 0.3) !important;
+          color: #111 !important;
+        }
+        html body main > header #tabs .inst-tab .inst-m:hover,
+        html body main > header #tabs .inst-tab .inst-s:hover {
+          border-color: currentColor !important;
+        }
+        html body main > header #tabs .inst-tab .inst-m.on {
+          background: #d94a2b !important;
+          color: #fff !important;
+          border-color: #ff8c6b !important;
+        }
+        html body main > header #tabs .inst-tab .inst-s.on {
+          background: #22b8a6 !important;
+          color: #0e1615 !important;
+          border-color: #82f5e6 !important;
+        }
+        @media (max-width: 480px) {
+          html body main > header #tabs .inst-tab {
+            padding: 2px 2px 2px 4px !important;
+          }
+          html body main > header #tabs .inst-tab .inst-name {
+            font-size: 11px !important;
+          }
+          html body main > header #tabs .inst-tab .inst-m,
+          html body main > header #tabs .inst-tab .inst-s {
+            width: 16px !important;
+            min-width: 16px !important;
+            max-width: 16px !important;
+            height: 22px !important;
+            min-height: 22px !important;
+            font-size: 9px !important;
+          }
+        }
 `;
       document.head.append(st);
       const visible = (e) => e.offsetParent !== null && getComputedStyle(e).display !== "none";
       function layout() {
-        const items = [...bar.querySelectorAll(":scope > *, #tabs > *")].filter(
+        const items = [...bar.querySelectorAll(":scope > *, #tabs > .inst-tab")].filter(
           (e) => e.id !== "tabs" && e.id !== "status" && e.tagName !== "STRONG" && visible(e),
         );
         const logo = bar.querySelector(":scope > strong");
@@ -1611,7 +1819,7 @@
         const rows = [[]];
         let free = COLS - logoSpan;
         for (const e of items) {
-          const span = e.tagName === "LABEL" ? unit * 2 : unit;
+          const span = e.tagName === "LABEL" || e.classList.contains("inst-tab") ? unit * 2 : unit;
           if (span > free) {
             rows.push([]);
             free = COLS;

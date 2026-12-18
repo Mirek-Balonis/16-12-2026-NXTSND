@@ -1,5 +1,10 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NXT ACOUSTIC</title>
+<html lang="de"><head><script>
+if(parent!==window&&typeof parent.instrumentContext==="function"){
+ const ch=Number(new URLSearchParams(location.search).get("channel"));
+ window.AudioContext=window.webkitAudioContext=function(){return parent.instrumentContext(ch)};
+}
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NXT ACOUSTIC</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#111;color:#e8dfc7;font:14px system-ui}main{max-width:1200px;margin:auto;padding:12px;border:12px solid #86502c;border-image:repeating-linear-gradient(5deg,#4b2514,#a86a36 5px,#74401e 9px) 12;background:#211f1b}h1{font-size:22px;margin:0;color:#d9a365}h3{font-size:12px;color:#d9a365}section{border-top:1px solid #655c49;margin-top:10px;padding-top:8px}button,select,input{font:inherit;color:inherit;background:#39342d;border:1px solid #77654c;border-radius:3px;min-height:30px}button{cursor:pointer}button.on{background:#a16e38}a{color:#e1b77e} .bar{display:flex;gap:4px;flex-wrap:wrap;align-items:center}#grid{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:2px}#grid>*{min-width:0;height:30px;padding:0;text-align:center;font-size:11px}#grid button.active{background:#b8894e}#grid button.head{outline:2px solid #eee;outline-offset:-2px}#keys{display:flex;position:relative;height:90px;touch-action:none}#keys button{flex:1;min-width:0;background:#e2ded5;color:#222;border-color:#333;align-self:stretch;padding:0;font-size:10px}#keys button.black{position:absolute;height:55px;background:#24211e;color:white;z-index:2}#keys button.held{background:#c18b49}progress{width:100%;accent-color:#b8894e}label{display:inline-flex;gap:5px;align-items:center}input[type=number]{width:65px}input[type=range]{max-width:110px}#status{overflow-wrap:anywhere}
 .knob{width:54px;display:inline-flex;flex-direction:column;align-items:center;font-size:10px;gap:3px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
@@ -14,8 +19,10 @@
 header{justify-content:space-between}#subtitle{margin:2px 0 10px}
 .transport,#instruments{margin-bottom:6px}#instruments button{flex:1;max-width:160px;min-height:38px}
 #instruments{flex-wrap:wrap}#instruments button{flex:1 1 84px;padding:0 6px}#instruments #shopPlus{flex:0 0 44px;font-size:20px;padding:0}
-#shop{border:1px solid #77654c;border-radius:4px;padding:8px 10px;margin:6px 0;background:#2a2722}.shophead{justify-content:space-between}.shophead h3{margin:0}#shopClose{min-width:38px}
+#shop{border:1px solid #77654c;border-radius:4px;padding:8px 10px;margin:6px 0;background:#2a2722}.shophead{justify-content:space-between}.shophead h3{margin:0}#shopClose{min-width:38px}#shopTools{margin:8px 0 6px;display:flex;flex-direction:column;gap:6px}#shopSearchRow{display:flex;gap:6px;align-items:center}#shopSearch{flex:1;min-width:140px;padding:4px 8px}#shopClear{min-width:32px}#shopCats button{font-size:12px;padding:0 8px}#shopCount{margin:2px 0 4px}
+.cathead{margin:12px 0 4px;padding:5px 8px;background:#322d26;border:1px solid #5c5140;border-radius:3px;color:#d9a365;font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}.cathead span{color:#b7a992;font-weight:400;letter-spacing:0;text-transform:none}
 .offer{border-top:1px solid #4b4335;padding:9px 0}.offer .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.offer b{color:#d9a365}.offer .muted{margin:2px 0 6px;display:block}.offer progress{margin:6px 0 0}.offer progress[value="1"]{display:block}.offer button.warn{background:#7b2d22}
+#profileBar{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:6px;margin:6px 0 8px;padding:7px 9px;background:#2a2620;border:1px solid #5f5240;border-radius:4px;font-size:12px}#profileBar .pcell{display:flex;flex-direction:column;gap:2px}#profileBar .pk{font-size:10px;letter-spacing:.07em;color:#d9a365;text-transform:uppercase}#profileBar .pv{color:#e8dfc7;line-height:1.25}#profileBar .phead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #4b4335;padding-bottom:5px;margin-bottom:2px}#profileBar .phead b{color:#ff9d3c;font-size:12px}#profileBar .phead button{min-height:24px;font-size:11px;padding:0 8px}
 #undo{min-width:40px;font-size:18px}
 #status{margin:2px 0 8px;font-size:12px;color:#b7a992}progress[value="1"]{display:none}
 .panelhead{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:40px;padding:0 12px}
@@ -31,7 +38,7 @@ header{justify-content:space-between}#subtitle{margin:2px 0 10px}
 @media(pointer:coarse){button,select,input,.step output{min-height:38px}.step button{width:40px}#keys{height:120px}#keys button.black{height:72px}}
 #slotbar{margin-top:6px}button:disabled{opacity:.45;cursor:default}#slotbar button.now{outline:2px solid #eee;outline-offset:-2px}
 .muted{color:#b7a992;font-size:12px}
-</style></head><body class="minimal"><main>
+</style><script src="/_aistudio-iframe.js?v=b4dec409"></script></head><body class="minimal"><main>
 <header class="bar"><h1>NXT ACOUSTIC <small>V0.16</small></h1><button class="expand" id="expand">EXPAND ▾</button></header>
 <p class="muted" id="subtitle">ECHTE AUFNAHMEN · MULTISAMPLING</p>
 <div class="bar transport">
@@ -41,7 +48,15 @@ header{justify-content:space-between}#subtitle{margin:2px 0 10px}
  <button id="undo" title="Zurück zum vorherigen Pattern" aria-label="Zurück zum vorherigen Pattern" disabled>↶</button>
 </div>
 <div class="bar" id="instruments"></div>
-<div id="shop" hidden><div class="bar shophead"><h3>INSTRUMENTE HERUNTERLADEN</h3><button id="shopClose" aria-label="Liste schließen">✕</button></div><div id="shopList"></div><p class="muted" id="shopInfo"></p></div>
+<div id="profileBar" aria-live="polite">
+ <div class="phead"><b id="profTitle">PIANO · Tasten</b><div class="bar"><button id="profApply" title="Passendes Pattern und Dynamik-Profil für dieses Instrument neu anwenden">↻ PROFIL ANWENDEN</button><button id="profAuto" class="on" title="Beim Instrumentenwechsel automatisch Spielart, Pattern und Dynamik anpassen">AUTO PROFIL ON</button></div></div>
+ <div class="pcell"><span class="pk">SPIELART</span><span class="pv" id="profStyle">—</span></div>
+ <div class="pcell"><span class="pk">PATTERN</span><span class="pv" id="profPattern">—</span></div>
+ <div class="pcell"><span class="pk">GENERIERUNG</span><span class="pv" id="profGen">—</span></div>
+ <div class="pcell"><span class="pk">DYNAMIK</span><span class="pv" id="profDyn">—</span></div>
+ <div class="pcell"><span class="pk">EVOLVE</span><span class="pv" id="profEvolve">—</span></div>
+</div>
+<div id="shop" hidden><div class="bar shophead"><h3>INSTRUMENTE HERUNTERLADEN</h3><button id="shopClose" aria-label="Liste schließen">✕</button></div><div id="shopTools"><div id="shopSearchRow"><input id="shopSearch" type="search" placeholder="Suche nach Instrument, Klang, Kategorie, Spielart …" aria-label="Instrumente suchen"><button id="shopClear" hidden title="Suche leeren" aria-label="Suche leeren">✕</button></div><div class="bar" id="shopCats" role="group" aria-label="Kategorien"></div><div class="muted" id="shopCount" role="status"></div></div><div id="shopList"></div><p class="muted" id="shopInfo"></p></div>
 <p id="status" role="status"></p><progress id="progress" max="1" value="0"></progress>
 <div id="grid"></div>
 
@@ -183,18 +198,70 @@ function setupReverb(){
  master.connect(room).connect(wet).connect(limiter);
 }
 function reverbGain(){return reverbKnob.value/100*2}
-// EVOLVE wie in ANALOG: Zusatznoten in Türkis, das eigene Pattern bleibt unverändert.
+// EVOLVE wie in ANALOG: Zusatznoten in Türkis, das eigene Pattern bleibt unverändert (solo ohne Akkorde).
+// Alle Instrumente sind voll polyphon – Akkorde & Mehrstimmigkeit entstehen gezielt erst durch EVOLVE (oder manuell im Raster).
 let evolved=[],loops=0;
 function evolve(){
  evolved=[];
- const chance=evolveKnob.value/100;
+ const style=activeStyle();
+ const ev=activeProfile.evolve||{mode:"harmonic",name:"Harmonisch",desc:"Zusatztöne in der Tonleiter",chanceMul:1,lens:[1,2],intervals:[3,4,5,7,8,9,12],maxNotes:6};
+ const baseChance=evolveKnob.value/100;
+ if(baseChance<=0){draw();return}
+ const chance=Math.min(.95,baseChance*(ev.chanceMul??1)*(.65+(style.gen?.density??.6)*.55));
+ const lenPool=ev.lens||style.gen?.evolveLens||[1,1,2];
+ const intervals=ev.intervals||style.gen?.evolveIntervals||[3,4,5,7,8,9,12];
+ const chordRich=["pianoPassing","organHarmony","harpCascade","bowCounter","bellShimmer","glassHalo"].includes(ev.mode);
+ const chordDyad=["baroqueOrnament","malletInterlock","mbiraPoly","fanfareEcho","brassFoundation","pizzOffbeat"].includes(ev.mode);
+ const maxStack=chordRich?2:chordDyad?1:1;
+ const maxNotes=Math.max(2,Math.round(((ev.maxNotes||6)+(chordRich?3:chordDyad?1:0))*(.5+baseChance*.85)));
+ const allowedSteps=ev.steps||null;
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const candidates=[];
  for(let i=0;i<16;i++){
- if(Math.random()>=chance)continue;
- const under=notes.filter(n=>i>=n.start&&i<n.start+n.len).map(n=>n.note);
- // Nur Töne, die mit den gerade klingenden Noten harmonieren (Terz, Quarte, Quinte, Sexte, Oktave).
- const fits=pitches.filter(p=>under.every(n=>[3,4,5,7,8,9,12].includes(Math.abs(p-n))));
- if(fits.length)evolved.push({note:fits[Math.floor(Math.random()*fits.length)],start:i,len:1});
+  if(allowedSteps&&!allowedSteps.includes(i))continue;
+  const startNotes=notes.filter(n=>n.start===i);
+  const hasStart=startNotes.length>0;
+  const under=notes.filter(n=>i>=n.start&&i<n.start+n.len).map(n=>n.note);
+  // Modus-spezifische Schritt-Filterung für Solisten-Fills & Auftakte
+  if(ev.mode==="timpaniPickup"&&![0,6,7,8,14,15].includes(i))continue;
+  if(ev.mode==="bluesFill"&&!hasStart&&![6,7,11,13,14,15].includes(i))continue;
+  if(ev.mode==="pizzOffbeat"&&!hasStart&&i%2===0)continue;
+  if(ev.mode==="mbiraPoly"&&!hasStart&&i%3!==1&&i%4!==2)continue;
+  if(ev.mode==="reedResponse"&&hasStart&&baseChance<.5)continue;
+  if(Math.random()>=chance)continue;
+  const addedHere=[];
+  const stackCount=hasStart?(chordRich&&baseChance>=.45&&Math.random()<.65?2:maxStack):1;
+  for(let v=0;v<stackCount;v++){
+   const existing=[...under,...addedHere];
+   let fits=pitches.filter(p=>existing.every(n=>n!==p&&intervals.includes(Math.abs(p-n))));
+   if(!fits.length&&!existing.length)fits=[...pitches];
+   if(!fits.length)break;
+   // Register-Präferenz je Instrument (hoch für Glocken/Flöte, tief für Bass/Tuba/Pauken, Nachbarton für Triller)
+   if((ev.mode==="fluteTrill"||ev.mode==="baroqueOrnament")&&!hasStart){
+    const prev=notes.filter(n=>n.start<=i).sort((a,b)=>b.start-a.start)[0];
+    if(prev){
+     const idx=pitches.indexOf(prev.note);
+     const near=[pitches[idx-1],pitches[idx+1]].filter(Boolean);
+     if(near.length)fits=near;
+    }
+   }else if(ev.highBias){
+    const hi=fits.filter(p=>pitches.indexOf(p)<=3);
+    if(hi.length)fits=hi;
+   }else if(ev.lowBias){
+    const lo=fits.filter(p=>pitches.indexOf(p)>=4);
+    if(lo.length)fits=lo;
+   }
+   const chosen=pick(fits);
+   addedHere.push(chosen);
+   // Auf vorhandenen Pattern-Steps orientiert sich die Akkord-Dauer sanft am Grundton
+   const baseLen=hasStart?startNotes[0].len:pick(lenPool);
+   const len=Math.min(16-i,hasStart&&(chordRich||chordDyad)?baseLen:pick(lenPool));
+   candidates.push({note:chosen,start:i,len});
+  }
  }
+ // Begrenze auf charakteristische Dichte des Instruments
+ while(candidates.length>maxNotes)candidates.splice(Math.floor(Math.random()*candidates.length),1);
+ evolved=candidates;
  draw();
 }
 // Instrumente aus dem Ordner library/. Ein neues Instrument braucht nur einen Eintrag hier
@@ -203,19 +270,531 @@ function evolve(){
 // low: tiefe Töne, werden erst geladen, wenn OCT auf −1 steht.
 // attack/damp: Einschwingen und Ausklingen nach dem Loslassen, in Sekunden.
 const INSTRUMENTS={
- salamander:{label:"SALAMANDER PIANO",short:"PIANO",path:"library/salamander-piano/",attack:.002,damp:.16,
+ salamander:{label:"SALAMANDER PIANO",short:"PIANO",gruppe:"Tasten",path:"library/salamander-piano/",attack:.002,damp:.16,
  low:[["C2",36],["Fs2",42],["A2",45],["Ds2",39]],
  notes:[["C4",60],["C3",48],["C5",72],["Fs4",66],["Fs3",54],["A4",69],["Ds4",63],["A3",57],["Ds3",51],["Fs5",78],["C6",84]],
  levels:[[5,55],[10,90],[1,25],[16,120]]},
- cello:{label:"CELLO",path:"library/cello/",attack:.02,damp:.14,
+ cello:{label:"CELLO",gruppe:"Streicher",path:"library/cello/",attack:.02,damp:.14,
  low:[["C2",36],["G2",43],["E2",40]],
  notes:[["C4",60],["G4",67],["F3",53],["D5",74],["E4",64],["B4",71],["A3",57],["B2",47],["D3",50],["F5",77]],
  levels:[[2,110],[1,45]]},
- harp:{label:"HARP",path:"library/harp/",attack:.002,damp:.3,
+ harp:{label:"HARP",gruppe:"Zupfinstrumente",path:"library/harp/",attack:.002,damp:.3,
  low:[["D2",38],["A2",45],["F2",41]],
  notes:[["D4",62],["A4",69],["C3",48],["E5",76],["F4",65],["C5",72],["B3",59],["G3",55],["E3",52],["G5",79],["B5",83],["D6",86]],
  levels:[[2,105],[1,50]]}
 };
+// ---------- INSTRUMENTEN-SPEZIFISCHE SPIELART, PATTERN, GENERIERUNG, DYNAMIK & EVOLVE ----------
+// Alle Start-Patterns spielen reine Solo-Linien (1 Ton pro Step). EVOLVE ergänzt jedes Instrument arteigen.
+const STYLE_FAMILIES={
+ piano:{
+  family:"Klavier & Flügel",
+  bpm:96,speed:"2",reverb:42,human:55,gate:105,swing:8,arpType:"updown",arpRate:"2",
+  evolve:{mode:"pianoPassing",name:"Klavier-Voicing",desc:"Ergänzt Terz-/Quint-Töne & sanfte Durchgänge",chanceMul:.85,lens:[1,2],intervals:[3,4,5,7,9,12],maxNotes:6},
+  styles:[
+   {id:"BALLAD SOLO",desc:"Warme, gesangliche Klavier-Sololinie mit weichem Ausklang",patDesc:"Solo-Balladenlinie · 1/8",
+    genDesc:"Lyrische Klaviermotive & weiche Bögen",
+    dyn:{name:"Lyrischer Bogen",shape:"arpeggio",base:82,span:36,gate:1.08,micro:9},
+    pattern:[[0,[0],4],[4,[2],2],[6,[4],2],[8,[5],4],[12,[4],2],[14,[2],2]],
+    gen:{density:.78,poly:0,lens:[2,4,4],motion:"arp",rest:.12,anchor:.8}},
+   {id:"BROKEN ARPEGGIO",desc:"Fließende gebrochene Solo-Klavierfigur über 16 Steps",patDesc:"Solo-Arpeggio · 1/8",
+    genDesc:"Wellenförmige Dreiklangs-Läufe mit Bassanker",
+    dyn:{name:"Weiche Welle",shape:"arpeggio",base:78,span:34,gate:1.0,micro:7},
+    pattern:[[0,[0],2],[2,[2],2],[4,[4],2],[6,[6],2],[8,[4],2],[10,[2],2],[12,[3],2],[14,[1],2]],
+    gen:{density:.92,poly:0,lens:[1,2,2],motion:"arp",rest:.05,anchor:.75}},
+   {id:"LYRICAL MELODY",desc:"Gesangliche Klaviermelodie mit ruhigen Phrasen",patDesc:"Solo-Melodie · 1/8",
+    genDesc:"Stufenweise Melodie mit feinen Intervallbögen",
+    dyn:{name:"Phrasen-Dynamik",shape:"breath",base:84,span:42,gate:1.02,micro:11},
+    pattern:[[0,[4],4],[4,[5],2],[6,[4],2],[8,[6],4],[12,[4],2],[14,[2],2]],
+    gen:{density:.72,poly:0,lens:[2,2,4],motion:"step",rest:.15,anchor:.7}}
+  ]
+ },
+ harpsichord:{
+  family:"Cembalo & Clavinet",
+  bpm:116,speed:"1",reverb:28,human:22,gate:68,swing:0,arpType:"up",arpRate:"1",
+  evolve:{mode:"baroqueOrnament",name:"Barock-Verzierung",desc:"Fügt 16tel-Pralltriller & Wechselnoten ein",chanceMul:1.0,lens:[1],intervals:[1,2,3,4,7,12],highBias:true,maxNotes:6},
+  styles:[
+   {id:"BAROQUE ALBERTI",desc:"Präzise barocke Alberti-Solofigur, perlend gezupft",patDesc:"Solo-Alberti-Muster · 1/16",
+    genDesc:"Dichte barocke Akkordbrechung ohne Pause",
+    dyn:{name:"Terrassendynamik",shape:"terraced",base:86,span:18,gate:.62,micro:2},
+    pattern:[[0,[0],1],[1,[4],1],[2,[2],1],[3,[4],1],[4,[1],1],[5,[5],1],[6,[3],1],[7,[5],1],[8,[0],1],[9,[4],1],[10,[2],1],[11,[4],1],[12,[2],1],[13,[6],1],[14,[4],1],[15,[2],1]],
+    gen:{density:.96,poly:0,lens:[1,1,1,2],motion:"arp",rest:.02,anchor:.9}},
+   {id:"CONTRAPUNCT",desc:"Barocke Solo-Fugenlinie mit klaren Sprüngen",patDesc:"Barocke Solo-Linie · 1/16",
+    genDesc:"Klare barocke Terz-/Sext-Bewegung",
+    dyn:{name:"Barocke Akzente",shape:"terraced",base:88,span:20,gate:.68,micro:2},
+    pattern:[[0,[0],2],[2,[4],2],[4,[3],2],[6,[5],2],[8,[4],2],[10,[6],2],[12,[5],2],[14,[2],2]],
+    gen:{density:.86,poly:0,lens:[1,2],motion:"step",rest:.06,anchor:.8}},
+   {id:"CLAVINET GROOVE",desc:"Synkopierter, knackiger Solo-Funk-Impuls",patDesc:"Solo 16tel-Groove · 1/16",
+    genDesc:"Rhythmische Staccato-Akzente mit Offbeats",
+    dyn:{name:"Groove-Akzent",shape:"groove",base:90,span:38,gate:.52,micro:4},
+    pattern:[[0,[0],1],[2,[4],1],[3,[2],1],[6,[5],1],[8,[0],1],[10,[3],1],[11,[4],1],[14,[2],1],[15,[1],1]],
+    gen:{density:.68,poly:0,lens:[1,1,2],motion:"groove",rest:.28,anchor:.75}}
+  ]
+ },
+ organ:{
+  family:"Orgel",
+  bpm:84,speed:"2",reverb:72,human:15,gate:115,swing:0,arpType:"chord",arpRate:"4",
+  evolve:{mode:"organHarmony",name:"Choral-Register",desc:"Legt gehaltene Quint-/Oktav-Stimmen dazu",chanceMul:.75,lens:[2,4],intervals:[4,5,7,12],steps:[0,4,8,12],maxNotes:4},
+  styles:[
+   {id:"CHORAL SUSTAIN",desc:"Getragene Solo-Kirchenmelodie mit weitem Hall",patDesc:"Solo-Chorallinie · 1/8",
+    genDesc:"Ruhige Choralschritte mit langen Liegetönen",
+    dyn:{name:"Register-Terrasse",shape:"terraced",base:84,span:14,gate:1.12,micro:2},
+    pattern:[[0,[0],4],[4,[2],4],[8,[4],4],[12,[3],4]],
+    gen:{density:.65,poly:0,lens:[4,4,8],motion:"step",rest:.04,anchor:.9}},
+   {id:"TOCCATA RUN",desc:"Schnelle barocke Solo-Orgelläufe",patDesc:"Solo Toccata-Lauf · 1/8",
+    genDesc:"Durchgehende Skalen- & Akkordläufe",
+    dyn:{name:"Klares Plenum",shape:"terraced",base:94,span:16,gate:.88,micro:2},
+    pattern:[[0,[4],2],[2,[5],1],[3,[4],1],[4,[3],1],[5,[4],1],[6,[2],2],[8,[0],2],[10,[6],1],[11,[5],1],[12,[4],2],[14,[2],2]],
+    gen:{density:.9,poly:0,lens:[1,1,2],motion:"step",rest:.04,anchor:.85}},
+   {id:"BASS PEDAL",desc:"Getragene tiefe Solo-Pedallinie",patDesc:"Solo Orgel-Bass · 1/8",
+    genDesc:"Tiefe lange Töne mit ruhigem Schritt",
+    dyn:{name:"Sanfter Kirchenbogen",shape:"swell",base:78,span:24,gate:1.14,micro:3},
+    pattern:[[0,[0],6],[6,[2],2],[8,[4],4],[12,[1],4]],
+    gen:{density:.62,poly:0,lens:[2,4,8],motion:"step",rest:.08,anchor:.95}}
+  ]
+ },
+ bowedStrings:{
+  family:"Streichinstrumente (Bogen)",
+  bpm:88,speed:"2",reverb:58,human:62,gate:112,swing:0,arpType:"up",arpRate:"4",
+  evolve:{mode:"bowCounter",name:"Bogen-Gegenstimme",desc:"Webt ruhige Terz-/Sext-Bögen (2–4 Steps)",chanceMul:.75,lens:[2,4],intervals:[3,4,8,9,12],maxNotes:4},
+  styles:[
+   {id:"LEGATO BOGEN",desc:"Lange, warme Solo-Bogenstriche mit weichem Übergang",patDesc:"Solo Bogenphrasen · 1/8",
+    genDesc:"Stufenweise Streicherlinien mit ruhigen Bögen",
+    dyn:{name:"Bogen-Swell",shape:"swell",base:78,span:44,gate:1.12,micro:10},
+    pattern:[[0,[0],4],[4,[2],4],[8,[4],4],[12,[3],2],[14,[1],2]],
+    gen:{density:.65,poly:0,lens:[2,4,4,8],motion:"step",rest:.08,anchor:.8}},
+   {id:"OSTINATO SPICC",desc:"Treibende, rhythmische Solo-Streicherfigur",patDesc:"Solo Spiccato-Ostinato · 1/8",
+    genDesc:"Motorische Streicher-Impulse mit klaren Akzenten",
+    dyn:{name:"Spiccato-Puls",shape:"groove",base:88,span:40,gate:.62,micro:5},
+    pattern:[[0,[0],1],[1,[0],1],[2,[4],2],[4,[2],1],[5,[2],1],[6,[4],2],[8,[1],1],[9,[1],1],[10,[5],2],[12,[0],2],[14,[2],2]],
+    gen:{density:.88,poly:0,lens:[1,1,2],motion:"groove",rest:.08,anchor:.85}},
+   {id:"CANTABILE",desc:"Ausdrucksstarke Solo-Streichermelodie mit Dynamikwelle",patDesc:"Solo Cantabile · 1/8",
+    genDesc:"Expressive Intervallsprünge & lange Phrasen",
+    dyn:{name:"Expressiver Bogen",shape:"swell",base:82,span:48,gate:1.08,micro:12},
+    pattern:[[0,[2],4],[4,[4],2],[6,[6],2],[8,[5],4],[12,[3],2],[14,[2],2]],
+    gen:{density:.68,poly:0,lens:[2,4,4],motion:"step",rest:.12,anchor:.75}}
+  ]
+ },
+ bassStrings:{
+  family:"Kontrabass & Tiefton",
+  bpm:94,speed:"2",reverb:44,human:52,gate:96,swing:6,arpType:"up",arpRate:"4",
+  evolve:{mode:"bassApproach",name:"Bass-Übergang",desc:"Setzt tiefe Quinten & Leitton-Schritte vor Taktwechseln",chanceMul:.8,lens:[1,2],intervals:[5,7,12],steps:[3,6,7,11,14,15],lowBias:true,maxNotes:4},
+  styles:[
+   {id:"DEEP LEGATO",desc:"Tragendes tiefes Solo-Fundament mit ruhigem Bogen",patDesc:"Solo Basslinie · 1/8",
+    genDesc:"Grundton- und Quint-Bewegung mit langen Tönen",
+    dyn:{name:"Tiefer Bogendruck",shape:"swell",base:84,span:36,gate:1.05,micro:8},
+    pattern:[[0,[0],4],[4,[4],4],[8,[2],4],[12,[3],2],[14,[4],2]],
+    gen:{density:.55,poly:0,lens:[2,4,4,8],motion:"fifth",rest:.15,anchor:.92}},
+   {id:"WALKING BASS",desc:"Schreitender Solo-Bass-Walk mit leichtem Swing",patDesc:"Solo Walking-Bass · 1/8",
+    genDesc:"Stufenweise Bassführung auf Grundton & Quinte",
+    dyn:{name:"Walking-Puls",shape:"groove",base:88,span:34,gate:.84,micro:8},
+    pattern:[[0,[0],2],[2,[2],2],[4,[4],2],[6,[3],2],[8,[1],2],[10,[2],2],[12,[4],2],[14,[5],2]],
+    gen:{density:.82,poly:0,lens:[2,2,2,4],motion:"step",rest:.08,anchor:.88}},
+   {id:"CINEMATIC PULSE",desc:"Dunkle, akzentuierte Solo-Film-Bassfigur",patDesc:"Solo Bassimpuls · 1/8",
+    genDesc:"Kraftvolle Basstöne mit gezielten Pausen",
+    dyn:{name:"Dramatischer Akzent",shape:"fanfare",base:94,span:42,gate:.72,micro:5},
+    pattern:[[0,[0],2],[3,[0],1],[4,[4],2],[8,[0],2],[11,[2],1],[12,[4],2],[14,[3],2]],
+    gen:{density:.64,poly:0,lens:[1,2,4],motion:"fifth",rest:.24,anchor:.9}}
+  ]
+ },
+ pizzicato:{
+  family:"Pizzicato-Streicher",
+  bpm:112,speed:"2",reverb:36,human:48,gate:58,swing:12,arpType:"up",arpRate:"2",
+  evolve:{mode:"pizzOffbeat",name:"Offbeat-Zupfer",desc:"Streut kurze Pizzicato-Antworten auf ungerade Steps",chanceMul:.95,lens:[1],intervals:[3,4,5,7,12],maxNotes:5},
+  styles:[
+   {id:"PIZZICATO WALK",desc:"Federnd gezupfte Solo-Kammermusik-Linie",patDesc:"Solo Zupf-Walk · 1/8",
+    genDesc:"Kurze gezupfte Töne mit klarer Rhythmik",
+    dyn:{name:"Zupf-Groove",shape:"groove",base:86,span:38,gate:.52,micro:7},
+    pattern:[[0,[0],1],[2,[2],1],[4,[4],1],[6,[2],1],[8,[1],1],[10,[3],1],[12,[4],1],[14,[2],1]],
+    gen:{density:.66,poly:0,lens:[1,1,2],motion:"groove",rest:.28,anchor:.8}},
+   {id:"CHAMBER PULSE",desc:"Lebendige Solo-Offbeat-Zupffigur",patDesc:"Solo Offbeat-Pizzicato · 1/8",
+    genDesc:"Tänzerische Zupf-Akzente mit kleinen Pausen",
+    dyn:{name:"Kammer-Akzent",shape:"groove",base:82,span:42,gate:.48,micro:8},
+    pattern:[[0,[0],1],[2,[2],1],[3,[4],1],[6,[5],1],[8,[2],1],[10,[4],1],[12,[3],1],[15,[2],1]],
+    gen:{density:.62,poly:0,lens:[1],motion:"groove",rest:.34,anchor:.75}},
+   {id:"PLAYFUL PLUCK",desc:"Verspielte Solo-Pizzicato-Melodie mit Sprüngen",patDesc:"Solo Zupfmelodie · 1/8",
+    genDesc:"Kurze, leichte Intervallsprünge",
+    dyn:{name:"Leichtes Staccato",shape:"arpeggio",base:80,span:36,gate:.46,micro:9},
+    pattern:[[0,[4],1],[1,[5],1],[2,[4],1],[4,[2],1],[6,[0],1],[8,[4],1],[10,[6],1],[12,[4],1],[14,[2],1]],
+    gen:{density:.7,poly:0,lens:[1,1,2],motion:"arp",rest:.26,anchor:.7}}
+  ]
+ },
+ harpZither:{
+  family:"Harfe & Zupfinstrumente",
+  bpm:98,speed:"1",reverb:56,human:46,gate:120,swing:6,arpType:"updown",arpRate:"1",
+  evolve:{mode:"harpCascade",name:"Harfen-Kaskade",desc:"Füllt Lücken mit perlenden oberen Zupftönen",chanceMul:1.05,lens:[1,2],intervals:[3,4,5,7,9,12],highBias:true,maxNotes:6},
+  styles:[
+   {id:"GLISSANDO ARP",desc:"Perlende auf- und absteigende Solo-Harfenwelle",patDesc:"Solo Harfen-Arpeggio · 1/16",
+    genDesc:"Breite Akkordbrechungen mit weichem Ausklang",
+    dyn:{name:"Harfen-Welle",shape:"arpeggio",base:76,span:36,gate:1.18,micro:9},
+    pattern:[[0,[0],2],[2,[2],2],[4,[4],2],[6,[6],2],[8,[7],2],[10,[6],2],[12,[4],2],[14,[2],2]],
+    gen:{density:.9,poly:0,lens:[1,2,2],motion:"arp",rest:.06,anchor:.8}},
+   {id:"CELTIC FLOW",desc:"Offene Solo-Quinten & schwebende Folk-Linie",patDesc:"Solo keltische Welle · 1/16",
+    genDesc:"Offene Quint- und Oktavfiguren im Fluss",
+    dyn:{name:"Sanfter Fluss",shape:"arpeggio",base:74,span:32,gate:1.14,micro:8},
+    pattern:[[0,[0],2],[2,[4],2],[4,[2],2],[6,[5],2],[8,[4],2],[10,[6],2],[12,[4],2],[14,[2],2]],
+    gen:{density:.84,poly:0,lens:[2,2,4],motion:"fifth",rest:.08,anchor:.88}},
+   {id:"DELICATE PLUCK",desc:"Zarte, lichtdurchflutete Solo-Zupfmelodie",patDesc:"Solo Zupfmelodie · 1/16",
+    genDesc:"Luftige Einzeltöne mit Raum zum Nachklingen",
+    dyn:{name:"Zartes Zupfen",shape:"breath",base:70,span:38,gate:1.15,micro:11},
+    pattern:[[0,[4],3],[3,[6],1],[4,[5],2],[6,[4],2],[8,[2],4],[12,[4],2],[14,[0],2]],
+    gen:{density:.62,poly:0,lens:[2,3,4],motion:"step",rest:.22,anchor:.72}}
+  ]
+ },
+ fluteRecorder:{
+  family:"Flöten, Blockflöten & Okarina",
+  bpm:104,speed:"2",reverb:54,human:56,gate:96,swing:4,arpType:"up",arpRate:"2",
+  evolve:{mode:"fluteTrill",name:"Flöten-Triller",desc:"Setzt luftige Nachbarton-Vorschläge & Verzierungen",chanceMul:.9,lens:[1],intervals:[1,2,3,4,5,7],highBias:true,maxNotes:5},
+  styles:[
+   {id:"BREATHY LEGATO",desc:"Luftige, gesangliche Solo-Flötenphrase mit Atemraum",patDesc:"Solo Atem-Melodie · 1/8",
+    genDesc:"Stufenweise Melodie mit natürlichen Atempausen",
+    dyn:{name:"Atembogen",shape:"breath",base:78,span:40,gate:1.02,micro:10},
+    pattern:[[0,[4],3],[3,[5],1],[4,[6],2],[6,[4],2],[8,[2],3],[12,[4],2],[14,[2],2]],
+    gen:{density:.68,poly:0,lens:[1,2,3,4],motion:"breath",rest:.22,anchor:.72}},
+   {id:"PASTORAL TRILL",desc:"Helle, verzierte Solo-Hirtenfigur",patDesc:"Solo Triller-Figur · 1/8",
+    genDesc:"Schnelle Nachbarnoten & kurze Vorschläge",
+    dyn:{name:"Zarte Verzierung",shape:"breath",base:80,span:36,gate:.86,micro:8},
+    pattern:[[0,[4],1],[1,[5],1],[2,[4],2],[4,[6],1],[5,[7],1],[6,[6],2],[8,[5],2],[10,[4],2],[12,[2],4]],
+    gen:{density:.82,poly:0,lens:[1,1,2],motion:"step",rest:.14,anchor:.7}},
+   {id:"BAROQUE DANCE",desc:"Beschwingter barocker Solo-Tanz mit klarem Auftakt",patDesc:"Solo Tanzlinie · 1/8",
+    genDesc:"Punktierte Tanzrhythmen mit klarer Phrasierung",
+    dyn:{name:"Barocke Phrasierung",shape:"terraced",base:84,span:28,gate:.78,micro:5},
+    pattern:[[0,[0],2],[2,[2],1],[3,[3],1],[4,[4],2],[6,[2],2],[8,[5],2],[10,[4],1],[11,[3],1],[12,[2],2],[14,[0],2]],
+    gen:{density:.84,poly:0,lens:[1,2,2],motion:"step",rest:.12,anchor:.82}}
+  ]
+ },
+ woodwindReed:{
+  family:"Klarinette, Oboe & Fagott",
+  bpm:98,speed:"2",reverb:48,human:58,gate:94,swing:6,arpType:"updown",arpRate:"2",
+  evolve:{mode:"reedResponse",name:"Holzbläser-Antwort",desc:"Füllt Atempausen mit zarten Gegenphrasen",chanceMul:.85,lens:[1,2],intervals:[3,4,5,7,8,9],maxNotes:4},
+  styles:[
+   {id:"LYRICAL PHRASE",desc:"Warme, sprechende Solo-Holzbläsermelodie",patDesc:"Solo lyrische Phrase · 1/8",
+    genDesc:"Gesangliche Linien mit Atempausen",
+    dyn:{name:"Atem-Dynamik",shape:"breath",base:82,span:42,gate:1.0,micro:10},
+    pattern:[[0,[0],3],[3,[2],1],[4,[4],2],[6,[3],2],[8,[2],4],[13,[1],1],[14,[0],2]],
+    gen:{density:.66,poly:0,lens:[1,2,3,4],motion:"breath",rest:.22,anchor:.78}},
+   {id:"STACCATO WOOD",desc:"Charakteristische, leicht getupfte Solo-Holzbläser",patDesc:"Solo Staccato · 1/8",
+    genDesc:"Kurze, präzise Sprünge mit humorvollem Puls",
+    dyn:{name:"Holz-Artikulation",shape:"groove",base:86,span:36,gate:.54,micro:6},
+    pattern:[[0,[0],1],[2,[2],1],[3,[4],1],[4,[2],1],[6,[5],1],[8,[4],1],[10,[2],1],[12,[1],1],[14,[0],1]],
+    gen:{density:.66,poly:0,lens:[1,1,2],motion:"groove",rest:.3,anchor:.8}},
+   {id:"CHAMBER SOLO",desc:"Ausdrucksstarke Solo-Kammermusik-Linie",patDesc:"Solo Kammer-Linie · 1/8",
+    genDesc:"Ruhige Melodiebögen mit weicher Phrasierung",
+    dyn:{name:"Kammer-Bogen",shape:"swell",base:80,span:38,gate:.98,micro:9},
+    pattern:[[0,[2],4],[4,[4],2],[6,[5],2],[8,[4],4],[12,[3],2],[14,[2],2]],
+    gen:{density:.72,poly:0,lens:[2,4],motion:"step",rest:.14,anchor:.76}}
+  ]
+ },
+ saxHarmonica:{
+  family:"Saxophon & Mundharmonika",
+  bpm:96,speed:"2",reverb:44,human:68,gate:92,swing:28,arpType:"order",arpRate:"2",
+  evolve:{mode:"bluesFill",name:"Blues- & Jazz-Fills",desc:"Spielt synkopierte Antwort-Licks am Taktende",chanceMul:1.05,lens:[1,2],intervals:[3,5,7,10,12],maxNotes:4},
+  styles:[
+   {id:"JAZZ / BLUES RIFF",desc:"Geshuffeltes Solo-Riff mit bluesiger Phrasierung",patDesc:"Solo Swinging Riff · 1/8",
+    genDesc:"Synkopierte Phrasen mit ausdrucksstarken Pausen",
+    dyn:{name:"Blues-Atem",shape:"breath",base:88,span:46,gate:.86,micro:14},
+    pattern:[[0,[0],2],[2,[2],1],[3,[3],1],[4,[4],3],[8,[5],1],[9,[4],2],[11,[2],1],[12,[0],3]],
+    gen:{density:.68,poly:0,lens:[1,2,3],motion:"breath",rest:.26,anchor:.8}},
+   {id:"SOUL GROOVE",desc:"Rhythmische Solo-Phrasen mit druckvollen Akzenten",patDesc:"Solo Soul-Groove · 1/8",
+    genDesc:"Treibende Offbeat-Motive mit klaren Schlägen",
+    dyn:{name:"Soul-Akzent",shape:"groove",base:92,span:44,gate:.72,micro:12},
+    pattern:[[0,[0],1],[2,[2],2],[5,[4],1],[6,[5],2],[8,[4],1],[10,[2],1],[11,[3],1],[12,[4],2],[14,[2],1]],
+    gen:{density:.72,poly:0,lens:[1,2],motion:"groove",rest:.24,anchor:.75}},
+   {id:"BALLAD BREATH",desc:"Weiche, späte Solo-Balladenlinie mit viel Gefühl",patDesc:"Solo Ballade · 1/8",
+    genDesc:"Lange gesangliche Bögen mit großem Raum",
+    dyn:{name:"Gefühlvoller Swell",shape:"swell",base:78,span:50,gate:1.08,micro:16},
+    pattern:[[0,[2],4],[4,[4],2],[6,[5],2],[8,[4],5],[14,[2],2]],
+    gen:{density:.54,poly:0,lens:[2,4,5],motion:"breath",rest:.28,anchor:.7}}
+  ]
+ },
+ brassHigh:{
+  family:"Trompete & Horn",
+  bpm:106,speed:"2",reverb:52,human:52,gate:88,swing:6,arpType:"up",arpRate:"2",
+  evolve:{mode:"fanfareEcho",name:"Fanfare-Echo",desc:"Ergänzt markante Quint- & Oktav-Signale",chanceMul:.8,lens:[1,2],intervals:[4,5,7,12],steps:[2,3,6,7,10,14,15],highBias:true,maxNotes:4},
+  styles:[
+   {id:"FANFARE",desc:"Strahlende Solo-Blechbläsersignale auf Quinte & Oktave",patDesc:"Solo Fanfare-Motiv · 1/8",
+    genDesc:"Markante Quart-/Quintsprünge mit klarer Pause",
+    dyn:{name:"Fanfare-Akzent",shape:"fanfare",base:96,span:42,gate:.84,micro:6},
+    pattern:[[0,[0],2],[2,[4],1],[3,[4],1],[4,[7],4],[8,[4],2],[10,[5],2],[12,[4],3]],
+    gen:{density:.64,poly:0,lens:[1,2,4],motion:"fifth",rest:.26,anchor:.88}},
+   {id:"NOBLE SWELL",desc:"Getragene, edle Solo-Horn- und Blechbläserbögen",patDesc:"Solo Horn-Bogenlinie · 1/8",
+    genDesc:"Lange gehaltene Töne mit majestätischem Aufbau",
+    dyn:{name:"Blech-Crescendo",shape:"swell",base:84,span:48,gate:1.08,micro:9},
+    pattern:[[0,[0],4],[4,[4],4],[8,[5],4],[12,[4],4]],
+    gen:{density:.58,poly:0,lens:[4,4,8],motion:"fifth",rest:.14,anchor:.85}},
+   {id:"BRASS STABS",desc:"Präzise, druckvolle Solo-Bläserakzente",patDesc:"Solo Brass-Stabs · 1/8",
+    genDesc:"Kurze, pointierte Einwürfe mit viel Luft",
+    dyn:{name:"Scharfe Akzente",shape:"fanfare",base:98,span:40,gate:.52,micro:5},
+    pattern:[[0,[0],1],[3,[4],1],[4,[5],1],[8,[0],1],[10,[4],1],[12,[7],2]],
+    gen:{density:.5,poly:0,lens:[1,1,2],motion:"groove",rest:.42,anchor:.8}}
+  ]
+ },
+ brassLow:{
+  family:"Posaune & Tuba",
+  bpm:94,speed:"2",reverb:50,human:48,gate:92,swing:4,arpType:"up",arpRate:"4",
+  evolve:{mode:"brassFoundation",name:"Tiefblech-Stütze",desc:"Setzt sonore Grundton- & Quint-Impulse",chanceMul:.75,lens:[2],intervals:[5,7,12],steps:[4,6,12,14],lowBias:true,maxNotes:3},
+  styles:[
+   {id:"BRASS CHORALE",desc:"Sonore, warme Solo-Blechgrundstimme",patDesc:"Solo Blech-Choral · 1/8",
+    genDesc:"Ruhige, tragende Grundtöne & Quinten",
+    dyn:{name:"Sonorer Bogen",shape:"swell",base:88,span:40,gate:1.05,micro:7},
+    pattern:[[0,[0],4],[4,[4],4],[8,[2],4],[12,[0],4]],
+    gen:{density:.54,poly:0,lens:[4,4,8],motion:"fifth",rest:.16,anchor:.92}},
+   {id:"MARCH PULSE",desc:"Kraftvoller Solo-Marsch- und Basspuls",patDesc:"Solo Basspuls · 1/8",
+    genDesc:"Wechselbass auf Grundton und Quinte",
+    dyn:{name:"Marsch-Akzent",shape:"fanfare",base:96,span:36,gate:.72,micro:4},
+    pattern:[[0,[0],2],[2,[4],2],[4,[0],2],[6,[2],2],[8,[4],2],[10,[3],2],[12,[2],2],[14,[0],2]],
+    gen:{density:.76,poly:0,lens:[2,2],motion:"fifth",rest:.14,anchor:.92}},
+   {id:"SLIDE RIFF",desc:"Kerniges Solo-Posaunen-/Tuba-Riff mit Groove",patDesc:"Solo Tief-Riff · 1/8",
+    genDesc:"Akzentuierte Bass-Phrasen mit markanten Pausen",
+    dyn:{name:"Kerniger Druck",shape:"groove",base:94,span:42,gate:.76,micro:8},
+    pattern:[[0,[0],2],[3,[2],1],[4,[4],2],[7,[3],1],[8,[2],2],[12,[0],3]],
+    gen:{density:.62,poly:0,lens:[1,2,3],motion:"groove",rest:.28,anchor:.88}}
+  ]
+ },
+ malletWood:{
+  family:"Marimba, Xylophon & Balafon",
+  bpm:118,speed:"1",reverb:34,human:44,gate:66,swing:10,arpType:"updown",arpRate:"1",
+  evolve:{mode:"malletInterlock",name:"Schlägel-Verzahnung",desc:"Füllt Lücken mit schnellen Holz-Ghostnotes",chanceMul:1.05,lens:[1],intervals:[3,4,5,7,12],maxNotes:6},
+  styles:[
+   {id:"MALLET GROOVE",desc:"Holzig-perkussiver Solo-16tel-Groove mit Akzenten",patDesc:"Solo Mallet-Groove · 1/16",
+    genDesc:"Verzahnte 16tel-Pattern mit klaren Beat-Akzenten",
+    dyn:{name:"Schlägel-Groove",shape:"groove",base:88,span:42,gate:.58,micro:6},
+    pattern:[[0,[0],1],[2,[2],1],[3,[4],1],[4,[5],1],[6,[4],1],[8,[2],1],[10,[4],1],[11,[6],1],[12,[4],1],[14,[2],1]],
+    gen:{density:.76,poly:0,lens:[1,1,2],motion:"groove",rest:.2,anchor:.8}},
+   {id:"WOOD OSTINATO",desc:"Hypnotisches Solo-Minimal-Music-Ostinato",patDesc:"Solo Minimal-Ostinato · 1/16",
+    genDesc:"Durchgehende, verschränkte Motiv-Wiederholung",
+    dyn:{name:"Polyrhythmischer Puls",shape:"polyrhythm",base:84,span:36,gate:.62,micro:4},
+    pattern:[[0,[0],1],[1,[4],1],[2,[2],1],[3,[5],1],[4,[0],1],[5,[4],1],[6,[2],1],[7,[6],1],[8,[0],1],[9,[4],1],[10,[2],1],[11,[5],1],[12,[1],1],[13,[4],1],[14,[3],1],[15,[2],1]],
+    gen:{density:.94,poly:0,lens:[1],motion:"poly34",rest:.04,anchor:.82}},
+   {id:"POLY RHYTHM",desc:"Afrikanisch inspiriertes Solo-3-gegen-4-Muster",patDesc:"Solo 3-gegen-4 Pattern · 1/16",
+    genDesc:"Verschobene 3er-Akzente über 16 Steps",
+    dyn:{name:"3er-Akzentmuster",shape:"polyrhythm",base:90,span:44,gate:.55,micro:7},
+    pattern:[[0,[0],1],[3,[4],1],[6,[2],1],[9,[5],1],[12,[4],1],[14,[3],1]],
+    gen:{density:.64,poly:0,lens:[1],motion:"poly34",rest:.32,anchor:.75}}
+  ]
+ },
+ malletMetal:{
+  family:"Vibraphon, Glocken & Chimes",
+  bpm:94,speed:"2",reverb:64,human:48,gate:125,swing:12,arpType:"updown",arpRate:"2",
+  evolve:{mode:"bellShimmer",name:"Glocken-Obertöne",desc:"Streut hohe, weit nachklingende Glocken-Schimmer",chanceMul:.8,lens:[2,4],intervals:[4,5,7,9,12],highBias:true,maxNotes:4},
+  styles:[
+   {id:"SHIMMER SOLO",desc:"Schwebende, weit nachklingende Solo-Metallmelodie",patDesc:"Solo Schimmer-Linie · 1/8",
+    genDesc:"Luftige Glocken-Klangfarben mit viel Raum",
+    dyn:{name:"Glocken-Schimmer",shape:"arpeggio",base:78,span:38,gate:1.25,micro:9},
+    pattern:[[0,[0],4],[4,[4],4],[8,[2],4],[12,[6],4]],
+    gen:{density:.58,poly:0,lens:[2,4,4],motion:"arp",rest:.22,anchor:.78}},
+   {id:"CRYSTAL ARP",desc:"Funkelnde aufsteigende Solo-Glockenfigur",patDesc:"Solo Kristall-Arpeggio · 1/8",
+    genDesc:"Lichtvolle Sprünge durch hohe Obertöne",
+    dyn:{name:"Funkelnde Welle",shape:"arpeggio",base:76,span:34,gate:1.18,micro:7},
+    pattern:[[0,[0],2],[2,[4],2],[4,[6],2],[6,[7],2],[8,[4],2],[10,[2],2],[12,[5],2],[14,[4],2]],
+    gen:{density:.78,poly:0,lens:[2,2,4],motion:"arp",rest:.14,anchor:.74}},
+   {id:"BELL PEAL",desc:"Feierliches Solo-Glockengeläut mit großem Abstand",patDesc:"Solo Geläut · 1/8",
+    genDesc:"Sparsame, hallende Schläge auf Quinte & Oktave",
+    dyn:{name:"Glocken-Anschlag",shape:"fanfare",base:88,span:42,gate:1.3,micro:10},
+    pattern:[[0,[7],4],[6,[4],4],[10,[2],2],[12,[0],4]],
+    gen:{density:.42,poly:0,lens:[4,4,6],motion:"fifth",rest:.42,anchor:.88}}
+  ]
+ },
+ thumbPiano:{
+  family:"Kalimba & Mbira",
+  bpm:112,speed:"1",reverb:40,human:44,gate:82,swing:8,arpType:"order",arpRate:"1",
+  evolve:{mode:"mbiraPoly",name:"Mbira-Gegendaumen",desc:"Ergänzt verzahnte 3er-Daumen-Zwischenschläge",chanceMul:1.05,lens:[1],intervals:[3,5,7,12],maxNotes:6},
+  styles:[
+   {id:"MBIRA CYCLE",desc:"Authentischer Solo-Daumenklavier-Zyklus (Links/Rechts)",patDesc:"Solo Mbira-Zyklus · 1/16",
+    genDesc:"Wechselspiel aus tiefem Daumen und hoher Antwort",
+    dyn:{name:"Daumen-Polyrhythmus",shape:"polyrhythm",base:82,span:36,gate:.84,micro:8},
+    pattern:[[0,[0],1],[1,[4],1],[3,[2],1],[4,[6],1],[6,[0],1],[7,[5],1],[9,[2],1],[10,[4],1],[12,[0],1],[13,[6],1],[15,[4],1]],
+    gen:{density:.76,poly:0,lens:[1,1,2],motion:"poly34",rest:.2,anchor:.82}},
+   {id:"POLYRHYTHM",desc:"Hypnotische Solo-3er- und 4er-Zupfketten",patDesc:"Solo 3-gegen-4 Daumen · 1/16",
+    genDesc:"Polyrhythmische Akzente mit organischem Puls",
+    dyn:{name:"3er-Welle",shape:"polyrhythm",base:84,span:40,gate:.78,micro:9},
+    pattern:[[0,[0],1],[2,[5],1],[3,[2],1],[6,[4],1],[8,[0],1],[9,[6],1],[12,[4],1],[14,[5],1]],
+    gen:{density:.68,poly:0,lens:[1],motion:"poly34",rest:.28,anchor:.76}},
+   {id:"MEDITATIVE",desc:"Ruhige, hypnotische Solo-Kalimba-Welle",patDesc:"Solo Kalimba-Welle · 1/16",
+    genDesc:"Sparsame, kreisende Motive mit weichem Fluss",
+    dyn:{name:"Sanfter Daumen",shape:"arpeggio",base:74,span:30,gate:.95,micro:10},
+    pattern:[[0,[0],2],[2,[2],2],[4,[4],2],[6,[2],2],[8,[5],2],[10,[4],2],[12,[2],2],[14,[0],2]],
+    gen:{density:.72,poly:0,lens:[2,2],motion:"arp",rest:.16,anchor:.8}}
+  ]
+ },
+ timpani:{
+  family:"Orchesterpauken",
+  bpm:98,speed:"2",reverb:62,human:52,gate:92,swing:0,arpType:"up",arpRate:"1",
+  evolve:{mode:"timpaniPickup",name:"Pauken-Auftakt",desc:"Setzt tiefe Wirbel-Auftakte vor Beat 1 & 9",chanceMul:1.1,lens:[1],intervals:[5,7,12],lowBias:true,maxNotes:4},
+  styles:[
+   {id:"ORCHESTRA ROLL",desc:"Dramatischer Solo-Paukenwirbel mit Crescendo-Aufbau",patDesc:"Solo Paukenwirbel · 1/8",
+    genDesc:"Durchgehender Wirbel auf Grundton & Quinte mit Aufbau",
+    dyn:{name:"Pauken-Crescendo",shape:"roll",base:84,span:62,gate:.85,micro:6},
+    pattern:[[0,[0],1],[1,[0],1],[2,[0],1],[3,[0],1],[4,[0],1],[5,[0],1],[6,[0],1],[7,[0],1],[8,[4],2],[10,[0],2],[12,[4],1],[13,[4],1],[14,[0],2]],
+    gen:{density:.86,poly:0,lens:[1,1,2],motion:"roll",rest:.1,anchor:.96}},
+   {id:"TIMPANI MARCH",desc:"Kraftvolle Solo-Paukenschläge auf Grundton & Quinte",patDesc:"Solo Pauken-Marsch · 1/8",
+    genDesc:"Markante Grundton-Quint-Akzente mit Pausen",
+    dyn:{name:"Orchester-Akzent",shape:"fanfare",base:102,span:44,gate:.92,micro:5},
+    pattern:[[0,[0],2],[4,[4],2],[6,[0],2],[8,[0],2],[11,[4],1],[12,[0],4]],
+    gen:{density:.48,poly:0,lens:[1,2,4],motion:"fifth",rest:.42,anchor:.95}},
+   {id:"CINEMATIC HIT",desc:"Wuchtige, weit auseinanderliegende Solo-Schläge",patDesc:"Solo Film-Akzente · 1/8",
+    genDesc:"Sparsame, druckvolle Tiefschläge mit Hallfahne",
+    dyn:{name:"Donner-Dynamik",shape:"fanfare",base:108,span:36,gate:1.05,micro:6},
+    pattern:[[0,[0],4],[6,[4],2],[8,[0],4],[14,[4],2]],
+    gen:{density:.34,poly:0,lens:[2,4],motion:"fifth",rest:.54,anchor:.96}}
+  ]
+ },
+ glass:{
+  family:"Glasklang & Sphären",
+  bpm:74,speed:"4",reverb:82,human:45,gate:145,swing:0,arpType:"updown",arpRate:"4",
+  evolve:{mode:"glassHalo",name:"Kristall-Halo",desc:"Haucht sehr sparsame hohe Oktav-/Quint-Schwebungen ein",chanceMul:.65,lens:[4],intervals:[5,7,12],steps:[2,6,10,14],highBias:true,maxNotes:2},
+  styles:[
+   {id:"GLASS DRONE",desc:"Schwebende, ätherische Solo-Glastöne mit weitem Hall",patDesc:"Solo Sphären-Drone · 1/4",
+    genDesc:"Sehr lange, sanfte Einzelklänge im Raum",
+    dyn:{name:"Ätherischer Swell",shape:"swell",base:58,span:32,gate:1.4,micro:14},
+    pattern:[[0,[0],8],[8,[4],8]],
+    gen:{density:.4,poly:0,lens:[4,8],motion:"step",rest:.24,anchor:.8}},
+   {id:"CRYSTAL SWELL",desc:"Zarte, schimmernde Solo-Glastonwellen",patDesc:"Solo Kristall-Wellen · 1/4",
+    genDesc:"Langsame, harmonische Klangtupfer",
+    dyn:{name:"Kristall-Hauch",shape:"swell",base:54,span:34,gate:1.35,micro:16},
+    pattern:[[0,[0],4],[4,[4],4],[8,[6],4],[12,[2],4]],
+    gen:{density:.52,poly:0,lens:[4,4,8],motion:"arp",rest:.2,anchor:.75}},
+   {id:"ETHEREAL PULSE",desc:"Ruhige, leuchtende Solo-Einzelimpulse im Raum",patDesc:"Solo Lichtpunkte · 1/4",
+    genDesc:"Sparsame Einzeltöne mit großem Hallraum",
+    dyn:{name:"Zartes Leuchten",shape:"breath",base:56,span:30,gate:1.3,micro:14},
+    pattern:[[0,[4],4],[6,[6],4],[10,[2],2],[12,[0],4]],
+    gen:{density:.42,poly:0,lens:[2,4],motion:"step",rest:.38,anchor:.7}}
+  ]
+ }
+};
+
+// Exakte Zuordnung aller 71 Instrumente zu ihrer spezifischen Spielart-Familie + individuellen Feinwerten.
+const INSTRUMENT_PROFILES={
+ // Tasten (16)
+ salamander:{family:"piano",bpm:94,reverb:44},
+ "steinway-piano":{family:"piano",bpm:92,reverb:48},
+ "kawai-piano":{family:"piano",bpm:96,reverb:45},
+ "upright-piano":{family:"piano",bpm:102,reverb:34,swing:12},
+ "knight-upright":{family:"piano",bpm:100,reverb:32,swing:10},
+ "yamaha-upright":{family:"piano",bpm:106,reverb:36,swing:8},
+ "tx81z-fm-piano":{family:"piano",bpm:104,reverb:48,swing:14},
+ "tx81z-piano1":{family:"piano",bpm:108,reverb:40,swing:10},
+ "tx81z-clavisynth":{family:"harpsichord",bpm:114,reverb:24,swing:18,defaultStyle:2},
+ harpsichord:{family:"harpsichord",bpm:116,reverb:30},
+ "harpsichord-flemish":{family:"harpsichord",bpm:114,reverb:32},
+ "harpsichord-english":{family:"harpsichord",bpm:112,reverb:28,defaultStyle:1},
+ "harpsichord-italian":{family:"harpsichord",bpm:120,reverb:26},
+ "harpsichord-classic":{family:"harpsichord",bpm:116,reverb:30},
+ "pipe-organ":{family:"organ",bpm:82,reverb:76},
+ "renaissance-organ":{family:"organ",bpm:96,reverb:64,defaultStyle:1},
+ // Streicher (10)
+ cello:{family:"bowedStrings",bpm:86,reverb:56},
+ "violin-section":{family:"bowedStrings",bpm:92,reverb:62},
+ "solo-violin":{family:"bowedStrings",bpm:96,reverb:52,defaultStyle:2},
+ "viola-section":{family:"bowedStrings",bpm:88,reverb:58},
+ contrabass:{family:"bassStrings",bpm:90,reverb:46},
+ "psaltery-bowed":{family:"bowedStrings",bpm:78,reverb:70},
+ "violin-pizz":{family:"pizzicato",bpm:114,reverb:36},
+ "viola-pizz":{family:"pizzicato",bpm:110,reverb:38,defaultStyle:1},
+ "cello-pizz":{family:"pizzicato",bpm:104,reverb:40},
+ "contrabass-pizz":{family:"pizzicato",bpm:108,reverb:32,swing:18},
+ // Zupfinstrumente (5)
+ harp:{family:"harpZither",bpm:98,reverb:58},
+ "folk-harp":{family:"harpZither",bpm:104,reverb:48,defaultStyle:1},
+ "dan-tranh":{family:"harpZither",bpm:102,reverb:46,defaultStyle:2},
+ strumstick:{family:"harpZither",bpm:112,reverb:34,defaultStyle:1},
+ "psaltery-plucked":{family:"harpZither",bpm:106,reverb:46,defaultStyle:2},
+ // Holzbläser (16)
+ flute:{family:"fluteRecorder",bpm:102,reverb:54},
+ piccolo:{family:"fluteRecorder",bpm:116,reverb:48,defaultStyle:1},
+ recorder:{family:"fluteRecorder",bpm:108,reverb:44,defaultStyle:2},
+ "soprano-recorder":{family:"fluteRecorder",bpm:114,reverb:44,defaultStyle:2},
+ "tenor-recorder":{family:"fluteRecorder",bpm:96,reverb:48},
+ "bass-recorder":{family:"fluteRecorder",bpm:88,reverb:52},
+ ocarina:{family:"fluteRecorder",bpm:98,reverb:56},
+ "ocarina-small":{family:"fluteRecorder",bpm:110,reverb:54,defaultStyle:1},
+ clarinet:{family:"woodwindReed",bpm:100,reverb:46},
+ oboe:{family:"woodwindReed",bpm:94,reverb:50},
+ bassoon:{family:"woodwindReed",bpm:102,reverb:44,defaultStyle:1},
+ "tenor-sax":{family:"saxHarmonica",bpm:94,reverb:46},
+ saxello:{family:"saxHarmonica",bpm:100,reverb:44,defaultStyle:1},
+ "harmonica-c":{family:"saxHarmonica",bpm:104,reverb:36},
+ "harmonica-f":{family:"saxHarmonica",bpm:108,reverb:36,defaultStyle:1},
+ "harmonica-super64":{family:"saxHarmonica",bpm:92,reverb:44,defaultStyle:2},
+ // Blechbläser (8)
+ trumpet:{family:"brassHigh",bpm:110,reverb:50},
+ "trumpet-harmon":{family:"brassHigh",bpm:96,reverb:42,swing:24,defaultStyle:2},
+ "trumpet-straight":{family:"brassHigh",bpm:112,reverb:44},
+ "french-horn":{family:"brassHigh",bpm:88,reverb:62,defaultStyle:1},
+ "french-horn-mute":{family:"brassHigh",bpm:84,reverb:64,defaultStyle:1},
+ trombone:{family:"brassLow",bpm:96,reverb:50},
+ "old-trombone":{family:"brassLow",bpm:98,reverb:44,defaultStyle:2},
+ tuba:{family:"brassLow",bpm:92,reverb:48,defaultStyle:1},
+ // Schlagwerk (16)
+ marimba:{family:"malletWood",bpm:116,reverb:36},
+ xylophone:{family:"malletWood",bpm:126,reverb:28,defaultStyle:1},
+ balafon:{family:"malletWood",bpm:118,reverb:30,defaultStyle:2},
+ vibraphone:{family:"malletMetal",bpm:92,reverb:60},
+ glockenspiel:{family:"malletMetal",bpm:108,reverb:58,defaultStyle:1},
+ "tubular-bells":{family:"malletMetal",bpm:84,reverb:74,defaultStyle:2},
+ "tubular-bells-2":{family:"malletMetal",bpm:86,reverb:72,defaultStyle:2},
+ "tubular-glock":{family:"malletMetal",bpm:104,reverb:60,defaultStyle:1},
+ "hand-chimes":{family:"malletMetal",bpm:88,reverb:68},
+ kalimba:{family:"thumbPiano",bpm:110,reverb:42},
+ "kalimba-tanzania":{family:"thumbPiano",bpm:114,reverb:40,defaultStyle:1},
+ "mbira-mavembe":{family:"thumbPiano",bpm:112,reverb:44},
+ "mbira-nyamaropa":{family:"thumbPiano",bpm:106,reverb:46,defaultStyle:2},
+ "nyunga-nyunga":{family:"thumbPiano",bpm:118,reverb:38,defaultStyle:1},
+ timpani:{family:"timpani",bpm:98,reverb:64},
+ "wine-glasses":{family:"glass",bpm:72,reverb:84},
+ // Reserve & eigener Import
+ local:{family:"piano",bpm:100,reverb:38},
+ import:{family:"piano",bpm:100,reverb:40}
+};
+
+function getPlayProfile(id){
+ const rec=INSTRUMENT_PROFILES[id];
+ let famKey=rec?.family;
+ if(!famKey){
+  const g=(INSTRUMENTS[id]?.gruppe||catalog?.find(x=>x.id===id)?.gruppe||"").toLowerCase();
+  famKey=g.includes("streich")?"bowedStrings":g.includes("zupf")?"harpZither":g.includes("holz")?"fluteRecorder":g.includes("blech")?"brassHigh":g.includes("schlag")?"malletWood":"piano";
+ }
+ const fam=STYLE_FAMILIES[famKey]||STYLE_FAMILIES.piano;
+ return {...fam,...(rec||{}),familyKey:famKey,styles:fam.styles};
+}
+let activeProfile=getPlayProfile("salamander"),activeStyleIdx=0,autoProfile=true,profileReady=false;
+function activeStyle(){return activeProfile.styles[activeStyleIdx]||activeProfile.styles[0]}
+function updateProfileUI(){
+ const inst=INSTRUMENTS[source],st=activeStyle(),ev=activeProfile.evolve;
+ const name=inst?(inst.short||inst.label):(source==="local"?"LOCAL PIANO":"IMPORT");
+ const grp=inst?.gruppe||activeProfile.family;
+ $("profTitle").textContent=name+" · "+grp+" · "+activeProfile.family;
+ $("profStyle").textContent=st.id+" — "+st.desc;
+ $("profPattern").textContent=st.patDesc+" · "+$("bpm").value+" BPM";
+ $("profGen").textContent=st.genDesc;
+ const d=st.dyn;
+ const lo=Math.max(18,Math.round(d.base-d.span*.6)),hi=Math.min(127,Math.round(d.base+d.span*.6));
+ $("profDyn").textContent=d.name+" · Vel "+lo+"–"+hi+" · Gate "+Math.round(d.gate*100)+"%";
+ $("profEvolve").textContent=ev?(ev.name+" — "+ev.desc):"Standard";
+}
+function syncPresetOptions(profile,idx=0){
+ const sel=$("preset");
+ sel.replaceChildren(...profile.styles.map((s,i)=>new Option(s.id,String(i))));
+ activeStyleIdx=Math.max(0,Math.min(profile.styles.length-1,idx));
+ sel.selectedIndex=activeStyleIdx;
+}
+function applyInstrumentProfile(id,force=false){
+ activeProfile=getPlayProfile(id);
+ const startIdx=activeProfile.defaultStyle||0;
+ syncPresetOptions(activeProfile,startIdx);
+ if((autoProfile||force)&&profileReady){
+  if(!$("bpm").disabled)$("bpm").value=activeProfile.bpm;
+  $("speed").value=activeProfile.speed;
+  reverbKnob.set(activeProfile.reverb);
+  humanKnob.set(activeProfile.human);
+  gateKnob.set(activeProfile.gate);
+  swingKnob.set(activeProfile.swing);
+  $("arpType").value=activeProfile.arpType;
+  $("rate").value=activeProfile.arpRate;
+  if(notes.length)remember();
+  preset(false);
+ }
+ updateProfileUI();
+}
 let keyboardOct=0,lowWanted=false;
 function wantLow(){
  if(lowWanted||(keyboardOct>=0&&+$("patternOct").value>=0))return;
@@ -348,25 +927,29 @@ function showInstrument(id){
  const x=INSTRUMENTS[id];
  layers=[x.samples,[]];lastPlayable=id;
  $("progress").value=1;
- $("status").textContent=x.label+" bereit · "+x.samples.length+" echte Aufnahmen · "+(x.stufen||x.levels.length)+" Dynamikstufen"+(x.missing?" · "+x.missing+" fehlen, RETRY lädt sie nach":"");
+ $("status").textContent=x.label+" bereit · "+x.samples.length+" echte Aufnahmen · "+(x.stufen||x.levels.length)+" Dynamikstufen · Spielart: "+activeStyle().id+(x.missing?" · "+x.missing+" fehlen, RETRY lädt sie nach":"");
  retryId=x.missing?id:null;
  mapping();
+ updateProfileUI();
 }
 async function useInstrument(id){
  const x=INSTRUMENTS[id];
+ const switched=source!==id||!profileReady;
  importToken++;demo=false;
  setSource(id);
+ if(switched)applyInstrumentProfile(id);
  if(x.samples.length===x.total)showInstrument(id);
  else{$("status").textContent=x.label+" wird geladen …";await loadInstrument(id)}
 }
 function useLocal(){
  importToken++;
  setSource("local");lastPlayable="local";layers=[[],[]];
+ applyInstrumentProfile("local");
  if(ctx)makePiano();
- $("status").textContent="LOCAL PIANO · 2 Layer · 40 erzeugte Samples";
+ $("status").textContent="LOCAL PIANO · 2 Layer · 40 erzeugte Samples · Spielart: "+activeStyle().id;
 }
-// Höchstens 20 Töne gleichzeitig; darüber blendet der älteste schnell aus.
-const MAX_VOICES=20;
+// Voll polyphon: bis zu 40 gleichzeitige Stimmen (für Akkorde via EVOLVE & langen Nachklang).
+const MAX_VOICES=40;
 function limitVoices(){
  while(voices.size>=MAX_VOICES){const oldest=voices.values().next().value;if(oldest.fade)oldest.fade();else voices.delete(oldest)}
 }
@@ -422,8 +1005,25 @@ function makePiano(){
 }
 function seconds(){return 60/Math.max(30,Math.min(240,+$("bpm").value||100))/4}
 function gridSeconds(){return seconds()*+$("speed").value}
+// Instrumenten-spezifische Dynamik-Kurve (Form, Grundlautstärke, Phrasenakzente, Humanisierung).
 // 18 als Untergrenze: auch bei 100 % verschwindet kein Ton ganz.
-function velocity(i){return Math.max(18,Math.min(127,Math.round(80+(Math.sin(i*1.7)*.65+(Math.random()*2-1)*.35)*humanKnob.value)))}
+function velocity(i){
+ const d=activeStyle().dyn||{shape:"arpeggio",base:80,span:36};
+ const stepPos=((i%16)+16)%16;
+ let shape=0;
+ if(d.shape==="swell")shape=Math.sin(stepPos/15*Math.PI)*1.1-.45;
+ else if(d.shape==="roll")shape=(stepPos/15)*1.4-.65+(stepPos%2?-.15:.15);
+ else if(d.shape==="groove")shape=stepPos%4===0?.75:stepPos%4===2?.25:stepPos%2===1?-.35:-.1;
+ else if(d.shape==="fanfare")shape=(stepPos===0||stepPos===8)?.85:(stepPos%4===0?.35:-.25);
+ else if(d.shape==="terraced")shape=stepPos<8?.2:-.2;
+ else if(d.shape==="breath")shape=Math.sin((stepPos%8)/7*Math.PI)*.9-.3;
+ else if(d.shape==="polyrhythm")shape=stepPos%3===0?.7:stepPos%4===0?.35:-.3;
+ else shape=Math.sin(stepPos/16*Math.PI*2+.4)*.6+(stepPos%4===0?.35:0);
+ const hum=humanKnob.value/100;
+ const jitter=(Math.random()*2-1)*.32*d.span*hum;
+ const v=d.base+shape*d.span*(.45+.55*hum)+jitter;
+ return Math.max(18,Math.min(127,Math.round(v)));
+}
 // dur=null hält den Ton, bis die zurückgegebene Funktion aufgerufen wird (Taste loslassen).
 function voice(note,dur,v,when){audio();const t=Math.max(when??0,ctx.currentTime+.004);note+=INSTRUMENTS[source]?.shift||0;let used=source in INSTRUMENTS;const releases=[];
  layers.forEach((bank,l)=>{if(!bank.length)return;used=true;const dist=Math.min(...bank.map(s=>Math.abs(s.note-note)));const candidates=bank.filter(s=>Math.abs(s.note-note)===dist);const s=candidates.reduce((a,b)=>Math.abs(a.vel-v)<=Math.abs(b.vel-v)?a:b);
@@ -444,16 +1044,60 @@ function remember(){
 $("undo").onclick=()=>{
  const x=past.pop();
  if(!x)return;
- FIELDS.forEach((id,i)=>$(id).value=x.fields[i]);
+ FIELDS.forEach((id,i)=>{if(x.fields?.[i]!==undefined)$(id).value=x.fields[i]});
+ activeStyleIdx=Math.max(0,+$("preset").value||0);
  pitches=scalePitches();markKeys();
  notes=x.notes;evolved=x.evolved;
  // Das zurückgeholte Pattern soll auch zu hören sein, deshalb CHAIN anhalten.
  chainOn=false;playingSlot=null;loops=1;
- refreshChain();draw();
+ refreshChain();draw();updateProfileUI();
  $("undo").disabled=!past.length;
 };
 function draw(){shown=FIELDS.map(id=>$(id).value);const g=$("grid");g.replaceChildren();for(let r=-1;r<8;r++){const label=document.createElement("span");label.textContent=r<0?"":NAMES[pitches[r]%12];g.append(label);for(let i=0;i<16;i++){const b=document.createElement(r<0?"span":"button");if(r<0)b.textContent=i+1;else{b.dataset.step=i;const n=notes.find(n=>n.note===pitches[r]&&i>=n.start&&i<n.start+n.len);if(n){b.className="active";b.textContent=i===n.start?"●":"–"}else if(evolved.some(e=>e.note===pitches[r]&&e.start===i)){b.className="evolved";b.textContent="●"}b.onclick=()=>{remember();evolved=evolved.filter(e=>e.note!==pitches[r]||e.start!==i);if(n)notes=notes.filter(x=>x!==n);else notes.push({note:pitches[r],start:i,len:Math.min(16-i,+$("length").value)});draw()}}g.append(b)}}}
-function preset(random=false){const p=$("preset").value;notes=[];evolved=[];let i=0;while(i<16){const lengths=p==="OSTINATO"?[1,1,2,1,1,2]:p==="LEGATO"?[4,2,2,4,4]:[2,1,1,4,2,2,4];const len=random?[1,2,4][Math.floor(Math.random()*3)]:lengths[notes.length%lengths.length];const seq=(p==="OSTINATO"?[0,4,2,4]:[0,2,4,3,1]).map(degree);notes.push({start:i,len:Math.min(len,16-i),note:random?pitches[Math.floor(Math.random()*pitches.length)]:seq[notes.length%seq.length]});i+=len}draw()}
+// Instrumenten-spezifischer Pattern- & Generierungs-Generator:
+// random=false baut das kuratierte Spielart-Pattern, random=true erzeugt musikalische Variationen nach Instrumenten-Regeln.
+function preset(random=false){
+ activeStyleIdx=Math.max(0,Math.min(activeProfile.styles.length-1,+$("preset").value||0));
+ const st=activeStyle();
+ notes=[];evolved=[];
+ if(!random&&st.pattern){
+  for(const [start,degs,len] of st.pattern){
+   const clen=Math.min(len,16-start);
+   if(clen<=0)continue;
+   for(const d of degs)notes.push({start,len:clen,note:degree(Math.max(0,Math.min(7,d)))});
+  }
+  draw();updateProfileUI();return;
+ }
+ const g=st.gen||{density:.75,poly:0,lens:[1,2,4],motion:"step",rest:.15,anchor:.75};
+ let i=0,cur=0,dir=1,stepCount=0;
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ while(i<16){
+  const len=Math.min(16-i,pick(g.lens));
+  const mustPlay=i===0||(i===8&&Math.random()<g.anchor);
+  if(!mustPlay&&(Math.random()<g.rest||Math.random()>g.density)){i+=len;continue}
+  if(i===0&&Math.random()<g.anchor)cur=pick([0,2,4]);
+  else if(i===8&&Math.random()<g.anchor)cur=pick([0,4,2]);
+  else if(g.motion==="roll")cur=i<8?0:(i<12?4:0);
+  else if(g.motion==="fifth")cur=pick([0,4,0,2,7,4,3]);
+  else if(g.motion==="arp"){
+   const arpDegs=[0,2,4,6,7,4,2];
+   cur=arpDegs[(stepCount+Math.floor(Math.random()*2))%arpDegs.length];
+  }else if(g.motion==="poly34"){
+   cur=stepCount%3===0?pick([0,2]):pick([4,5,6,7]);
+  }else if(g.motion==="groove"){
+   cur=i%4===0?pick([0,2,4]):pick([1,2,3,4,5,6]);
+  }else{
+   const delta=pick([-2,-1,-1,1,1,2])*dir;
+   cur=Math.max(0,Math.min(7,cur+delta));
+   if(cur===0||cur===7)dir*=-1;
+  }
+  notes.push({start:i,len,note:degree(cur)});
+  // Generierte Basis-Patterns bleiben zunächst einstimmig (ohne Akkorde); Mehrstimmigkeit entsteht über EVOLVE.
+  stepCount++;i+=len;
+ }
+ if(!notes.length)notes.push({start:0,len:4,note:degree(0)});
+ draw();updateProfileUI();
+}
 // Die Töne werden im Voraus exakt an der Audio-Uhr geplant; der Browser-Timer sorgt nur für Nachschub.
 let nextTime=0;
 // KEEP und CHAIN wie in ANALOG: P1–P3 speichern, jedes Pattern läuft zweimal, Reihenfolge P1-P2 oder P1-P2-P1-P3.
@@ -516,8 +1160,18 @@ function tick(){
 function playStep(i,time){
  if(i===0)startLoop(time);
  const pattern=playingSlot===null?{notes,evolved}:slots[playingSlot];
- pattern.notes.filter(n=>n.start===i).forEach(n=>voice(n.note,n.len*gridSeconds(),velocity(i),time));
- pattern.evolved.filter(n=>n.start===i).forEach(n=>voice(n.note,n.len*gridSeconds(),velocity(i)*.75,time));
+ const st=activeStyle(),d=st.dyn||{gate:1,micro:6};
+ const stepDur=gridSeconds();
+ const swingDelay=i%2?stepDur*(swingKnob.value/260):0;
+ const micro=()=>((Math.random()*2-1)*(d.micro||6)/1000)*(humanKnob.value/100);
+ const gateFactor=Math.max(.35,Math.min(1.6,(d.gate||1)*(gateKnob.value/100)));
+ const stepNotes=pattern.notes.filter(n=>n.start===i).sort((a,b)=>a.note-b.note);
+ const stepEvolved=pattern.evolved.filter(n=>n.start===i).sort((a,b)=>a.note-b.note);
+ const totalChord=stepNotes.length+stepEvolved.length;
+ // Sanftes Strumming/Arpeggieren bei mehrstimmigen Akkorden (inkl. EVOLVE-Akkorden bei Harfe, Klavier, Vibraphon)
+ const strum=totalChord>1&&(activeProfile.familyKey==="harpZither"?.022:activeProfile.familyKey==="piano"||activeProfile.familyKey==="malletMetal"?.012:0);
+ stepNotes.forEach((n,idx)=>voice(n.note,Math.max(.04,n.len*stepDur*gateFactor),velocity(i),Math.max(ctx.currentTime+.004,time+swingDelay+idx*strum+micro())));
+ stepEvolved.forEach((n,idx)=>voice(n.note,Math.max(.04,n.len*stepDur*gateFactor*.92),Math.max(20,Math.round(velocity(i)*.78)),Math.max(ctx.currentTime+.004,time+swingDelay+(stepNotes.length+idx)*strum+micro())));
  setTimeout(()=>{
  if(!playing)return;
  document.querySelectorAll("#grid .head").forEach(x=>x.classList.remove("head"));
@@ -525,7 +1179,10 @@ function playStep(i,time){
  },Math.max(0,(time-ctx.currentTime)*1000));
 }
 function stop(){playing=false;clearTimeout(timer);$("play").textContent="▶ PLAY";$("play").classList.remove("on");document.querySelectorAll(".head").forEach(x=>x.classList.remove("head"));voices.forEach(v=>{try{if(v.fade)v.fade();else v.stop()}catch{}});voices.clear();playingSlot=null;refreshChain()}
-$("play").onclick=()=>{if(playing)return stop();audio();playing=true;step=0;loops=0;chainPos=-1;playingSlot=null;nextTime=ctx.currentTime+.06;$("play").textContent="■ STOP";$("play").classList.add("on");tick()};$("stop").onclick=stop;
+window.nxtSyncStart=t=>{stop();audio();playing=true;step=0;loops=0;chainPos=-1;playingSlot=null;nextTime=t;$("play").textContent="■ STOP";$("play").classList.add("on");tick()};
+window.nxtSyncStop=stop;
+$("play").onclick=()=>{if(playing)return stop();audio();playing=true;step=0;loops=0;chainPos=-1;playingSlot=null;nextTime=ctx.currentTime+.06;$("play").textContent="■ STOP";$("play").classList.add("on");tick()};
+$("stop").onclick=()=>{if(parent!==window&&typeof parent.nxtMasterStop==="function")return parent.nxtMasterStop();stop()};
 // Zwei Bereiche zum Auf- und Zuklappen. EXPAND öffnet alle, MINIMAL schließt alle.
 const panels=[...document.querySelectorAll(".panel")];
 function showPanels(){
@@ -670,6 +1327,9 @@ const humanKnob=makeKnob("human","HUMAN",100,50,()=>{});
 $("human").title="HUMAN DYNAMICS";
 const gateKnob=makeKnob("gate","GATE",200,100,()=>{});
 const swingKnob=makeKnob("swing","SWING",100,0,()=>{});
+$("bpm").oninput=$("bpm").onchange=updateProfileUI;
+$("profAuto").onclick=()=>{autoProfile=$("profAuto").classList.toggle("on");$("profAuto").textContent="AUTO PROFIL "+(autoProfile?"ON":"OFF")};
+$("profApply").onclick=()=>applyInstrumentProfile(source,true);
 $("root").onchange=$("scale").onchange=changeScale;
 $("patternOct").onchange=()=>{changeScale();wantLow()};
 markKeys();showArpMode();
@@ -677,7 +1337,8 @@ $("evGo").onclick=()=>{remember();evolve()};
 $("evOriginal").onclick=()=>{remember();evolved=[];$("evAuto").classList.remove("on");$("evAuto").textContent="AUTO OFF";draw()};
 $("evKeep").onclick=()=>{remember();notes.push(...evolved);evolved=[];draw()};
 $("evAuto").onclick=()=>{$("evAuto").textContent="AUTO "+($("evAuto").classList.toggle("on")?"ON":"OFF")};
-preset();
+profileReady=true;
+applyInstrumentProfile("salamander",true);
 refreshChain();
 // ---------- DOWNLOAD: Instrumente aus library/katalog.json auf dieses Gerät laden ----------
 let catalog=null,installed=new Set(),busy=null,previewSource=null;
@@ -711,17 +1372,70 @@ async function openShop(){
  }
  showShop();
 }
+let shopCategory="ALLE",shopQuery="";
+const CAT_ORDER=["Tasten","Streicher","Holzbläser","Blechbläser","Zupfinstrumente","Schlagwerk"];
 function showShop(){
- $("shopList").replaceChildren(...catalog.filter(x=>!x.start).map(offer));
+ const all=catalog.filter(x=>!x.start);
+ const q=shopQuery.trim().toLowerCase();
+ const matchesQuery=x=>{
+  if(!q)return true;
+  const prof=getPlayProfile(x.id);
+  const styleNames=prof.styles.map(s=>s.id+" "+s.desc).join(" ");
+  return [x.label,x.gruppe,x.info,x.quelle,x.lizenz,x.id,prof.family,styleNames].some(v=>(v||"").toLowerCase().includes(q));
+ };
+ const byQuery=all.filter(matchesQuery);
+ const foundCats=Array.from(new Set(all.map(x=>x.gruppe)));
+ const orderedCats=[...CAT_ORDER.filter(c=>foundCats.includes(c)),...foundCats.filter(c=>!CAT_ORDER.includes(c))];
+ const cats=["ALLE",...orderedCats];
+ if(installed.size)cats.push("INSTALLIERT");
+ if(!cats.includes(shopCategory))shopCategory="ALLE";
+ const catButtons=cats.map(cat=>{
+  const count=cat==="ALLE"?byQuery.length:cat==="INSTALLIERT"?byQuery.filter(x=>installed.has(x.id)).length:byQuery.filter(x=>x.gruppe===cat).length;
+  const b=document.createElement("button");
+  b.textContent=(cat==="ALLE"?"Alle":cat==="INSTALLIERT"?"Auf Gerät":cat)+" ("+count+")";
+  b.classList.toggle("on",shopCategory===cat);
+  b.onclick=()=>{shopCategory=cat;showShop()};
+  return b;
+ });
+ $("shopCats").replaceChildren(...catButtons);
+ $("shopClear").hidden=!shopQuery;
+ const shown=byQuery.filter(x=>shopCategory==="ALLE"?true:shopCategory==="INSTALLIERT"?installed.has(x.id):x.gruppe===shopCategory);
+ $("shopCount").textContent=shown.length+" von "+all.length+" Instrumenten"+(shopCategory!=="ALLE"?" · Kategorie: "+(shopCategory==="INSTALLIERT"?"Auf diesem Gerät":shopCategory):"")+(q?" · Suche: „"+shopQuery.trim()+"“":"");
+ if(shown.length){
+  const nodes=[];
+  if(shopCategory==="ALLE"||shopCategory==="INSTALLIERT"){
+   for(const cat of orderedCats){
+    const group=shown.filter(x=>x.gruppe===cat);
+    if(!group.length)continue;
+    const h=document.createElement("div");h.className="cathead";
+    const t=document.createElement("strong");t.textContent=cat;
+    const c=document.createElement("span");c.textContent=group.length+" Instrument"+(group.length===1?"":"e");
+    h.append(t,c);
+    nodes.push(h,...group.map(offer));
+   }
+  }else{
+   nodes.push(...shown.map(offer));
+  }
+  $("shopList").replaceChildren(...nodes);
+ }else{
+  const empty=document.createElement("div");empty.className="offer";
+  const msg=document.createElement("span");msg.className="muted";msg.textContent="Keine passenden Instrumente gefunden.";
+  const reset=document.createElement("button");reset.textContent="Filter zurücksetzen";
+  reset.onclick=()=>{shopCategory="ALLE";shopQuery="";$("shopSearch").value="";showShop()};
+  empty.append(msg,reset);
+  $("shopList").replaceChildren(empty);
+ }
  const used=catalog.filter(x=>installed.has(x.id)).reduce((sum,x)=>sum+x.bytes,0);
  $("shopInfo").textContent=(used?"Auf diesem Gerät gespeichert: "+megabytes(used)+". ":"Noch nichts zusätzlich gespeichert. ")+"Immer dabei: "+catalog.filter(x=>x.start).map(x=>x.label).join(", ")+".";
 }
 function offer(x){
  const row=document.createElement("div"),add=(tag,text,parent=row,cls="")=>{const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el};
+ const prof=getPlayProfile(x.id);
  row.className="offer";row.dataset.offer=x.id;
  const top=add("div","",row,"top");
  add("b",x.label,top);add("span",x.gruppe+" · "+megabytes(x.bytes)+" · "+(x.stufen||x.levels.length)+" Dynamikstufen",top,"muted");
  add("span",x.info+" · "+x.quelle+", "+x.lizenz,row,"muted");
+ add("span","Spielarten: "+prof.styles.map(s=>s.id).join(" · ")+" · Dynamik: "+prof.styles[prof.defaultStyle||0].dyn.name,row,"muted");
  const bar=add("div","",row,"bar");
  const hear=add("button","▶ PREHEAR",bar);
  hear.onclick=()=>prehear(x,hear);
@@ -811,29 +1525,10 @@ async function removeInstrument(x){
  document.querySelector('[data-instrument="'+x.id+'"]').remove();
  showShop();
 }
+$("shopSearch").oninput=e=>{shopQuery=e.target.value;if(catalog)showShop()};
+$("shopClear").onclick=()=>{shopQuery="";$("shopSearch").value="";$("shopSearch").focus();if(catalog)showShop()};
 $("shopPlus").onclick=()=>{if($("shop").hidden)openShop();else $("shop").hidden=true};
 $("shopOpen").onclick=openShop;
 $("shopClose").onclick=()=>{$("shop").hidden=true};
 useInstrument("salamander").then(loadInstalled).then(prefetchInstruments);
-</script><script>
-    // Weg zurück zur Website (Claude – KI-Partner, 18.12.2026, Issue #25).
-    // Nur wenn diese Datei allein geöffnet ist: Das Wort NXTSND (bzw. NXT) im Titel wird ein Link zur Website.
-    // Im Studio (eingebettet) passiert nichts; Klang, Regler und Synchronität werden nicht berührt.
-    (() => {
-      if (window.top !== window) return;
-      const h = document.querySelector("h1");
-      const t = h && h.firstChild;
-      if (!t || t.nodeType !== 3) return;
-      const m = t.textContent.match(/^(\s*)(NXTSND|NXT)/);
-      if (!m) return;
-      const a = document.createElement("a");
-      a.href = "website/index.html";
-      a.title = "Zur NXTSND-Website";
-      a.setAttribute("aria-label", "Zur NXTSND-Website");
-      a.textContent = m[2];
-      a.style.color = "inherit";
-      a.style.textDecoration = "none";
-      t.textContent = t.textContent.slice(m[0].length);
-      h.insertBefore(a, t);
-    })();
-  </script></body></html>
+</script></body></html>
