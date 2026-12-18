@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXTSND · WORKSHOPS & CO</title>
+<link rel="stylesheet" href="css/module.css">
+<style>
+/* Nur für diese Seite */
+.list { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.item { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; padding: 16px; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.num { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--muted); font-size: 12px; padding-top: 2px; }
+.item .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; }
+.item .meta .tool { color: var(--accent); font-weight: 700; }
+.item .meta .kind { font-size: 12px; text-transform: none; color: var(--text); font-family: inherit; }
+.item .host { font-size: 13px; color: var(--text2); }
+.item .summary { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.item .acts { display: flex; gap: 6px; align-items: flex-start; }
+.count { font-size: 11px; vertical-align: super; margin-left: 3px; }
+@media (max-width: 640px) {
+  .item { grid-template-columns: 26px 1fr; }
+  .item .acts { grid-column: 2; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="js/module.js"></script>
+<script src="data/workshops.js"></script>
+<script>
+// WORKSHOPS & CO – Tutorials und Termine mit Filtern, Merkliste und eigenen Einträgen.
+// Daten: data/workshops.js   ·   Eigene Einträge und Merkliste bleiben im Browser gespeichert.
+var tr = NXT.tr, el = NXT.el, button = NXT.button, link = NXT.link;
+var CATALOG = window.NXT_WORKSHOPS;
+var STORAGE_CUSTOM = 'nxtsnd_custom_workshops_v1';   // gleiche Schlüssel wie im Original
+var STORAGE_SAVED = 'nxtsnd_saved_workshops_v1';
+var TOOLS = ['All', 'Bitwig', 'Ableton', 'Maschine', 'Hardware & Modular', 'Open & DSP'];
+var KINDS = ['All', 'Tutorial', 'Event'];
+
+var custom = NXT.read(STORAGE_CUSTOM, []);
+var saved = NXT.read(STORAGE_SAVED, []);
+var tool = 'All', kind = 'All', savedOnly = false, query = '', showForm = false;
+
+function allItems() { return custom.concat(CATALOG); }
+
+function filtered() {
+  var q = query.trim().toLowerCase();
+  return allItems().filter(function (i) {
+    if (kind !== 'All' && i.kind !== kind) return false;
+    if (tool !== 'All' && i.tool !== tool) return false;
+    if (savedOnly && saved.indexOf(i.id) < 0) return false;
+    if (q) {
+      var hay = [i.title, i.host, i.tool, i.kind, i.scheduleOrLength, i.locationOrFormat, i.summary].concat(i.topics).join(' ').toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+
+function toggleSave(id) {
+  saved = saved.indexOf(id) >= 0 ? saved.filter(function (x) { return x !== id; }) : saved.concat(id);
+  NXT.write(STORAGE_SAVED, saved);
+  render();
+}
+
+function deleteCustom(id) {
+  custom = custom.filter(function (i) { return i.id !== id; });
+  saved = saved.filter(function (x) { return x !== id; });
+  NXT.write(STORAGE_CUSTOM, custom);
+  NXT.write(STORAGE_SAVED, saved);
+  render();
+}
+
+function addCustom(form) {
+  var f = function (n) { return (form.elements[n].value || '').trim(); };
+  var title = f('title');
+  if (!title) return;
+  var k = f('kind'), t = f('tool');
+  var item = {
+    id: 'ws-custom-' + Date.now(),
+    num: String(allItems().length + 1).padStart(2, '0'),
+    kind: k,
+    tool: t,
+    title: title,
+    host: f('host') || 'Community / Personal',
+    level: 'All Levels',
+    scheduleOrLength: f('schedule') || (k === 'Event' ? 'Upcoming' : 'Video / Guide'),
+    locationOrFormat: f('location') || (k === 'Event' ? 'Local / Stream' : 'YouTube / Web'),
+    summary: f('summary') || 'Added to NXTSND Workshops & Co directory.',
+    topics: [t, k],
+    url: f('url') || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(t + ' ' + title),
+    urlLabel: k === 'Event' ? 'Event Link' : 'Open Tutorial',
+    isUserAdded: true
+  };
+  custom = [item].concat(custom);
+  NXT.write(STORAGE_CUSTOM, custom);
+  showForm = false;
+  render();
+}
+
+function field(form, label, name, type, placeholder, wide) {
+  var l = el('label', wide ? 'wide' : '', label, form);
+  var i = el('input', '', null, l);
+  i.name = name; i.type = type || 'text'; i.placeholder = placeholder || '';
+  return i;
+}
+function select(form, label, name, options) {
+  var l = el('label', '', label, form);
+  var s = el('select', '', null, l);
+  s.name = name;
+  options.forEach(function (o) { var op = el('option', '', o, s); op.value = o; });
+  return s;
+}
+
+function render() {
+  var app = document.getElementById('app');
+  var hadFocus = document.activeElement && document.activeElement.id === 'ws-search';
+  app.replaceChildren();
+  var items = allItems();
+
+  // Kopf
+  var head = el('section', 'panel', null, app);
+  var top = el('div', 'row between', null, head);
+  top.style.alignItems = 'flex-end';
+  var t = el('div', '', null, top);
+  t.style.maxWidth = '760px';
+  el('div', 'eyebrow', 'NXTSND · ' + tr('Learning & Live Gatherings', 'Lernen & Live-Treffen'), t);
+  el('h1', '', tr('WORKSHOPS & CO — Tutorials & Events', 'WORKSHOPS & CO — Tutorials & Termine'), t);
+  el('p', '', tr('Curated Bitwig Studio, Ableton Live, Native Instruments Maschine, modular hardware, and open-DSP tutorials alongside live synth workshops and community clinics.',
+    'Kuratierte Tutorials zu Bitwig Studio, Ableton Live, Native Instruments Maschine, Modular-Hardware und Open-DSP sowie Live-Synth-Workshops.'), t);
+  var tc = items.filter(function (i) { return i.kind === 'Tutorial'; }).length;
+  var ec = items.filter(function (i) { return i.kind === 'Event'; }).length;
+  el('div', 'label', tc + ' Tutorials · ' + ec + ' ' + tr('Live Events & Clinics', 'Live-Events & Clinics') + ' · Bitwig / Ableton / Maschine / Modular / Open DSP', t);
+  var ta = el('div', 'row', null, top);
+  button('btn primary', showForm ? '✕ ' + tr('Close Form', 'Schließen') : '+ ' + tr('Add Tutorial / Event', 'Workshop hinzufügen'), function () { showForm = !showForm; render(); }, ta);
+  link('btn', tr('Practice in Studio', 'Im Studio üben'), '../Studio.html', ta);
+
+  if (showForm) {
+    var form = el('form', 'form', null, head);
+    select(form, 'Type', 'kind', ['Tutorial', 'Event']);
+    select(form, 'Platform / Ecosystem', 'tool', TOOLS.slice(1));
+    field(form, 'Title', 'title', 'text', 'e.g. Bitwig Grid Generative Techno Clinic or Berlin Maschine Meetup', true).required = true;
+    field(form, 'Instructor / Organizer', 'host', 'text', 'Name or collective');
+    field(form, 'Date or Length', 'schedule', 'text', 'e.g. May 15 or 40 min');
+    field(form, 'City / Platform', 'location', 'text', 'e.g. Berlin / YouTube');
+    field(form, 'URL (optional)', 'url', 'url', 'https://...');
+    field(form, tr('Short note', 'Kurze Notiz'), 'summary', 'text', 'Short note on what will be covered...', true);
+    var sb = el('button', 'btn primary', tr('Save to Directory', 'Im Verzeichnis speichern'), form);
+    sb.type = 'submit';
+    form.addEventListener('submit', function (e) { e.preventDefault(); addCustom(form); });
+  }
+
+  // Filter
+  var fsec = el('section', '', null, app);
+  var tabs = el('div', 'row', null, fsec);
+  tabs.setAttribute('role', 'tablist');
+  var counts = { All: items.length };
+  items.forEach(function (i) { counts[i.tool] = (counts[i.tool] || 0) + 1; });
+  TOOLS.forEach(function (x) {
+    var b = button('btn' + (tool === x ? ' on' : ''), x === 'All' ? tr('All Platforms', 'Alle Plattformen') : x, function () { tool = x; render(); }, tabs);
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', tool === x);
+    el('span', 'count', String(counts[x] || 0), b);
+  });
+  var row = el('div', 'row between', null, fsec);
+  row.style.marginTop = '10px';
+  var kinds = el('div', 'row', null, row);
+  KINDS.forEach(function (x) {
+    var label = x === 'All' ? tr('All Types', 'Alle Typen') : x === 'Tutorial' ? 'Tutorials' : 'Events & Clinics';
+    button('chip' + (kind === x ? ' on' : ''), label, function () { kind = x; render(); }, kinds);
+  });
+  button('chip' + (savedOnly ? ' on' : ''), '🔖 ' + tr('Saved', 'Gespeichert') + ' (' + saved.length + ')', function () { savedOnly = !savedOnly; render(); }, kinds);
+  var s = el('input', 'search', null, row);
+  s.type = 'search';
+  s.id = 'ws-search';
+  s.value = query;
+  s.placeholder = tr('Search Bitwig, Ableton, Maschine, Berlin, CLAP...', 'Nach Bitwig, Ableton, Maschine, Berlin, CLAP suchen...');
+  s.setAttribute('aria-label', tr('Search', 'Suchen'));
+  s.addEventListener('input', function () { query = s.value; render(); });
+  if (hadFocus) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+
+  // Liste
+  var list = el('section', 'list', null, app);
+  var rows = filtered();
+  if (!rows.length) {
+    var e = el('div', 'empty', tr('No workshops or tutorials match this filter.', 'Keine Workshops oder Tutorials für diesen Filter.'), list);
+    el('br', '', null, e);
+    button('btn small', tr('Reset filters', 'Filter zurücksetzen'), function () { tool = 'All'; kind = 'All'; savedOnly = false; query = ''; render(); }, e).style.marginTop = '10px';
+  }
+  rows.forEach(function (i) {
+    var a = el('article', 'item', null, list);
+    el('span', 'num', i.num, a);
+    var b = el('div', '', null, a);
+    var m = el('div', 'meta', null, b);
+    el('span', 'tool', i.tool, m);
+    el('span', '', '·', m);
+    el('span', 'kind', i.kind, m);
+    el('span', '', '·', m);
+    el('span', 'mono', i.scheduleOrLength, m);
+    el('span', '', '·', m);
+    el('span', '', i.locationOrFormat, m);
+    el('span', '', '·', m);
+    el('span', '', i.level, m);
+    el('h2', '', i.title, b).style.fontSize = '17px';
+    el('div', 'host', i.host + ' · ' + i.topics.join(' / '), b);
+    el('p', 'summary', i.summary, b);
+    var acts = el('div', 'acts', null, a);
+    link('btn small primary', (i.kind === 'Tutorial' ? '▶ ' : '📅 ') + i.urlLabel + ' ↗', i.url, acts);
+    var isSaved = saved.indexOf(i.id) >= 0;
+    var sv = button('btn small' + (isSaved ? ' on' : ''), isSaved ? '★' : '☆', function () { toggleSave(i.id); }, acts);
+    sv.setAttribute('aria-label', isSaved ? tr('Remove bookmark', 'Lesezeichen entfernen') : tr('Bookmark item', 'Merken'));
+    sv.title = sv.getAttribute('aria-label');
+    if (i.isUserAdded) {
+      var del = button('btn small', '🗑', function () { deleteCustom(i.id); }, acts);
+      del.setAttribute('aria-label', tr('Delete custom workshop', 'Eigenen Eintrag löschen'));
+      del.title = del.getAttribute('aria-label');
+    }
+  });
+}
+
+NXT.start('workshops', render);
+</script>
+</body>
+</html>
