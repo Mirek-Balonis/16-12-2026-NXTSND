@@ -2,6 +2,9 @@
    Farben aus dem Original-Theme "Blocks" (dunkel) und "Paper" (hell).
    Wer Farben ändern will: nur die Variablen in den zwei Blöcken unten anpassen. */
 
+/* Kopfzeile (Logo, Menü, EN/DE, Hell/Dunkel) steht in topbar.css – sie gilt auch für NXTDB. */
+@import url("topbar.css");
+
 :root, body.dark {
   --bg: #000000;
   --surface: #000000;
@@ -46,19 +49,6 @@ button, input, select { font: inherit; color: inherit; }
 .muted { color: var(--muted); }
 .accent { color: var(--accent); }
 .hidden { display: none !important; }
-
-/* Kopfzeile mit Navigation */
-.topbar {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
-}
-.logo { font-weight: 800; letter-spacing: .08em; border: 2px solid var(--strong); padding: 2px 6px; text-decoration: none; margin-right: 6px; }
-.topnav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
-.topnav a { text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; color: var(--text2); }
-.topnav a:hover { border-color: var(--line); }
-.topnav a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
-.tools { display: flex; gap: 4px; }
 
 main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
 section { margin-bottom: 28px; }
@@ -112,9 +102,5 @@ p { margin: 0 0 8px; }
 
 @media (max-width: 640px) {
   main { padding: 14px 12px 50px; }
-  .topbar { padding: 8px 10px; }
-  .topnav { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; }
-  .tools { margin-left: auto; }
-  .topnav a { padding: 5px 7px; font-size: 12px; white-space: nowrap; }
-  .keywords .group .label { width: 100%; }
+    .keywords .group .label { width: 100%; }
 }

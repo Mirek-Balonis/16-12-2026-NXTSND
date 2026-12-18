@@ -887,11 +887,16 @@
     }
     html body main #stop {
       display: none !important;
+    }
+    /* NXTSND oben links führt zurück zur Website (Claude – KI-Partner, Issue #25). Sieht aus wie vorher. */
+    main > header > strong > a {
+      color: inherit;
+      text-decoration: none;
     }</style
   ><main
     ><h1>NXTSND STUDIO</h1><small>MODULAR MIXING CONSOLE / 4 MINI TRACKS</small
     ><header
-      ><strong>NXTSND</strong><div class="bar" id="tabs"></div><button id="enable" title="Audio an" aria-label="Audio an">♪</button
+      ><strong><a href="website/index.html" title="Zur NXTSND-Website" aria-label="Zur NXTSND-Website">NXTSND</a></strong><div class="bar" id="tabs"></div><button id="enable" title="Audio an" aria-label="Audio an">♪</button
       ><select id="theme" aria-label="Theme"
         ><option>CLASSIC</option
         ><option>STUDIO</option></select
