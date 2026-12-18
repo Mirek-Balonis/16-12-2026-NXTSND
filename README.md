@@ -191,7 +191,7 @@ NXTSND wirkt wie ein einziges Gerät, nicht wie viele Fenster. Der ursprünglich
 
 Diese Regeln gelten für Drum, Analog und **jedes künftige Instrument**, sobald es im Studio läuft. Allein geöffnet behält jedes Instrument sein eigenes Aussehen.
 
-1. **Namenskopf:** Ganz oben eine Zeile, in EXPAND **und** MINIMAL direkt über dem Raster (seit 18.12.2026), bei allen Instrumenten gleich groß (12 px, fett, Großbuchstaben): **NXTSND** (orange) + **Name** (hell) + **· Zusatzname** (grau). Beispiele: „NXTSND DRUM 909 · RHYTHM COMPOSER“, „NXTSND ANALOG · MODULAR SYNTHESIZER“. Keine Versionsnummer. Der große eigene Titel, Untertitel, Statusanzeigen wie READY und die Fußzeile werden im Studio ausgeblendet.
+1. **Namenskopf:** Ganz oben eine Zeile, in EXPAND **und** MINIMAL direkt über dem Raster (seit 18.12.2026), bei allen Instrumenten gleich groß (12 px, fett, Großbuchstaben): **NXT** (orange) + **Name** (hell) + **· Zusatzname** (grau). Beispiele: „NXT DRUM · RHYTHM COMPOSER“, „NXT ANALOG · MODULAR SYNTHESIZER“. Alle Instrumente heißen einheitlich NXT + Name: **NXT ACOUSTIC, NXT ANALOG, NXT DRUM, NXT SYNTH** (Mirek, 18.12.2026). Keine Versionsnummer. Der große eigene Titel, Untertitel, Statusanzeigen wie READY und die Fußzeile werden im Studio ausgeblendet.
 2. **Raster zuerst:** Direkt unter dem Namenskopf steht das Noten-/Step-Raster, genau wie in MINIMAL. Beim Aufklappen springt nichts.
 3. **Danach die übrigen Bereiche** in ihrer bisherigen Reihenfolge.
 4. **Gleicher Rand:** Alle Bereiche liegen bündig mit dem Raster, ohne eigene Kästen und ohne seitlichen Innenabstand. Bereiche werden nur durch eine feine Linie oben getrennt. Kleine Module (z. B. OSC, FILTER) dürfen als Karten nebeneinander stehen, ihre Außenkanten bleiben bündig mit dem Raster.
@@ -206,7 +206,7 @@ Das Studio kennt keine Dateinamen. Es erkennt ein Instrument an seinem Aufbau un
 | Baustein | So muss es im Instrument aussehen | Was das Studio daraus macht |
 | --- | --- | --- |
 | Hauptbereich | Alles steht in einem `<main>`. | Grundlage für alle Regeln. |
-| Name | `<h1>NXTSND NAME</h1>`, z. B. `NXTSND DRUM 909`. Eine Versionsnummer darf als `<small>V1.0</small>` dahinter stehen. | Namenskopf: NXTSND orange, Name hell, Version wird weggelassen. |
+| Name | `<h1>NXT NAME</h1>`, z. B. `NXT DRUM`. Eine Versionsnummer darf als `<small>V1.0</small>` dahinter stehen. | Namenskopf: NXT orange, Name hell, Version wird weggelassen. |
 | Zusatzname | Eine Unterzeile direkt unter dem Namen (`<p>` oder im `<header>`), Teile mit „·“ getrennt, z. B. `RHYTHM COMPOSER · 4 × 16`. | Der erste Teil wird grau als „· ZUSATZNAME“ angehängt. |
 | Raster | Das Step-/Noten-Raster hat `id="grid"`, 17 Spalten (1 Beschriftung + 16 Steps), 30 px Zeilen, 2 px Abstand. | Steht im Studio ganz oben, bündig mit Leiste und Studio-Tracks. |
 | Transport | Tasten `id="play"` und `id="stop"` in einer Leiste mit `class="transport"`. | Werden im Studio ausgeblendet; die Leiste oben steuert alles. |

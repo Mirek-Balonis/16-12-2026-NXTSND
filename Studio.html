@@ -1111,7 +1111,7 @@
       }
       init();
       ctx.resume();
-      c.frame.src = encodeURIComponent(c.sel.value) + "?channel=" + i + "&v=20261218-3";
+      c.frame.src = encodeURIComponent(c.sel.value) + "?channel=" + i + "&v=20261218-4";
       updateTabLabel(c, i);
       show(i);
     }
@@ -1273,7 +1273,7 @@
     channels[2].mute = true;
     for (let i = 0; i < 3; i++) {
       let c = channels[i];
-      c.frame.src = c.sel.value + "?channel=" + i + "&v=20261218-3";
+      c.frame.src = c.sel.value + "?channel=" + i + "&v=20261218-4";
       updateTabLabel(c, i);
     }
     syncNavState();
@@ -2009,8 +2009,9 @@
   </script><script>
     // Einheitlicher Instrumenten-Name im Studio (Claude, 16.12.2026):
     // Jedes Instrument zeigt in EXPAND oben denselben kleinen Namenskopf in gleicher Größe,
-    // Aufbau immer gleich: NXTSND (orange) + Name (hell) + · Zusatzname (grau),
-    // z. B. "NXTSND DRUM 909 · RHYTHM COMPOSER" und "NXTSND ANALOG · MODULAR SYNTHESIZER".
+    // Aufbau immer gleich: NXT (orange) + Name (hell) + · Zusatzname (grau),
+    // z. B. "NXT DRUM · RHYTHM COMPOSER" und "NXT ANALOG · MODULAR SYNTHESIZER".
+    // Seit 18.12.2026 heißen alle Instrumente einheitlich NXT + Name: NXT ACOUSTIC, NXT ANALOG, NXT DRUM, NXT SYNTH.
     // Der Zusatzname ist der erste Teil der Unterzeile des Instruments. Gilt auch für künftige Instrumente.
     // Seit 18.12.2026 auch in MINIMAL: das aktive Instrument zeigt immer genau eine Namenszeile über dem Raster.
     (() => {
@@ -2031,8 +2032,8 @@
         const h = doc.querySelector("main h1");
         let t = (h?.textContent || src.replace(/.*\//, "").replace(/\.html.*/i, "")).replace(/\s+/g, " ").trim();
         t = t.replace(/\s*V\d+(\.\d+)*\s*$/i, ""); // Versionsnummer weglassen
-        t = t.replace(/^NXT(SND)?\s+/i, ""); // "NXT ACOUSTIC" und "NXTSND ANALOG" gleich behandeln
-        t = "NXTSND " + t;
+        t = t.replace(/^NXT(SND)?\s+/i, ""); // "NXTSND ANALOG" (alt) und "NXT ANALOG" gleich behandeln
+        t = "NXT " + t;
         return t.toUpperCase();
       }
       function add(c) {
@@ -2051,7 +2052,7 @@
           b.textContent = rest.join(" ");
           n.append(b);
           const extra = [...main.querySelectorAll(":scope > p, :scope > header *")]
-            .filter((e) => e.textContent.includes("·") && !/NXTSND/i.test(e.textContent) && e.textContent.length < 120)
+            .filter((e) => e.textContent.includes("·") && !/NXT/i.test(e.textContent) && e.textContent.length < 120)
             .map((e) => e.textContent.split("·")[0].trim())[0];
           if (extra) {
             const i = doc.createElement("i");
