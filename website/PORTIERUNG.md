@@ -39,9 +39,17 @@ Browser-Daten gehören immer zu einer Adresse. Merklisten und eigene Einträge v
 5. **Workplan-Knöpfe** („+ Workplan“, „Plan“) sind entfernt, weil Workplan nicht importiert wird.
 6. **Rechte-Debatte mit Umfrage und Diskussion** unter den Stories ist entfernt (Mireks Entscheidung).
 7. Schriften: Statt Google Fonts werden Systemschriften genutzt (keine Verbindung zu Google, weniger Ladezeit).
-8. Die Kopfzeile verlinkt nur die vorhandenen Module (Start, Stories, NXTDB, Studio, Workshops, Visuals). Im Original ist die Startseite gleich die Stories-Seite; hier gibt es eine eigene kleine Startseite. `nextdb.html` hat noch seine eigene Gestaltung und Kopfzeile.
+8. Die Kopfzeile verlinkt nur die vorhandenen Module (Start, Stories, NXTDB, Studio, Workshops, Visuals). Im Original ist die Startseite gleich die Stories-Seite; hier gibt es eine eigene kleine Startseite. `nextdb.html` hat noch seine eigene Gestaltung, nutzt aber seit 18.12.2026 dieselbe Kopfzeile (siehe unten).
 
 ## Geprüft (18.12.2026, automatisch im Browser, 1400 px und 390 px)
 
 Seiten laden ohne Programmfehler, keine seitliche Verschiebung auf dem Handy, Filter und Suche, EN/DE, Story-Leser öffnen und schließen, Direktlinks, Merkliste und eigene Einträge bleiben nach Neuladen erhalten, Vor/Zurück im Visuals-Player, Making-Of-Umschaltung.
 Nicht geprüft: YouTube-Wiedergabe (im Testsystem gesperrt) und Vorlesen mit Ton. Das bitte im echten Browser testen.
+
+## Schritt 1 aus Issue #25: Wege und Menü (18.12.2026, [Claude – KI-Partner])
+
+- Die Kopfzeile steht jetzt in `css/topbar.css` und gilt auf allen Website-Seiten, **auch in NXTDB**. NXTDB behält seine Farben (blau/gelb), nur Menü, EN/DE und Hell/Dunkel sind gleich.
+- Sprache und Hell/Dunkel gelten jetzt auch in NXTDB und werden wie auf den anderen Seiten gespeichert. Die früheren eigenen EN- und ◐-Tasten von NXTDB sind durch die gleichen Tasten in der Kopfzeile ersetzt.
+- Handy: Das Menü steht in zwei Zeilen zu je drei Punkten. Vorher war VISUALS abgeschnitten.
+- Studio: Das Wort NXTSND oben links führt zur Website-Startseite. Aussehen unverändert (Bildschirmfoto vorher/nachher pixelgleich), Klang und Synchronität nicht angefasst.
+- Noch offen: Drum, Analog, Acoustic und Themes haben allein geöffnet noch keinen Weg zurück. Die Hauptadresse führt weiter direkt ins Studio (Mireks Entscheidung steht aus).

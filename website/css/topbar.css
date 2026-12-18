@@ -1,0 +1,32 @@
+/* NXTSND Website · gemeinsame Kopfzeile (Logo, Menü, EN/DE, Hell/Dunkel).
+   Gilt für alle Website-Seiten, auch für NXTDB. Gebaut wird sie von js/module.js.
+   Die Farben kommen aus den Variablen der jeweiligen Seite (--bg, --line, --strong, --text, --text2, --subtle, --accent, --accent-contrast).
+   [Claude – KI-Partner, 18.12.2026, Issue #25] */
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.topbar .logo { font-weight: 800; letter-spacing: .08em; border: 2px solid var(--strong); padding: 2px 6px; text-decoration: none; margin-right: 6px; color: var(--text); }
+.topnav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.topnav a { text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; color: var(--text2); }
+.topnav a:hover { border-color: var(--line); }
+.topnav a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+.topbar .tools { display: flex; gap: 4px; }
+.topbar .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 28px; padding: 3px 9px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--subtle); color: var(--text);
+  font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.topbar .btn:hover { border-color: var(--strong); }
+.topbar .btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+
+/* Handy: Menü in zwei Zeilen zu je drei Punkten, damit alles sichtbar ist (vorher war VISUALS abgeschnitten). */
+@media (max-width: 640px) {
+  .topbar { padding: 8px 10px; }
+  .topbar .tools { margin-left: auto; }
+  .topnav { order: 3; flex-basis: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .topnav a { padding: 6px 4px; font-size: 12px; text-align: center; white-space: nowrap; border-color: var(--line); }
+}
