@@ -1,5 +1,5 @@
 // NXTSND Website · gemeinsame Hilfen für Stories, Workshops und Visuals.
-// Enthält: Kopfzeile mit Navigation, Sprache EN/DE, Hell/Dunkel und kleine Hilfsfunktionen.
+// Enthält: Kopfzeile mit Navigation, Fußzeile, Sprache EN/DE, Hell/Dunkel und kleine Hilfsfunktionen.
 // Jede Seite ruft NXT.start('stories') usw. auf und baut danach ihren eigenen Inhalt.
 
 (function () {
@@ -109,12 +109,32 @@
     return bar;
   }
 
+  // Fußzeile: auf jeder Website-Seite gleich (Claude – KI-Partner, 18.12.2026, Issue #25).
+  // Kontakt kommt dazu, sobald Mirek entschieden hat, wie er erreichbar sein möchte.
+  var REPO_URL = 'https://github.com/Mirek-Balonis/16-12-2026-NXTSND';
+  var footer;
+  function buildFooter() {
+    var foot = el('footer', 'sitefoot');
+    var brand = el('div', 'foot-brand', null, foot);
+    link('logo mono', 'NXTSND', 'index.html', brand);
+    el('span', '', tr('Network for music technology.', 'Netzwerk für Musiktechnologie.'), brand);
+    var nav = el('nav', 'foot-nav', null, foot);
+    nav.setAttribute('aria-label', tr('Footer', 'Fußzeile'));
+    PAGES.forEach(function (p) { link('', p.label, p.href, nav); });
+    var meta = el('div', 'foot-meta', null, foot);
+    link('', tr('Source code on GitHub', 'Quellcode auf GitHub'), REPO_URL, meta);
+    el('span', '', '© 2026 NXTSND', meta);
+    if (footer) footer.replaceWith(foot); else document.body.appendChild(foot);
+    footer = foot;
+  }
+
   var topbar;
   function setLang(next) {
     lang = next;
     writeText(LANG_KEY, lang);
     document.documentElement.lang = lang;
     if (topbar) topbar._mark();
+    buildFooter();
     renderPage();
   }
 
@@ -137,6 +157,7 @@
       topbar = buildTopbar(current);
       renderPage = render;
       render();
+      buildFooter();
     }
   };
 })();
