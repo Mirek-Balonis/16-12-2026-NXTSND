@@ -31,18 +31,28 @@ var tr = NXT.tr, el = NXT.el, link = NXT.link;
 
 var MODULES = [
   { href: 'stories.html', name: 'STORIES',
+    subEn: 'Stories behind electronic music.',
+    subDe: 'Geschichten hinter der elektronischen Musik.',
     en: 'Next sound or end of music? Stories about music technology, read aloud, with links into Studio and Visuals.',
     de: 'Nächster Sound oder Ende der Musik? Geschichten über Musiktechnologie, zum Vorlesen, mit Links ins Studio und zu Visuals.' },
   { href: 'nextdb.html', name: 'NXTDB',
+    subEn: 'The community database for music software and hardware, to rate and save.',
+    subDe: 'Die Community-Datenbank für Musiksoftware und Hardware, mit Bewerten und Merken.',
     en: 'The open tool database: synthesizers, DAWs, effects, sound libraries and open hardware.',
     de: 'Die offene Werkzeug-Datenbank: Synthesizer, DAWs, Effekte, Sound-Bibliotheken und offene Hardware.' },
   { href: '../Studio.html', name: 'STUDIO',
+    subEn: 'Make music right in the browser, all instruments in time.',
+    subDe: 'Musik direkt im Browser machen, alle Instrumente im Takt.',
     en: 'Make music in the browser: Drum and Analog play in sync on one master clock.',
     de: 'Musik im Browser machen: Drum und Analog laufen synchron auf einer Master-Clock.' },
   { href: 'workshops.html', name: 'WORKSHOPS',
+    subEn: 'Learn from others, with tutorials and live dates.',
+    subDe: 'Lernen von anderen, mit Tutorials und Live-Terminen.',
     en: 'Tutorials and live events for Bitwig, Ableton, Maschine, modular hardware and open DSP.',
     de: 'Tutorials und Live-Termine zu Bitwig, Ableton, Maschine, Modular-Hardware und Open-DSP.' },
   { href: 'visuals.html', name: 'VISUALS',
+    subEn: 'Classics of electronic music videos.',
+    subDe: 'Klassiker elektronischer Musikvideos.',
     en: 'Best of classic electronic cinema: music videos, making-ofs and interviews.',
     de: 'Klassiker elektronischer Musikvideos: Videos, Making-Ofs und Interviews.' }
 ];
@@ -64,6 +74,8 @@ function render() {
   MODULES.forEach(function (m) {
     var a = link('card module', null, m.href, grid);
     el('h2', '', m.name, a);
+    // Zusatzsatz je Bereich unter dem gemeinsamen Leitsatz (Mireks Wahl vom 19.12.2026).
+    el('div', 'eyebrow', tr(m.subEn, m.subDe), a);
     el('p', '', tr(m.en, m.de), a);
     el('span', 'go', tr('Open', 'Öffnen') + ' →', a);
   });
