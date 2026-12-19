@@ -54,3 +54,14 @@ Nicht geprüft: YouTube-Wiedergabe (im Testsystem gesperrt) und Vorlesen mit Ton
 - Studio: Das Wort NXTSND oben links führt zur Website-Startseite. Aussehen unverändert (Bildschirmfoto vorher/nachher pixelgleich), Klang und Synchronität nicht angefasst.
 - Hauptadresse (Root-`index.html`) führt seit 18.12.2026 zur Website-Startseite (Mireks Entscheidung).
 - Drum, Analog, Acoustic und Themes: Allein geöffnet ist das Wort NXTSND (bei Acoustic NXT) im Titel ein Link zur Website. Im Studio eingebettet passiert nichts. In der MINIMAL-Ansicht von Drum und Analog ist der Titel ausgeblendet; der Link ist dort erst nach EXPAND sichtbar.
+
+## Startfoto pro Bereich (19.12.2026, [Claude – KI-Partner])
+
+Mireks Wunsch: Die Website soll nicht sofort mit allen Funktionen „erschlagen“, sondern wie das Schwarz-Weiß-Foto bei Stories mit einem Bild und einem Satz Appetit machen.
+
+- Oben auf Start, Stories, NXTDB, Workshops und Visuals steht jetzt ein großes Schwarz-Weiß-Foto mit einem Satz und dem Knopf „Entdecken ↓“. Darunter kommt die Seite unverändert.
+- Gebaut in `js/module.js` (Liste `INTROS`: Bild, Satz DE/EN, Bildausschnitt), Gestaltung in `css/topbar.css`. Satz oder Bild ändern: nur dort.
+- Bilder in `assets/start/`: KI-Bilder aus `archiv/src.zip` (wie die Story-Bilder), schwarz-weiß gemacht und verkleinert. Keine fremden Fotos.
+- Startseite: Das Versprechen „Elektronische Musik verstehen und selbst machen“ und die Knöpfe „Jetzt im Studio spielen“ / „Story lesen“ (Issue #27) stehen jetzt auf dem Foto statt im Kasten darüber.
+- Studio ist nicht angefasst.
+- Geprüft im Browser bei 1400 px und 390 px: alle fünf Seiten laden ohne Programmfehler, keine seitliche Verschiebung, „Entdecken“ scrollt zum Inhalt, EN/DE wechselt auch den Satz.

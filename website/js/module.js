@@ -128,12 +128,57 @@
     footer = foot;
   }
 
+
+  // Startfoto: ein ruhiges Bild mit einem Satz oben auf jeder Seite, damit man nicht sofort
+  // von allen Funktionen erschlagen wird (Mireks Wunsch, 19.12.2026). Darunter kommt die Seite wie bisher.
+  // Bilder: KI-Bilder aus archiv/src.zip, schwarz-weiß gemacht, in assets/start/.
+  // Satz oder Bild ändern: nur hier in INTROS. [Claude – KI-Partner]
+  var INTROS = {
+    start: { img: 'assets/start/start.jpg', pos: '50% 22%',
+      en: 'Understand electronic music and make it yourself', de: 'Elektronische Musik verstehen und selbst machen',
+      sub_en: 'One beat. One note. That is all it takes to begin.', sub_de: 'Ein Beat. Ein Ton. Mehr braucht es nicht, um anzufangen.',
+      actions: [
+        { en: 'Play in the studio now', de: 'Jetzt im Studio spielen', href: '../Studio.html', primary: true },
+        { en: 'Read a story', de: 'Story lesen', href: 'stories.html' }
+      ] },
+    stories: { img: 'assets/start/stories.jpg', pos: '50% 55%',
+      en: 'Every machine has a story. And every story has a sound.', de: 'Jede Maschine hat eine Geschichte. Und jede Geschichte einen Klang.' },
+    nextdb: { img: 'assets/start/nxtdb.jpg', pos: '50% 45%',
+      en: 'Hundreds of tools. You only need one to begin.', de: 'Unzählige Werkzeuge. Für den Anfang reicht eins.' },
+    workshops: { img: 'assets/start/workshops.jpg', pos: '50% 40%',
+      en: 'You learn with your hands. One evening, one new sound.', de: 'Man lernt mit den Händen. Ein Abend, ein neuer Klang.' },
+    visuals: { img: 'assets/start/visuals.jpg', pos: '50% 50%',
+      en: 'When music becomes a picture.', de: 'Wenn Musik ein Bild bekommt.' }
+  };
+  var intro;
+  function buildIntro(current) {
+    var c = INTROS[current];
+    if (!c) return;
+    var box = el('section', 'startfoto');
+    var img = el('img', '', null, box);
+    img.src = c.img; img.alt = ''; img.style.objectPosition = c.pos || '50% 50%';
+    var text = el('div', 'startfoto-text', null, box);
+    // Nur auf der Startseite ist der Satz die Hauptüberschrift; sonst behält die Seite ihre eigene.
+    el(current === 'start' ? 'h1' : 'p', 'startfoto-title', tr(c.en, c.de), text);
+    if (c.sub_en) el('p', 'startfoto-sub', tr(c.sub_en, c.sub_de), text);
+    var row = el('div', 'startfoto-row', null, text);
+    (c.actions || []).forEach(function (a) { link('startfoto-btn' + (a.primary ? ' primary' : ''), tr(a.en, a.de), a.href, row); });
+    button('startfoto-btn', tr('Discover', 'Entdecken') + ' ↓', function () {
+      var main = document.querySelector('main');
+      if (main) main.scrollIntoView({ behavior: 'smooth' });
+    }, row);
+    if (intro) intro.replaceWith(box); else topbar.after(box);
+    intro = box;
+    intro._page = current;
+  }
+
   var topbar;
   function setLang(next) {
     lang = next;
     writeText(LANG_KEY, lang);
     document.documentElement.lang = lang;
     if (topbar) topbar._mark();
+    if (intro) buildIntro(intro._page);
     buildFooter();
     renderPage();
   }
@@ -155,6 +200,7 @@
       applyTheme();
       document.documentElement.lang = lang;
       topbar = buildTopbar(current);
+      buildIntro(current);
       renderPage = render;
       render();
       buildFooter();
