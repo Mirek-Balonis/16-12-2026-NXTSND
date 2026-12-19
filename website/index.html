@@ -16,6 +16,19 @@
 .module h2 { font-size: 22px; margin: 0; }
 .module p { color: var(--muted); font-size: 14px; margin: 0; flex: 1; }
 .module .go { color: var(--accent); font-weight: 800; font-size: 13px; }
+/* Eine Farbe je Bereich: nur Streifen oben, Zusatzsatz und Rand beim Darüberfahren. Keine Symbole. [Claude – KI-Partner, 19.12.2026] */
+.module { border-top: 3px solid var(--area); }
+.module:hover { border-color: var(--area); }
+.module .eyebrow, .module .go { color: var(--area); }
+.area-stories   { --area: #ff8a3d; }
+.area-nxtdb     { --area: #f5c400; }
+.area-studio    { --area: var(--accent); }
+.area-workshops { --area: #4aa8ff; }
+.area-visuals   { --area: #ff5fa2; }
+body.light .area-stories   { --area: #b4500a; }
+body.light .area-nxtdb     { --area: #8a6d00; }
+body.light .area-workshops { --area: #0b62b8; }
+body.light .area-visuals   { --area: #b8226a; }
 @media (max-width: 900px) { .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .modules { grid-template-columns: minmax(0, 1fr); } .hero { padding: 18px; } }
 </style>
@@ -72,7 +85,7 @@ function render() {
 
   var grid = el('section', 'modules', null, app);
   MODULES.forEach(function (m) {
-    var a = link('card module', null, m.href, grid);
+    var a = link('card module area-' + m.name.toLowerCase(), null, m.href, grid);
     el('h2', '', m.name, a);
     // Zusatzsatz je Bereich unter dem gemeinsamen Leitsatz (Mireks Wahl vom 19.12.2026).
     el('div', 'eyebrow', tr(m.subEn, m.subDe), a);
