@@ -23,10 +23,12 @@
 .area-studio    { --area: var(--accent); }
 .area-workshops { --area: #4aa8ff; }
 .area-visuals   { --area: #ff5fa2; }
+.area-learn     { --area: #a98bff; }
 body.light .area-stories   { --area: #b4500a; }
 body.light .area-nxtdb     { --area: #8a6d00; }
 body.light .area-workshops { --area: #0b62b8; }
 body.light .area-visuals   { --area: #b8226a; }
+body.light .area-learn     { --area: #5b3fc4; }
 @media (max-width: 900px) { .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .modules { grid-template-columns: minmax(0, 1fr); } }
 </style>
@@ -56,6 +58,11 @@ var MODULES = [
     subDe: 'Musik direkt im Browser machen, alle Instrumente im Takt.',
     en: 'Make music in the browser: Drum and Analog play in sync on one master clock.',
     de: 'Musik im Browser machen: Drum und Analog laufen synchron auf einer Master-Clock.' },
+  { href: 'learn.html', name: 'LEARN',
+    subEn: 'Music production step by step, in small lessons.',
+    subDe: 'Musikproduktion Schritt für Schritt, in kleinen Lektionen.',
+    en: 'The course from the old site: 46 lessons in 9 units, from the first kick to your own song.',
+    de: 'Der Lehrgang aus der alten Seite: 46 Lektionen in 9 Einheiten, vom ersten Kick bis zum eigenen Song.' },
   { href: 'workshops.html', name: 'WORKSHOPS',
     subEn: 'Learn from others, with tutorials and live dates.',
     subDe: 'Lernen von anderen, mit Tutorials und Live-Terminen.',

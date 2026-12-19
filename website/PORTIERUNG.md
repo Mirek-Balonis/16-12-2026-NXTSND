@@ -65,3 +65,11 @@ Mireks Wunsch: Die Website soll nicht sofort mit allen Funktionen „erschlagen�
 - Startseite: Das Versprechen „Elektronische Musik verstehen und selbst machen“ und die Knöpfe „Jetzt im Studio spielen“ / „Story lesen“ (Issue #27) stehen jetzt auf dem Foto statt im Kasten darüber.
 - Studio ist nicht angefasst.
 - Geprüft im Browser bei 1400 px und 390 px: alle fünf Seiten laden ohne Programmfehler, keine seitliche Verschiebung, „Entdecken“ scrollt zum Inhalt, EN/DE wechselt auch den Satz.
+
+## LEARN (19.12.2026, Claude – KI-Partner)
+
+- Neue Seite `learn.html` mit Daten in `data/learn.js`: der Lehrgang der alten Seite (Original `archiv/src.zip` → `src/components/GenLessons.tsx`).
+- Übernommen: alle 12 Einheiten, 46 Lektionen, alle Schritte, Erklärungen („Why?“), Hör-Fragen mit Antworten und Links. Texte unverändert auf Englisch.
+- Nicht übernommen: die Prüf- und Steuer-Funktionen der Lektionen (Pfeile, „erledigt“-Prüfung, Studio einrichten). Sie steuern das alte React-Studio und passen nicht zum neuen Studio.
+- Sortiert in Stufen: Grundlagen, Erste Tracks, Klänge, Der ganze Ablauf, Geplant. Lektionen, die im „Workflow“ doppelt vorkommen, stehen nur einmal da, mit Verweis.
+- LEARN steht in der Kopfzeile und als Karte auf der Startseite (Farbe lila).
