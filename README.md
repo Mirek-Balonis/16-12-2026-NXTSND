@@ -220,7 +220,7 @@ Das Studio kennt keine Dateinamen. Es erkennt ein Instrument an seinem Aufbau un
 | Regler | Silberne Drehregler nach dem Drehregler-Standard. | Bleiben unverändert. |
 | Master-Clock | Funktionen `nxtSyncStart(zeit)` und `nxtSyncStop()`; Tempo-Feld `id="bpm"`. | Synchroner Start/Stopp und Master-Tempo aus dem Studio. |
 | Tonleiter | Auswahllisten `id="root"` (Werte 0–11, C = 0) und `id="scale"` (Major, Minor, Dorian, Phrygian, Pentatonic, HarmonicMinor, Chromatic). | Bekommt die gemeinsame Tonleiter aus KEYS; die eigenen Listen sind im Studio gesperrt. |
-| Keyboard | Funktionen `nxtKeyDown(note)` und `nxtKeyUp(note)` (MIDI-Notennummer, C4 = 60). | Das Studio-Keyboard spielt das Instrument mit, solange es aktiviert ist. |
+| Keyboard | Funktionen `nxtKeyDown(note, velocity, plain)` und `nxtKeyUp(note)` (MIDI-Notennummer, C4 = 60; velocity 1–127; plain = true heißt: das Studio arpeggiert selbst, einfach den Ton spielen). velocity und plain sind optional. | Das Studio-Keyboard spielt das Instrument mit, solange es aktiviert ist, mit ARP und Anschlagdynamik. |
 
 Ein Instrument, das diese Vorlage einhält, braucht im Studio keine eigene Anpassung. Wenn ein neues Instrument etwas braucht, das hier nicht passt, wird zuerst die Vorlage erweitert (und hier dokumentiert), nicht ein Sonderfall für ein einzelnes Instrument gebaut.
 
@@ -231,7 +231,17 @@ Unten im Studio steht die Leiste **KEYS** mit ROOT, SCALE, OCT und einem Keyboar
 - **ROOT / SCALE** gelten für alle Instrumente mit Tonleiter (zurzeit ANALOG und ACOUSTIC), wie bisher in ACOUSTIC. So spielen alle in derselben Harmonie. Die eigenen ROOT-/SCALE-Listen der Instrumente sind im Studio gesperrt. Stellt ein Instrument seine Tonleiter selbst um (P1–P3, UNDO, Favorit, AUTO PROFIL), setzt das Studio sie sofort zurück. Allein geöffnet bleibt jedes Instrument unverändert.
 - **Keyboard** spielt alle aktivierten Instrumente gleichzeitig: geladen, nicht stumm (M) und nicht durch Solo (S) eines anderen stumm. Rechts steht, welche gerade mitspielen. DRUM hat keine Tonhöhe und spielt nicht mit.
 - Graue Tasten liegen außerhalb der Tonleiter und spielen den nächsten Ton der Tonleiter. Der Punkt markiert den Grundton. Am Computer spielen A W S E D F T G Z H U J K die Töne C bis C.
-- ACOUSTIC spielt die Studio-Tasten wie sein eigenes Keyboard (mit ARP und HOLD). ANALOG spielt wie sein LIVE KEYBOARD einen kurzen Ton.
+- ANALOG spielt wie sein LIVE KEYBOARD einen kurzen Ton.
+
+#### ARP und Anschlagdynamik im Studio-Keyboard (Claude, 19.12.2026)
+
+Auf Mireks Wunsch hat das Studio-Keyboard jetzt standardmäßig den Arpeggiator aus ACOUSTIC (nach dem Vorbild von Maschine) und eine Anschlagdynamik. Zweite Zeile der Leiste KEYS:
+
+- **ARP ON/OFF** (Standard ON): 1 Taste = NOTE REPEAT, 2 oder mehr Tasten = ARPEGGIO aus den gedrückten Tönen. ARP OFF = Töne klingen, solange die Taste gehalten wird.
+- **TYPE** UP, DOWN, UP & DOWN, ORDER PLAYED, CHORD, RANDOM · **RATE** 1/4 bis 1/32 (auch Triolen), bezogen auf Master BPM · **OCTAVES** 1–3 · **HOLD** lässt das Arpeggio nach dem Loslassen weiterlaufen.
+- Läuft die Master Clock, steigt das Arpeggio auf dem nächsten Schritt im Takt ein.
+- **DYN** OFF, SANFT, NATÜRLICH (Standard), STARK: Tiefer auf der Taste gedrückt klingt lauter, oben leiser (wie beim echten Klavier; mit Stift zählt der Druck). Dazu schwankt jeder Ton leicht und die Zählzeiten im Arpeggio sind betont, damit es lebendig klingt. OFF = immer gleich laut. Computertastatur spielt kräftig (96) mit derselben Schwankung.
+- Das Studio schickt jedem Instrument einzelne Töne mit Lautstärke (`nxtKeyDown(note, velocity, true)`). ACOUSTIC benutzt dafür im Studio nicht seinen eigenen ARP, damit nichts doppelt arpeggiert; allein geöffnet bleibt sein Keyboard unverändert. ANALOG, SYNTH, RIFFER, ACOUSTIC und RIPPER setzen die Lautstärke um.
 
 #### Gleiche Kanten
 

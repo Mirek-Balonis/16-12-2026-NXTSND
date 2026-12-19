@@ -881,11 +881,11 @@
       $("kOct").textContent = noteName(base) + "–" + noteName(base + 24);
       keys.forEach((b, i) => b.classList.toggle("out", !inScale(base + i)));
     }
-    function down(i, note) {
+    function down(i, note, vel = 0.85) {
       if (held.has(i)) return;
       init();
       const n = note ?? snap(12 * (+$("oct").value + 1 + kOct) + i);
-      held.set(i, voice(n, ac.currentTime, 0.85));
+      held.set(i, voice(n, ac.currentTime, vel));
       keys.get(i)?.classList.add("held");
     }
     function up(i) {
@@ -901,7 +901,8 @@
     ["root", "scale", "oct"].forEach((k) => $(k).addEventListener("change", kLabel));
     addEventListener("blur", () => [...held.keys()].forEach(up));
     // Studio-Keyboard (Vorlage, README Abschnitt 6)
-    window.nxtKeyDown = (n) => down("s" + n, n);
+    // velocity 1–127 vom Studio-Keyboard (Anschlagdynamik, 19.12.2026)
+    window.nxtKeyDown = (n, v) => down("s" + n, n, v ? Math.min(1, v / 127) : undefined);
     window.nxtKeyUp = (n) => up("s" + n);
 
     // Start: ein gewürfeltes Pattern wie auf der Website

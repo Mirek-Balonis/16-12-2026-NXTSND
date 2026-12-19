@@ -1336,6 +1336,7 @@
       if (token !== transportToken) return;
       syncTempo();
       const start = ctx.currentTime + 0.15;
+      window.nxtMasterStartTime = start; // für den Studio-Arpeggiator (Einstieg im Takt)
       try {
         active.forEach((c) => c.frame.contentWindow.nxtSyncStart(start));
         transportRunning = true;
@@ -2080,6 +2081,13 @@
     //   Ein Instrument macht mit, wenn es nxtKeyDown(note) und nxtKeyUp(note) anbietet (Drum nicht).
     //   Tasten außerhalb der Tonleiter sind grau und spielen den nächsten Ton der Tonleiter.
     //   Am Computer spielen A W S E D F T G Z H U J K die Töne C bis C.
+    // ARP und DYN (Claude, 19.12.2026): Arpeggiator wie in ACOUSTIC (nach dem Vorbild von Maschine)
+    //   und Anschlagdynamik direkt im Studio-Keyboard, damit sie für ALLE Instrumente gleich funktionieren.
+    //   1 Taste = NOTE REPEAT, ab 2 Tasten = ARPEGGIO. Tempo = Master BPM; läuft die Master Clock,
+    //   steigt der Arpeggiator im Takt ein. Die Instrumente bekommen nur einzelne Töne:
+    //   nxtKeyDown(note, velocity, true) – velocity 1–127, true = "Studio arpeggiert selbst, einfach spielen".
+    //   Dynamik: tiefer auf der Taste gedrückt = lauter (wie beim echten Klavier), dazu leichte Schwankung
+    //   und Betonung auf den Zählzeiten. DYN OFF = immer gleich laut.
     (() => {
       const NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
       const SCALES = {
@@ -2117,6 +2125,8 @@
         #studioKeyboard button.held, #studioKeyboard button.black.held { background: #ffa52d !important; color: #111 !important; }
         #studioKeyboard button.root::after { content: ""; position: absolute; top: 5px; left: calc(50% - 3px);
           width: 6px; height: 6px; border-radius: 50%; background: #c8752e; }
+        #studioKeys .kbar .arpmode { font: 400 10px/30px Arial, sans-serif; letter-spacing: 1px; color: #999; }
+        #studioKeys .kbar button.on { background: #ffa52d !important; color: #111 !important; }
         @media (pointer: coarse) { #studioKeyboard { height: 84px; } }`;
       const st = document.createElement("style");
       st.textContent = css;
@@ -2131,7 +2141,19 @@
         '<label title="Tonleiter für alle Instrumente">SCALE <select id="studioScale"></select></label>' +
         '<label title="Oktave des Keyboards">OCT <button id="studioOctDown" aria-label="Keyboard eine Oktave tiefer">‹</button>' +
         '<output id="studioOct"></output><button id="studioOctUp" aria-label="Keyboard eine Oktave höher">›</button></label>' +
-        '<span class="targets" id="studioTargets"></span></div><div id="studioKeyboard"></div>';
+        '<span class="targets" id="studioTargets"></span></div>' +
+        '<div class="kbar"><button id="studioArp" class="on" title="Arpeggiator an/aus">ARP ON</button>' +
+        '<label title="Reihenfolge der Töne">TYPE <select id="studioArpType"><option value="up">UP</option>' +
+        '<option value="down">DOWN</option><option value="updown">UP &amp; DOWN</option><option value="order">ORDER PLAYED</option>' +
+        '<option value="chord">CHORD</option><option value="random">RANDOM</option></select></label>' +
+        '<label title="Notenwert, bezogen auf Master BPM">RATE <select id="studioArpRate"><option value="4">1/4</option>' +
+        '<option value="2" selected>1/8</option><option value="1.3333333333333333">1/8 T</option><option value="1">1/16</option>' +
+        '<option value="0.6666666666666666">1/16 T</option><option value="0.5">1/32</option></select></label>' +
+        '<label title="Über wie viele Oktaven das Arpeggio läuft">OCTAVES <select id="studioArpOct"><option>1</option><option>2</option><option>3</option></select></label>' +
+        '<button id="studioHold" title="Arpeggio läuft nach dem Loslassen weiter">HOLD</button>' +
+        '<label title="Anschlagdynamik: tiefer auf der Taste = lauter, dazu lebendige Schwankung">DYN <select id="studioDyn">' +
+        '<option value="0">OFF</option><option value="1">SANFT</option><option value="2" selected>NATÜRLICH</option><option value="3">STARK</option></select></label>' +
+        '<span class="arpmode" id="studioArpMode" role="status"></span></div><div id="studioKeyboard"></div>';
       $("frames").after(box);
       const rootSel = $("studioRoot"),
         scaleSel = $("studioScale");
@@ -2242,31 +2264,166 @@
           b.classList.toggle("root", n % 12 === +rootSel.value);
         }
       }
-      function press(k) {
+      // Anschlagdynamik: Grundwert aus dem Druckpunkt (oben leise, unten laut), Stiftdruck falls vorhanden.
+      const dynLevel = () => +$("studioDyn").value;
+      function touchVelocity(e, b) {
+        if (!dynLevel()) return 100;
+        if (e.pointerType === "pen" && e.pressure > 0 && e.pressure !== 0.5) return 40 + e.pressure * 87;
+        const r = b.getBoundingClientRect(),
+          y = Math.max(0, Math.min(1, (e.clientY - r.top) / (r.height || 1)));
+        return 55 + y * 65;
+      }
+      // Endgültige Lautstärke eines Tons: Grundwert + Betonung im Arpeggio + leichte Schwankung (Humanize).
+      function velocity(base, step) {
+        const d = dynLevel();
+        if (!d) return 100;
+        const span = [0, 0.5, 1, 1.7][d],
+          accent = step == null ? 0 : step % 4 === 0 ? 14 : step % 2 === 0 ? 4 : -9,
+          jitter = (Math.random() * 2 - 1) * 9;
+        return Math.max(18, Math.min(127, Math.round(base + (accent + jitter) * span)));
+      }
+      // Einen Ton an alle Ziel-Instrumente schicken; zurück kommt die Funktion zum Loslassen.
+      function noteOn(list, note, vel) {
+        list.forEach((c) => {
+          try {
+            c.frame.contentWindow.nxtKeyDown(note, vel, true);
+          } catch (e) {}
+        });
+        return () =>
+          list.forEach((c) => {
+            try {
+              c.frame.contentWindow.nxtKeyUp?.(note);
+            } catch (e) {}
+          });
+      }
+
+      // ARP: Tonfolge aus den gehaltenen Tasten (wie ACOUSTIC). Jeder Eintrag = gleichzeitig klingende Töne.
+      const arpOn = () => $("studioArp").classList.contains("on"),
+        holdOn = () => $("studioHold").classList.contains("on");
+      let chord = [],
+        arpStep = 0,
+        arpNext = 0,
+        arpTimer = 0,
+        arpRunning = false;
+      const arpOff = new Set();
+      function arpSequence() {
+        const type = $("studioArpType").value,
+          octaves = +$("studioArpOct").value,
+          played = [...new Set(chord.map((c) => c.note))],
+          up = [...played].sort((x, y) => x - y),
+          spread = (list, dir) => Array.from({ length: octaves }, (_, o) => list.map((n) => n + 12 * o * dir)).flat();
+        if (type === "chord") return Array.from({ length: octaves }, (_, o) => up.map((n) => n + 12 * o));
+        let line = type === "order" ? spread(played, 1) : type === "down" ? spread([...up].reverse(), -1) : spread(up, 1);
+        if (type === "updown") line = [...line, ...line.slice(1, -1).reverse()];
+        return line.map((n) => [n]);
+      }
+      const stepLength = () => (60 / window.nxtMasterTempo() / 4) * +$("studioArpRate").value;
+      function showArpMode() {
+        const count = new Set(chord.map((c) => c.note)).size;
+        $("studioArpMode").textContent = !arpOn()
+          ? "ARP OFF · Töne klingen, solange die Taste gehalten wird"
+          : count > 1
+            ? "ARPEGGIO · " + count + " Töne"
+            : count
+              ? "NOTE REPEAT · 1 Ton"
+              : "1 Taste = NOTE REPEAT · 2+ Tasten = ARPEGGIO";
+      }
+      function startArp() {
+        const len = stepLength();
+        arpStep = 0;
+        arpNext = ctx.currentTime + 0.005;
+        // Läuft die Master Clock, steigt der Arpeggiator auf dem nächsten Schritt im Takt ein.
+        if (transportRunning && window.nxtMasterStartTime != null) {
+          const since = ctx.currentTime - window.nxtMasterStartTime;
+          if (since > 0) arpNext = window.nxtMasterStartTime + Math.ceil(since / len - 0.02) * len;
+        }
+        arpRunning = true;
+        arpTick();
+      }
+      function arpTick() {
+        clearTimeout(arpTimer);
+        if (!chord.length || !arpOn()) {
+          arpRunning = false;
+          return;
+        }
+        if (arpNext < ctx.currentTime - 0.2) arpNext = ctx.currentTime + 0.005;
+        // Fällig? Dann jetzt spielen. Die Instrumente laufen in eigenen Fenstern, daher kein Vorausplanen.
+        while (arpNext <= ctx.currentTime + 0.004) {
+          const len = stepLength(),
+            seq = arpSequence(),
+            tones = $("studioArpType").value === "random" ? seq[Math.floor(Math.random() * seq.length)] : seq[arpStep % seq.length],
+            list = targets(),
+            base = chord.reduce((a, c) => a + c.vel, 0) / chord.length;
+          tones.forEach((n) => {
+            const v = velocity(base, arpStep),
+              off = noteOn(list, n, v),
+              stop = () => {
+                if (arpOff.delete(stop)) off();
+              };
+            arpOff.add(stop);
+            setTimeout(stop, Math.max(30, len * 0.75 * 1000));
+          });
+          arpStep++;
+          arpNext += len;
+        }
+        arpTimer = setTimeout(arpTick, Math.max(2, Math.min(20, (arpNext - ctx.currentTime) * 1000 - 2)));
+      }
+      function stopArpNotes() {
+        [...arpOff].forEach((stop) => stop());
+      }
+
+      function press(k, vel = 100) {
         if (held.has(k)) return;
         init();
         ctx.resume();
         const note = snap(k) + 12 * oct,
-          list = targets();
-        held.set(k, { note, list });
+          first = !held.size,
+          h = { note, vel };
+        held.set(k, h);
         keys.get(k)?.classList.add("held");
-        list.forEach((c) => {
-          try {
-            c.frame.contentWindow.nxtKeyDown(note);
-          } catch (e) {}
-        });
+        if (arpOn()) {
+          // Neuer Griff ersetzt einen mit HOLD gehaltenen Akkord.
+          if (first) chord = [];
+          chord.push({ k, note, vel });
+          if (!arpRunning) startArp();
+        } else h.off = noteOn(targets(), note, velocity(vel));
+        showArpMode();
       }
       function release(k) {
         const h = held.get(k);
         if (!h) return;
         held.delete(k);
         keys.get(k)?.classList.remove("held");
-        h.list.forEach((c) => {
-          try {
-            c.frame.contentWindow.nxtKeyUp?.(h.note);
-          } catch (e) {}
-        });
+        h.off?.();
+        if (!holdOn()) chord = chord.filter((c) => c.k !== k);
+        if (!chord.length) stopArpNotes();
+        showArpMode();
       }
+      $("studioArp").onclick = () => {
+        const on = $("studioArp").classList.toggle("on");
+        $("studioArp").textContent = "ARP " + (on ? "ON" : "OFF");
+        if (on) {
+          held.forEach((h) => {
+            h.off?.();
+            h.off = null;
+          });
+          chord = [...held].map(([k, h]) => ({ k, note: h.note, vel: h.vel }));
+          if (chord.length && !arpRunning) startArp();
+        } else {
+          chord = [];
+          stopArpNotes();
+          held.forEach((h) => (h.off = noteOn(targets(), h.note, velocity(h.vel))));
+        }
+        showArpMode();
+      };
+      $("studioHold").onclick = () => {
+        if (!$("studioHold").classList.toggle("on")) {
+          chord = chord.filter((c) => held.has(c.k));
+          if (!chord.length) stopArpNotes();
+        }
+        showArpMode();
+      };
+      showArpMode();
       const kb = $("studioKeyboard");
       let white = 0;
       const WHITES = 15; // C3 bis C5
@@ -2283,7 +2440,7 @@
         b.onpointerdown = (e) => {
           e.preventDefault();
           b.setPointerCapture(e.pointerId);
-          press(n);
+          press(n, touchVelocity(e, b));
         };
         b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => release(n);
         keys.set(n, b);
@@ -2294,7 +2451,7 @@
       addEventListener("keydown", (e) => {
         const i = PC_KEYS.indexOf(e.code);
         if (i < 0 || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,select,textarea")) return;
-        press(60 + i);
+        press(60 + i, 96);
       });
       addEventListener("keyup", (e) => {
         const i = PC_KEYS.indexOf(e.code);

@@ -1438,9 +1438,10 @@
     window.nxtSyncStop = localStop;
     // Studio-Keyboard (Claude, 18.12.2026): Das Studio spielt hier Töne über nxtKeyDown(note).
     // Wie das eigene LIVE KEYBOARD ein kurzer Ton; die Klangerzeugung bleibt unverändert.
-    window.nxtKeyDown = (n) => {
+    // Seit 19.12.2026 mit Anschlagdynamik: velocity 1–127 vom Studio (ohne Angabe wie bisher 0.8).
+    window.nxtKeyDown = (n, v) => {
       init();
-      voice(n, ac.currentTime, 0.35, 0.8);
+      voice(n, ac.currentTime, 0.35, v ? Math.min(1, v / 127) : 0.8);
     };
     window.nxtKeyUp = () => {};
     $("play").onclick = () => {

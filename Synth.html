@@ -628,16 +628,16 @@
       const n = 12 * (+$("oct").value + 2 + kOct) + i;
       return lockOn ? snap(n) : n;
     }
-    function down(i, note) {
+    function down(i, note, vel = 0.85) {
       if (held.has(i)) return;
       init();
       const n = note ?? keyNote(i),
-        h = { n, v: voice(n, ac.currentTime, 0.85) },
+        h = { n, v: voice(n, ac.currentTime, vel) },
         rep = +$("rep").value;
       if (rep) {
         h.timer = setInterval(() => {
           h.v.release();
-          h.v = voice(n, ac.currentTime, 0.75);
+          h.v = voice(n, ac.currentTime, vel * 0.88);
         }, (60 / bpm() / rep) * 1000);
       }
       held.set(i, h);
@@ -662,7 +662,8 @@
     ["root", "scale", "oct"].forEach((k) => $(k).addEventListener("change", kLabel));
     addEventListener("blur", () => [...held.keys()].forEach(up));
     // Studio-Keyboard: das Studio spielt über nxtKeyDown/nxtKeyUp mit (Vorlage, README Abschnitt 6)
-    window.nxtKeyDown = (n) => down("s" + n, n);
+    // velocity 1–127 vom Studio-Keyboard (Anschlagdynamik, 19.12.2026)
+    window.nxtKeyDown = (n, v) => down("s" + n, n, v ? Math.min(1, v / 127) : undefined);
     window.nxtKeyUp = (n) => up("s" + n);
 
     // Start: Acid Bass mit Octave-Bass-Riff

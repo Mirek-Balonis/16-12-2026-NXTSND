@@ -1343,12 +1343,13 @@
       if (k >= 0) { init(); playSlice(k, ac.currentTime, 1); }
     });
     // Studio-Keyboard: C, D, E … (weiße Tasten ab C) spielen P1–P8, jede Oktave höher etwas schneller
-    window.nxtKeyDown = (n) => {
+    // velocity 1–127 vom Studio-Keyboard (Anschlagdynamik, 19.12.2026)
+    window.nxtKeyDown = (n, v) => {
       const white = [0, 2, 4, 5, 7, 9, 11],
         pc = ((n % 12) + 12) % 12,
         idx = (Math.floor(n / 12) * 7 + (white.includes(pc) ? white.indexOf(pc) : white.findIndex((w) => w > pc))) - 35;
       init();
-      playSlice(((idx % 8) + 8) % 8, ac.currentTime, 1, Math.pow(2, Math.floor(idx / 8) * 0.25));
+      playSlice(((idx % 8) + 8) % 8, ac.currentTime, v ? Math.min(1.15, v / 110) : 1, Math.pow(2, Math.floor(idx / 8) * 0.25));
     };
     window.nxtKeyUp = () => {};
 
