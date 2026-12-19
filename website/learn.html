@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXTSND · LEARN</title>
+<link rel="stylesheet" href="css/module.css">
+<style>
+/* Nur für diese Seite */
+.hero { padding: 24px; }
+.hero h1 { margin: 0 0 6px; }
+.hero p { color: var(--muted); max-width: 760px; }
+.facts { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+.facts b { font-size: 22px; display: block; line-height: 1.1; }
+.facts span { font-size: 12px; color: var(--muted); }
+.notice { border-left: 3px solid var(--learn); padding: 10px 14px; background: var(--subtle); border-radius: 0 10px 10px 0; font-size: 14px; color: var(--text2); }
+.level { margin-bottom: 30px; }
+.level > .eyebrow { color: var(--learn); margin-bottom: 4px; }
+.level > p { color: var(--muted); font-size: 14px; }
+.units { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.unit { padding: 18px; border-top: 3px solid var(--learn); }
+.unit .head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.unit .head .label { white-space: nowrap; }
+.unit .full { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.unit .story { font-size: 13px; color: var(--learn); font-weight: 700; text-decoration: none; }
+.lessons { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.lessons > li { border-bottom: 1px solid var(--line); }
+.lessons details > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 10px 0; align-items: baseline; }
+.lessons details > summary::-webkit-details-marker { display: none; }
+.lessons .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+.lessons .t { font-weight: 700; }
+.lessons .goal { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+.lessons .tag { font-size: 11px; color: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; }
+.lessons details[open] > summary .t { color: var(--learn); }
+.body { padding: 0 0 14px 34px; font-size: 14px; }
+.body .hint { color: var(--text2); margin-bottom: 8px; }
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.steps .more { display: block; color: var(--muted); font-size: 13px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.choices span { font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; background: var(--subtle); }
+.steps a { font-size: 13px; color: var(--learn); display: block; }
+.same { padding: 10px 0; display: grid; grid-template-columns: 26px 1fr; gap: 8px; color: var(--muted); font-size: 14px; }
+.soon { color: var(--muted); font-size: 14px; padding: 10px 0 0; }
+/* Erste Stunde (interaktiv, js/learn-drums.js) */
+.ld { margin-bottom: 34px; }
+.ld-head .eyebrow { color: var(--learn); }
+.ld-intro { color: var(--muted); font-size: 14px; }
+.ld-lessons { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.ld-pill { border: 1px solid var(--line); background: var(--subtle); color: var(--text2); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ld-pill.on { border-color: var(--learn); color: var(--learn); }
+.ld-pill.ok { color: var(--text); }
+.ld-box { padding: 20px; border-top: 3px solid var(--learn); }
+.ld-goal { color: var(--muted); }
+.ld-say { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 20px; margin: 14px 0 6px; }
+.ld-say b { font-weight: 800; }
+.ld-say.done b { color: var(--learn); }
+.ld-say span { font-size: 14px; color: var(--muted); flex-basis: 100%; }
+.ld-say .ld-count { flex-basis: auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+.ld-say .ld-wrong { color: var(--text2); }
+.ld-why { margin-bottom: 12px; font-size: 14px; color: var(--text2); }
+.ld-why summary { cursor: pointer; color: var(--learn); font-weight: 700; font-size: 13px; }
+.ld-tools { margin: 8px 0 10px; }
+.ld-grid { display: grid; grid-template-columns: 58px repeat(16, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.ld-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; color: var(--muted); text-align: center; }
+.ld-num.beat { color: var(--text); font-weight: 700; }
+.ld-row { font-size: 12px; font-weight: 700; color: var(--text2); }
+.ld-cell { height: 38px; min-width: 0; padding: 0; border-radius: 6px; border: 1px solid var(--line); background: var(--subtle); cursor: pointer; }
+.ld-cell.beat { border-color: var(--strong); }
+.ld-cell.on { background: var(--learn); border-color: var(--learn); }
+.ld-cell.now { box-shadow: inset 0 -4px 0 var(--text); }
+.ld-target { outline: 3px solid var(--learn); outline-offset: 2px; animation: ldPulse 1s ease-in-out infinite; }
+@keyframes ldPulse { 50% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .ld-target { animation: none; } }
+.ld-acts { margin-top: 14px; }
+.ld-quiz { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.ld-side { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 8px; justify-items: start; }
+.ld-letter { font-size: 34px; font-weight: 800; color: var(--learn); line-height: 1; }
+.ld-final { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--subtle); display: grid; gap: 10px; }
+.old-head { margin: 10px 0 12px; }
+.old-head .eyebrow { color: var(--muted); }
+@media (max-width: 560px) {
+  .ld-box { padding: 14px; }
+  .ld-grid { grid-template-columns: 40px repeat(16, minmax(0, 1fr)); gap: 2px; }
+  .ld-row { font-size: 10px; }
+  .ld-num { font-size: 8px; }
+  .ld-cell { height: 34px; border-radius: 4px; }
+  .ld-say { font-size: 18px; }
+}
+body { --learn: #a98bff; }
+body.light { --learn: #5b3fc4; }
+@media (max-width: 800px) { .units { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="js/module.js"></script>
+<script src="data/learn.js"></script>
+<script src="js/learn-drums.js"></script>
+<script>
+// LEARN – der Lehrgang aus der alten Seite, zum Lesen und Sortieren.
+// Daten: data/learn.js (unverändert aus dem Original übernommen).
+// Hier nur die Ordnung: Einheiten in Stufen, Lektionen zum Aufklappen.
+// Die Lektionen sind noch nicht mit dem neuen Studio verbunden (siehe Hinweis oben auf der Seite).
+var tr = NXT.tr, el = NXT.el, link = NXT.link;
+var UNITS = window.NXT_LEARN;
+function unit(id) { return UNITS.filter(function (u) { return u.id === id; })[0]; }
+
+// Sortierung in Stufen (Vorschlag, 19.12.2026). Jede Einheit kommt genau einmal vor.
+var LEVELS = [
+  { en: 'Level 1 · Basics', de: 'Stufe 1 · Grundlagen',
+    pen: 'How the studio works, and the first beats.', pde: 'Wie das Studio funktioniert, und die ersten Beats.',
+    units: ['basics', 'drums'] },
+  { en: 'Level 2 · First tracks', de: 'Stufe 2 · Erste Tracks',
+    pen: 'Whole songs in one style, step by step.', pde: 'Ganze Songs in einem Stil, Schritt für Schritt.',
+    units: ['house', 'genres'] },
+  { en: 'Level 3 · Sounds', de: 'Stufe 3 · Klänge',
+    pen: 'Samples, synth plugins, riffs and voices.', pde: 'Samples, Synth-Plugins, Riffs und Stimmen.',
+    units: ['sampler', 'plugins', 'riffer', 'disco'] },
+  { en: 'Level 4 · The whole workflow', de: 'Stufe 4 · Der ganze Ablauf',
+    pen: 'All stages from the first note to the export. Many lessons are the same as above.',
+    pde: 'Alle Schritte von der ersten Note bis zum Export. Viele Lektionen sind dieselben wie oben.',
+    units: ['workflow'] },
+  { en: 'Planned', de: 'Geplant',
+    pen: 'These units existed in the old site, but had no lessons yet.', pde: 'Diese Einheiten gab es in der alten Seite schon, aber noch ohne Lektionen.',
+    units: ['bass', 'pads', 'sounds'] }
+];
+
+function lessonBody(l, parent) {
+  var body = el('div', 'body', null, parent);
+  if (l.hint) el('p', 'hint', l.hint, body);
+  if (l.ear && !l.steps) el('p', 'note', tr('Ear game: listen to A and B, then pick the right one.', 'Hör-Spiel: A und B anhören, dann das Richtige wählen.'), body);
+  if (!l.steps) return;
+  var ol = el('ol', 'steps', null, body);
+  l.steps.forEach(function (s) {
+    var li = el('li', '', null, ol);
+    el('span', '', s.text, li);
+    if (s.more) el('span', 'more', s.more, li);
+    if (s.quiz) {
+      var c = el('div', 'choices', null, li);
+      s.quiz.choices.forEach(function (ch) { el('span', '', ch, c); });
+    }
+    (s.links || []).forEach(function (a) { link('', a.label + ' ↗', a.url, li); });
+  });
+}
+
+function render() {
+  var app = document.getElementById('app');
+  app.replaceChildren();
+
+  // Zahlen für den Kopf (jede Lektion nur einmal gezählt)
+  var seen = {}, lessons = 0, steps = 0, ear = 0;
+  UNITS.forEach(function (u) {
+    u.lessons.forEach(function (l) {
+      if (seen[l.id]) return;
+      seen[l.id] = u.id;
+      lessons++;
+      steps += (l.steps || []).length;
+      if (l.ear || (l.steps || []).some(function (s) { return s.quiz; })) ear++;
+    });
+  });
+
+  var hero = el('section', 'panel hero', null, app);
+  el('div', 'eyebrow', 'NXTSND · LEARN', hero).style.color = 'var(--learn)';
+  el('h1', '', tr('Learn to make music', 'Musik machen lernen'), hero);
+  el('p', '', tr('Start with the first lesson below. Further down: the whole course from the old NXTSND site, sorted into levels.',
+                 'Fang unten mit der ersten Stunde an. Weiter unten: der ganze Lehrgang aus der alten NXTSND-Seite, in Stufen sortiert.'), hero);
+  var facts = el('div', 'facts', null, hero);
+  [[UNITS.filter(function (u) { return u.lessons.length; }).length, tr('units', 'Einheiten')],
+   [lessons, tr('lessons', 'Lektionen')],
+   [steps, tr('steps', 'Schritte')],
+   [ear, tr('with listening questions', 'mit Hör-Fragen')]].forEach(function (f) {
+    var d = el('div', '', null, facts);
+    el('b', '', String(f[0]), d);
+    el('span', '', f[1], d);
+  });
+
+  // Erste Stunde: interaktiv, läuft ohne Studio (Mireks Wahl „B“, 19.12.2026)
+  NXT_LEARN_DRUMS.render(app);
+
+  var oh = el('div', 'old-head', null, app);
+  el('div', 'eyebrow', tr('All lessons from the old site', 'Alle Lektionen aus der alten Seite'), oh);
+  el('p', 'notice', tr(
+    'For reading only, for now. The lessons were made for the old studio (GEN, Keep, NXT-8 sampler, plugins) and are not yet connected to the new studio. The lesson texts are still in English.',
+    'Vorerst nur zum Lesen. Die Lektionen wurden für das alte Studio gemacht (GEN, Keep, NXT-8-Sampler, Plugins) und sind noch nicht mit dem neuen Studio verbunden. Die Texte der Lektionen sind noch Englisch.'), app);
+
+  var shown = {};
+  LEVELS.forEach(function (lv) {
+    var sec = el('section', 'level', null, app);
+    el('div', 'eyebrow', tr(lv.en, lv.de), sec);
+    el('p', '', tr(lv.pen, lv.pde), sec);
+    var grid = el('div', 'units', null, sec);
+    lv.units.forEach(function (id) {
+      var u = unit(id);
+      if (!u) return;
+      var card = el('article', 'card unit', null, grid);
+      card.id = 'unit-' + u.id;
+      var head = el('div', 'head', null, card);
+      el('h2', '', u.short, head);
+      el('span', 'label', u.lessons.length ? u.lessons.length + ' ' + tr('lessons', 'Lektionen') : tr('soon', 'bald'), head);
+      if (u.label.toLowerCase() !== u.short.toLowerCase()) el('div', 'full', u.label, card);
+      if (u.story) link('story', tr('Read the story behind it →', 'Die Story dazu lesen →'), 'stories.html?story=' + encodeURIComponent(u.story), card);
+      if (!u.lessons.length) { el('div', 'soon', tr('No lessons yet.', 'Noch keine Lektionen.'), card); return; }
+      var ul = el('ol', 'lessons', null, card);
+      u.lessons.forEach(function (l, i) {
+        var li = el('li', '', null, ul);
+        var first = shown[l.id];
+        if (first && first !== u.id) {
+          // Gleiche Lektion wie in einer früheren Einheit: nur Verweis, kein doppelter Text.
+          var row = el('div', 'same', null, li);
+          el('span', 'n', String(i + 1), row);
+          var t = el('span', '', null, row);
+          el('b', '', l.title + ' ', t);
+          link('', '· ' + tr('same as in', 'wie in') + ' ' + unit(first).short, '#unit-' + first, t);
+          return;
+        }
+        shown[l.id] = u.id;
+        var d = el('details', '', null, li);
+        var s = el('summary', '', null, d);
+        el('span', 'n', String(i + 1), s);
+        var tt = el('span', '', null, s);
+        el('span', 't', l.title, tt);
+        el('span', 'goal', l.goal, tt);
+        var tag = [];
+        if (l.steps) tag.push(l.steps.length + ' ' + tr('steps', 'Schritte'));
+        if (l.ear) tag.push(tr('ear', 'Hören'));
+        el('span', 'tag', tag.join(' · '), s);
+        lessonBody(l, d);
+      });
+    });
+  });
+}
+
+NXT.start('learn', render);
+</script>
+</body>
+</html>
