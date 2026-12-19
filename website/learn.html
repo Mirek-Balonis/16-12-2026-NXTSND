@@ -41,6 +41,51 @@
 .steps a { font-size: 13px; color: var(--learn); display: block; }
 .same { padding: 10px 0; display: grid; grid-template-columns: 26px 1fr; gap: 8px; color: var(--muted); font-size: 14px; }
 .soon { color: var(--muted); font-size: 14px; padding: 10px 0 0; }
+/* Erste Stunde (interaktiv, js/learn-drums.js) */
+.ld { margin-bottom: 34px; }
+.ld-head .eyebrow { color: var(--learn); }
+.ld-intro { color: var(--muted); font-size: 14px; }
+.ld-lessons { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.ld-pill { border: 1px solid var(--line); background: var(--subtle); color: var(--text2); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ld-pill.on { border-color: var(--learn); color: var(--learn); }
+.ld-pill.ok { color: var(--text); }
+.ld-box { padding: 20px; border-top: 3px solid var(--learn); }
+.ld-goal { color: var(--muted); }
+.ld-say { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 20px; margin: 14px 0 6px; }
+.ld-say b { font-weight: 800; }
+.ld-say.done b { color: var(--learn); }
+.ld-say span { font-size: 14px; color: var(--muted); flex-basis: 100%; }
+.ld-say .ld-count { flex-basis: auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+.ld-say .ld-wrong { color: var(--text2); }
+.ld-why { margin-bottom: 12px; font-size: 14px; color: var(--text2); }
+.ld-why summary { cursor: pointer; color: var(--learn); font-weight: 700; font-size: 13px; }
+.ld-tools { margin: 8px 0 10px; }
+.ld-grid { display: grid; grid-template-columns: 58px repeat(16, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.ld-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; color: var(--muted); text-align: center; }
+.ld-num.beat { color: var(--text); font-weight: 700; }
+.ld-row { font-size: 12px; font-weight: 700; color: var(--text2); }
+.ld-cell { height: 38px; min-width: 0; padding: 0; border-radius: 6px; border: 1px solid var(--line); background: var(--subtle); cursor: pointer; }
+.ld-cell.beat { border-color: var(--strong); }
+.ld-cell.on { background: var(--learn); border-color: var(--learn); }
+.ld-cell.now { box-shadow: inset 0 -4px 0 var(--text); }
+.ld-target { outline: 3px solid var(--learn); outline-offset: 2px; animation: ldPulse 1s ease-in-out infinite; }
+@keyframes ldPulse { 50% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .ld-target { animation: none; } }
+.ld-acts { margin-top: 14px; }
+.ld-quiz { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.ld-side { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 8px; justify-items: start; }
+.ld-letter { font-size: 34px; font-weight: 800; color: var(--learn); line-height: 1; }
+.ld-final { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--subtle); display: grid; gap: 10px; }
+.old-head { margin: 10px 0 12px; }
+.old-head .eyebrow { color: var(--muted); }
+@media (max-width: 560px) {
+  .ld-box { padding: 14px; }
+  .ld-grid { grid-template-columns: 40px repeat(16, minmax(0, 1fr)); gap: 2px; }
+  .ld-row { font-size: 10px; }
+  .ld-num { font-size: 8px; }
+  .ld-cell { height: 34px; border-radius: 4px; }
+  .ld-say { font-size: 18px; }
+}
 body { --learn: #a98bff; }
 body.light { --learn: #5b3fc4; }
 @media (max-width: 800px) { .units { grid-template-columns: minmax(0, 1fr); } }
@@ -51,6 +96,7 @@ body.light { --learn: #5b3fc4; }
 
 <script src="js/module.js"></script>
 <script src="data/learn.js"></script>
+<script src="js/learn-drums.js"></script>
 <script>
 // LEARN – der Lehrgang aus der alten Seite, zum Lesen und Sortieren.
 // Daten: data/learn.js (unverändert aus dem Original übernommen).
@@ -117,8 +163,8 @@ function render() {
   var hero = el('section', 'panel hero', null, app);
   el('div', 'eyebrow', 'NXTSND · LEARN', hero).style.color = 'var(--learn)';
   el('h1', '', tr('Learn to make music', 'Musik machen lernen'), hero);
-  el('p', '', tr('The course from the old NXTSND site, sorted into levels. Open a lesson to read its steps.',
-                 'Der Lehrgang aus der alten NXTSND-Seite, in Stufen sortiert. Lektion aufklappen, um die Schritte zu lesen.'), hero);
+  el('p', '', tr('Start with the first lesson below. Further down: the whole course from the old NXTSND site, sorted into levels.',
+                 'Fang unten mit der ersten Stunde an. Weiter unten: der ganze Lehrgang aus der alten NXTSND-Seite, in Stufen sortiert.'), hero);
   var facts = el('div', 'facts', null, hero);
   [[UNITS.filter(function (u) { return u.lessons.length; }).length, tr('units', 'Einheiten')],
    [lessons, tr('lessons', 'Lektionen')],
@@ -129,6 +175,11 @@ function render() {
     el('span', '', f[1], d);
   });
 
+  // Erste Stunde: interaktiv, läuft ohne Studio (Mireks Wahl „B“, 19.12.2026)
+  NXT_LEARN_DRUMS.render(app);
+
+  var oh = el('div', 'old-head', null, app);
+  el('div', 'eyebrow', tr('All lessons from the old site', 'Alle Lektionen aus der alten Seite'), oh);
   el('p', 'notice', tr(
     'For reading only, for now. The lessons were made for the old studio (GEN, Keep, NXT-8 sampler, plugins) and are not yet connected to the new studio. The lesson texts are still in English.',
     'Vorerst nur zum Lesen. Die Lektionen wurden für das alte Studio gemacht (GEN, Keep, NXT-8-Sampler, Plugins) und sind noch nicht mit dem neuen Studio verbunden. Die Texte der Lektionen sind noch Englisch.'), app);
