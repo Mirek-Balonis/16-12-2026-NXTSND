@@ -24,6 +24,17 @@ Mirek hat entschieden: **My Stack, Workplan, Umfrage (Survey) und Diskussion wer
 
 Direktlinks zwischen den Modulen: `stories.html?story=inside-oxygene`, `visuals.html?video=vis-jarre-oxygene`, `visuals.html?q=Kraftwerk`.
 
+## LERN: die alten Lerneinheiten (19.12.2026, [Claude – KI-Partner])
+
+Mireks Auftrag: „Bitte die alten Lerneinheiten aus der alten Seite als lern.html neu importieren.“
+
+- Neue Seite `lern.html`, Daten in `data/lern.js` (Original `archiv/src.zip` → `src/components/GenLessons.tsx`, Texte unverändert auf Englisch): 12 Einheiten, 46 Lektionen, 211 Schritte, Hör-Fragen, Links.
+- Aufbau wie auf der alten Seite („Duolingo“): Einheiten oben als Knöpfe, darunter ein Pfad mit runden Knöpfen je Lektion, Farben grün/blau/rot/gelb wie im Original. Eine Lektion öffnet sich im Vollbild, Schritt für Schritt mit „Weiter“, „Zurück“, „Warum?“. Am Ende +10 XP und Haken.
+- Fortschritt im Browser: `nxtsnd_lern_v1` (XP, Tage am Stück, erledigte Lektionen), zuletzt gewählte Einheit `nxtsnd_lern_unit`.
+- Direktlink: `lern.html?unit=drums&lesson=four`.
+- Unterschied zum Original: Die alten Lektionen prüften im alten React-Studio, ob man wirklich geklickt hat, und richteten das Studio ein. Das gibt es hier nicht, man geht selbst weiter. Hör-Fragen zeigen die Antworten, aber noch ohne Ton.
+- `lern.html` ist unabhängig von `learn.html` (PR 33) und hat noch keinen Eintrag im Menü.
+
 ## Browser-Speicherung
 
 Gleiche Schlüssel wie im Original: `nxtsnd_lang_v1`, `nxtsnd_theme_v3`, `nxtsnd_saved_workshops_v1`, `nxtsnd_custom_workshops_v1`, `nxtsnd_saved_visuals_v1`, `nxtsnd_custom_visuals_v1`, `nxtsnd_visuals_youtube_playlist_v1`.
