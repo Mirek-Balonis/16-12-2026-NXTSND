@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXTSND · LEARN 2</title>
+<link rel="stylesheet" href="css/module.css">
+<style>
+/* Nur für diese Seite: die alten Lerneinheiten im "Duolingo"-Stil wie auf der alten Seite.
+   Farben der Einheiten wie im Original (LearnHome.tsx: grün, blau, rot, gelb). */
+body { --c0: #58cc02; --c0d: #3f9600; --c1: #1cb0f6; --c1d: #0a78b0; --c2: #ff4b4b; --c2d: #c62828; --c3: #ffc800; --c3d: #c79600; --gold: #ffc82e; }
+body.light { --gold: #b88a00; }
+.back { display: inline-block; margin-bottom: 12px; font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--text); }
+.hero { padding: 22px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; }
+.hero h1 { margin: 0 0 6px; }
+.hero p { color: var(--muted); max-width: 720px; margin: 0; }
+.stats { display: flex; gap: 18px; }
+.stats div { text-align: center; }
+.stats b { display: block; font-size: 24px; line-height: 1.1; }
+.stats span { font-size: 12px; color: var(--muted); }
+.notice { border-left: 3px solid var(--line); padding: 10px 14px; background: var(--subtle); border-radius: 0 10px 10px 0; font-size: 14px; color: var(--text2); margin: 14px 0 20px; }
+.units { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip { border: 2px solid var(--line); background: var(--subtle); color: var(--text2); border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.chip small { font-weight: 600; color: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; }
+.chip.on { border-color: var(--uc); color: var(--text); background: color-mix(in srgb, var(--uc) 16%, transparent); }
+.chip.empty { opacity: .55; }
+.band { border-radius: 16px; padding: 16px 20px; color: #fff; background: var(--uc); box-shadow: 0 5px 0 var(--ud); display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.band.dark-text { color: #2a1d00; }
+.band h2 { margin: 0; font-size: 22px; }
+.band .sub { font-size: 14px; opacity: .9; }
+.band a { color: inherit; font-weight: 800; font-size: 14px; }
+.path { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 34px 0 20px; }
+.stop { display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translateX(var(--x)); }
+.bubble { width: 76px; height: 70px; border-radius: 50%; border: 0; cursor: pointer; background: var(--uc); box-shadow: 0 7px 0 var(--ud); color: #fff; font: 800 22px/1 inherit; display: grid; place-items: center; transition: transform .08s; }
+.bubble:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ud); }
+.bubble:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+.bubble.todo { background: var(--subtle); box-shadow: 0 7px 0 var(--line); color: var(--muted); border: 2px solid var(--line); }
+.bubble.next { outline: 4px solid color-mix(in srgb, var(--uc) 45%, transparent); outline-offset: 5px; }
+.bubble svg { width: 32px; height: 32px; }
+.stop .name { font-size: 14px; font-weight: 800; text-align: center; max-width: 220px; }
+.stop .same { font-size: 12px; color: var(--muted); }
+.stop .start { font-size: 12px; font-weight: 800; color: var(--uc); text-transform: uppercase; letter-spacing: .08em; }
+.soon { color: var(--muted); padding: 30px 0; text-align: center; }
+.trophy { text-align: center; color: var(--muted); font-size: 14px; }
+.trophy b { display: block; font-size: 40px; }
+/* Lektion (Vollbild-Fenster) */
+.player { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column; }
+.player[hidden] { display: none; }
+.p-top { display: flex; align-items: center; gap: 14px; padding: 14px 18px; max-width: 760px; width: 100%; margin: 0 auto; }
+.p-x { background: none; border: 0; color: var(--muted); font-size: 28px; cursor: pointer; line-height: 1; padding: 4px 8px; }
+.bar { flex: 1; height: 14px; border-radius: 99px; background: var(--subtle); border: 1px solid var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--uc); border-radius: 99px; transition: width .25s; }
+.p-count { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+.p-body { flex: 1; overflow: auto; padding: 10px 18px 20px; max-width: 760px; width: 100%; margin: 0 auto; }
+.p-body .eyebrow { color: var(--uc); }
+.p-body h2 { margin: 6px 0 4px; font-size: 26px; }
+.p-goal { color: var(--muted); margin: 0 0 18px; }
+.say { font-size: 26px; font-weight: 800; line-height: 1.25; margin: 22px 0 14px; }
+.why { margin-bottom: 14px; }
+.why-text { font-size: 16px; color: var(--text2); background: var(--subtle); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 8px; }
+.hint { font-size: 16px; color: var(--text2); }
+.choices { display: grid; gap: 8px; margin: 10px 0; }
+.choices span { border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; font-weight: 700; background: var(--subtle); }
+.p-note { font-size: 13px; color: var(--muted); }
+.p-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.p-links a { color: var(--uc); font-weight: 800; }
+.p-foot { border-top: 1px solid var(--line); padding: 14px 18px; }
+.p-foot div { max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; gap: 10px; }
+.big { border: 0; border-radius: 14px; padding: 14px 26px; font: inherit; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; background: var(--uc); color: #fff; box-shadow: 0 4px 0 var(--ud); }
+.big.ghost { background: transparent; color: var(--muted); box-shadow: none; border: 2px solid var(--line); }
+.big[disabled] { visibility: hidden; }
+.big.dark-text { color: #2a1d00; }
+.won { text-align: center; padding-top: 40px; }
+.won b { display: block; font-size: 64px; }
+.won .xp { color: var(--gold); font-weight: 800; font-size: 20px; }
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .say { font-size: 22px; }
+  .stop { transform: translateX(calc(var(--x) * .55)); }
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden>
+  <div class="p-top">
+    <button class="p-x" id="p-x" aria-label="Close">×</button>
+    <div class="bar"><i id="p-bar"></i></div>
+    <span class="p-count" id="p-count"></span>
+  </div>
+  <div class="p-body" id="p-body"></div>
+  <div class="p-foot"><div><button class="big ghost" id="p-back"></button><button class="big" id="p-next"></button></div></div>
+</div>
+
+<script src="js/module.js"></script>
+<script src="data/learn.js"></script>
+<script>
+// LERN – die alten Lerneinheiten aus der alten NXTSND-Seite, neu importiert (19.12.2026, [Claude – KI-Partner]).
+// So wie auf der alten Seite: Einheiten oben, darunter ein Pfad mit runden Knöpfen, jede Lektion Schritt für Schritt.
+// Daten: data/learn.js, dieselben wie learn.html (Texte unverändert aus archiv/src.zip → GenLessons.tsx).
+// Die Prüfungen der alten Lektionen (hat man wirklich geklickt?) steuerten das alte React-Studio und fehlen hier.
+// Deshalb geht man hier mit „Weiter“ selbst zum nächsten Schritt.
+var tr = NXT.tr, el = NXT.el, link = NXT.link;
+var UNITS = window.NXT_LEARN;
+var KEY = 'nxtsnd_lern_v1';
+var COLORS = [['var(--c0)', 'var(--c0d)'], ['var(--c1)', 'var(--c1d)'], ['var(--c2)', 'var(--c2d)'], ['var(--c3)', 'var(--c3d)', true]];
+var ICONS = {
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="2.5" y="13" width="5" height="8" rx="2.2" fill="currentColor"/><rect x="16.5" y="13" width="5" height="8" rx="2.2" fill="currentColor"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/></svg>'
+};
+
+// Fortschritt im Browser: XP, Tage am Stück, erledigte Lektionen (nach Lektions-Id, gilt auch im Workflow)
+var prog = NXT.read(KEY, null) || { xp: 0, streak: 0, lastDay: '', done: {} };
+function save() { NXT.write(KEY, prog); }
+function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function yesterday() { var d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function streakNow() { return prog.lastDay === today() || prog.lastDay === yesterday() ? prog.streak : 0; }
+
+function unitIndex(id) { for (var i = 0; i < UNITS.length; i++) if (UNITS[i].id === id) return i; return 0; }
+function color(i) { return COLORS[i % COLORS.length]; }
+function paint(node, i) { var c = color(i); node.style.setProperty('--uc', c[0]); node.style.setProperty('--ud', c[1]); }
+function homeOf(lessonId, notIn) {
+  // In welcher Einheit steht die Lektion zuerst? (Der Workflow nutzt Lektionen anderer Einheiten mit.)
+  for (var i = 0; i < UNITS.length; i++) {
+    if (UNITS[i].id === notIn) continue;
+    if (UNITS[i].lessons.some(function (l) { return l.id === lessonId; })) return UNITS[i];
+  }
+  return null;
+}
+
+var current = unitIndex(NXT.param('unit') || (NXT.readText('nxtsnd_lern_unit') || 'basics'));
+
+function render() {
+  var app = document.getElementById('app');
+  app.replaceChildren();
+  document.getElementById('p-x').setAttribute('aria-label', tr('Close', 'Schließen'));
+
+  var all = {}, doneCount = 0;
+  UNITS.forEach(function (u) { u.lessons.forEach(function (l) { all[l.id] = 1; }); });
+  Object.keys(all).forEach(function (id) { if (prog.done[id]) doneCount++; });
+
+  // Zurück zur Lern-Übersicht (lernIndex.html, 20.12.2026)
+  link('back', '← ' + tr('All learning pages', 'Lern-Übersicht'), 'lernIndex.html', app);
+  var hero = el('section', 'panel hero', null, app);
+  var ht = el('div', '', null, hero);
+  el('div', 'eyebrow', 'NXTSND · LEARN 2', ht);
+  el('h1', '', tr('The old lessons', 'Die alten Lerneinheiten'), ht);
+  el('p', '', tr('All units from the old NXTSND site, like the original: pick a unit, then go lesson by lesson along the path.',
+                 'Alle Einheiten aus der alten NXTSND-Seite, wie im Original: Einheit wählen, dann Lektion für Lektion den Pfad entlang.'), ht);
+  var st = el('div', 'stats', null, hero);
+  [[prog.xp, 'XP'], [streakNow(), tr('days in a row', 'Tage am Stück')], [doneCount + '/' + Object.keys(all).length, tr('lessons', 'Lektionen')]].forEach(function (s) {
+    var d = el('div', '', null, st); el('b', '', String(s[0]), d); el('span', '', s[1], d);
+  });
+
+  el('p', 'notice', tr(
+    'These lessons were made for the old studio (GEN, Keep, NXT-8 sampler, plugins). The new studio does not have all of these buttons, so here you go on with “Next” yourself. Listening questions show the answers, but no sound yet. The lesson texts are the original English ones.',
+    'Diese Lektionen wurden für das alte Studio gemacht (GEN, Keep, NXT-8-Sampler, Plugins). Das neue Studio hat nicht alle diese Knöpfe, deshalb geht man hier mit „Weiter“ selbst zum nächsten Schritt. Hör-Fragen zeigen die Antworten, aber noch ohne Ton. Die Texte der Lektionen sind die englischen Originaltexte.'), app);
+
+  // Einheiten als Knöpfe
+  var bar = el('div', 'units', null, app);
+  bar.setAttribute('role', 'tablist');
+  UNITS.forEach(function (u, i) {
+    var n = u.lessons.filter(function (l) { return prog.done[l.id]; }).length;
+    var b = NXT.button('chip' + (i === current ? ' on' : '') + (u.lessons.length ? '' : ' empty'), u.short, function () {
+      current = i; NXT.writeText('nxtsnd_lern_unit', u.id); render();
+    }, bar);
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', i === current ? 'true' : 'false');
+    el('small', '', u.lessons.length ? n + '/' + u.lessons.length : tr('soon', 'bald'), b);
+    paint(b, i);
+  });
+
+  // Gewählte Einheit: farbiges Band und Pfad
+  var u = UNITS[current];
+  var wrap = el('section', '', null, app);
+  paint(wrap, current);
+  var band = el('div', 'band' + (color(current)[2] ? ' dark-text' : ''), null, wrap);
+  var bt = el('div', '', null, band);
+  el('div', 'sub', tr('Unit', 'Einheit') + ' ' + (current + 1), bt);
+  el('h2', '', u.short, bt);
+  if (u.label.toLowerCase() !== u.short.toLowerCase()) el('div', 'sub', u.label, bt);
+  if (u.story) link('', tr('Read the story →', 'Die Story dazu →'), 'stories.html?story=' + encodeURIComponent(u.story), band);
+
+  var path = el('div', 'path', null, wrap);
+  if (!u.lessons.length) { el('div', 'soon', tr('This unit had no lessons yet on the old site.', 'Diese Einheit hatte auf der alten Seite noch keine Lektionen.'), path); return; }
+  var nextIdx = -1;
+  u.lessons.forEach(function (l, i) { if (nextIdx < 0 && !prog.done[l.id]) nextIdx = i; });
+  var X = [0, 70, 110, 70, 0, -70, -110, -70];
+  u.lessons.forEach(function (l, i) {
+    var stop = el('div', 'stop', null, path);
+    stop.style.setProperty('--x', X[i % X.length] + 'px');
+    if (i === nextIdx) el('div', 'start', tr('Start', 'Los'), stop);
+    var done = !!prog.done[l.id];
+    var b = NXT.button('bubble' + (done ? '' : ' todo') + (i === nextIdx ? ' next' : ''), '', function () { openLesson(current, i); }, stop);
+    if (i === nextIdx) b.classList.remove('todo');
+    b.innerHTML = done ? ICONS.check : (isEar(l) ? ICONS.ear : (i === nextIdx ? ICONS.star : String(i + 1)));
+    b.setAttribute('aria-label', (i + 1) + '. ' + l.title + (done ? ' – ' + tr('done', 'erledigt') : ''));
+    el('div', 'name', l.title, stop);
+    var home = homeOf(l.id, u.id);
+    if (home && unitIndex(home.id) < current) el('div', 'same', tr('same as in', 'wie in') + ' ' + home.short, stop);
+  });
+  var all2 = u.lessons.every(function (l) { return prog.done[l.id]; });
+  var tro = el('div', 'trophy', null, path);
+  el('b', '', all2 ? '🏆' : '🏁', tro);
+  el('span', '', all2 ? tr('Unit done!', 'Einheit geschafft!') : tr('End of the unit', 'Ende der Einheit'), tro);
+}
+
+function isEar(l) { return !!(l.ear || (l.steps || []).some(function (s) { return s.quiz; })); }
+
+// ---------- Lektion Schritt für Schritt ----------
+var P = { unit: 0, lesson: null, i: 0, steps: [], why: false };
+var player = document.getElementById('player');
+var lastFocus = null;
+
+function openLesson(ui, li) {
+  var l = UNITS[ui].lessons[li];
+  var steps = (l.steps && l.steps.length) ? l.steps.slice() : [{ text: l.goal, more: l.hint, ear: l.ear }];
+  P = { unit: ui, index: li, lesson: l, i: -1, steps: steps, why: false };
+  lastFocus = document.activeElement;
+  paint(player, ui);
+  player.hidden = false;
+  document.body.style.overflow = 'hidden';
+  history.replaceState(null, '', '?unit=' + UNITS[ui].id + '&lesson=' + l.id);
+  draw();
+  document.getElementById('p-next').focus();
+}
+function closeLesson() {
+  player.hidden = true;
+  document.body.style.overflow = '';
+  history.replaceState(null, '', '?unit=' + UNITS[P.unit].id);
+  render();
+  if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus();
+}
+function finish() {
+  var l = P.lesson;
+  var first = !prog.done[l.id];
+  if (first) { prog.done[l.id] = 1; prog.xp += 10; }
+  var t = today();
+  if (prog.lastDay !== t) { prog.streak = prog.lastDay === yesterday() ? prog.streak + 1 : 1; prog.lastDay = t; }
+  save();
+  P.i = P.steps.length;
+  P.gained = first ? 10 : 0;
+  draw();
+}
+
+function draw() {
+  var l = P.lesson, n = P.steps.length, body = document.getElementById('p-body');
+  var dark = !!color(P.unit)[2];
+  body.replaceChildren();
+  document.getElementById('p-bar').style.width = (Math.min(P.i + 1, n) / n * 100) + '%';
+  document.getElementById('p-count').textContent = P.i < 0 ? '' : Math.min(P.i + 1, n) + '/' + n;
+  var back = document.getElementById('p-back'), next = document.getElementById('p-next');
+  next.classList.toggle('dark-text', dark);
+  back.disabled = P.i < 0 || P.i >= n;
+  back.textContent = tr('Back', 'Zurück');
+
+  if (P.i < 0) {
+    // Startbild: Ziel der Lektion
+    el('div', 'eyebrow', UNITS[P.unit].short + ' · ' + tr('Lesson', 'Lektion') + ' ' + (P.index + 1), body);
+    el('h2', '', l.title, body).id = 'p-title';
+    el('p', 'p-goal', l.goal, body);
+    if (l.hint && l.steps) el('p', 'hint', l.hint, body);
+    el('p', 'p-note', n + ' ' + tr(n === 1 ? 'step' : 'steps', n === 1 ? 'Schritt' : 'Schritte') + (isEar(l) ? ' · ' + tr('with listening', 'mit Hören') : ''), body);
+    next.textContent = tr('Start', 'Los geht’s');
+    return;
+  }
+  if (P.i >= n) {
+    var won = el('div', 'won', null, body);
+    el('b', '', '🎉', won);
+    el('h2', '', tr('Lesson done!', 'Lektion geschafft!'), won).id = 'p-title';
+    if (P.gained) el('div', 'xp', '+' + P.gained + ' XP', won);
+    var nl = UNITS[P.unit].lessons[P.index + 1];
+    el('p', 'p-goal', nl ? tr('Next: ', 'Als Nächstes: ') + nl.title : tr('That was the last lesson of this unit.', 'Das war die letzte Lektion dieser Einheit.'), won);
+    next.textContent = nl ? tr('Next lesson', 'Nächste Lektion') : tr('Back to the path', 'Zurück zum Pfad');
+    return;
+  }
+  var s = P.steps[P.i];
+  el('div', 'eyebrow', l.title, body).id = 'p-title';
+  el('div', 'say', s.text, body);
+  if (s.quiz) {
+    var c = el('div', 'choices', null, body);
+    s.quiz.choices.forEach(function (ch) { el('span', '', ch, c); });
+    el('p', 'p-note', tr('Listening question: in the old studio a sound played here. The sound is not built in yet.', 'Hör-Frage: Im alten Studio lief hier ein Ton. Der Ton ist hier noch nicht eingebaut.'), body);
+    if (s.quiz.wrong) el('p', 'hint', '👂 ' + s.quiz.wrong, body);
+  }
+  if (s.ear && !s.quiz) el('p', 'p-note', tr('Ear game: listen to A and B, then pick the right one. The sound is not built in yet.', 'Hör-Spiel: A und B anhören, dann das Richtige wählen. Der Ton ist hier noch nicht eingebaut.'), body);
+  if (s.more) {
+    var w = el('div', 'why', null, body);
+    var wb = NXT.button('btn small', '💬 ' + tr('Why?', 'Warum?'), function () { P.why = !P.why; draw(); }, w);
+    wb.setAttribute('aria-expanded', P.why ? 'true' : 'false');
+    if (P.why) el('div', 'why-text', s.more, w);
+  }
+  if (s.links && s.links.length) {
+    var lk = el('div', 'p-links', null, body);
+    s.links.forEach(function (a) { var x = link('', a.label + ' ↗', a.url, lk); x.target = '_blank'; x.rel = 'noopener'; });
+  }
+  next.textContent = P.i === n - 1 ? tr('Finish', 'Fertig') : tr('Next', 'Weiter');
+}
+
+document.getElementById('p-next').onclick = function () {
+  var n = P.steps.length;
+  if (P.i >= n) {
+    var nl = UNITS[P.unit].lessons[P.index + 1];
+    if (nl) openLesson(P.unit, P.index + 1); else closeLesson();
+    return;
+  }
+  P.why = false;
+  if (P.i === n - 1) finish(); else { P.i++; draw(); }
+};
+document.getElementById('p-back').onclick = function () { if (P.i > 0) { P.i--; P.why = false; draw(); } };
+document.getElementById('p-x').onclick = closeLesson;
+document.addEventListener('keydown', function (e) {
+  if (player.hidden) return;
+  if (e.key === 'Escape') closeLesson();
+  if (e.key === 'ArrowRight') document.getElementById('p-next').click();
+  if (e.key === 'ArrowLeft') document.getElementById('p-back').click();
+});
+
+NXT.start('learn', function () { render(); if (!player.hidden) draw(); });
+
+// Direktlink: learn2.html?unit=drums&lesson=four
+(function () {
+  var id = NXT.param('lesson');
+  if (!id) return;
+  var u = UNITS[current];
+  for (var i = 0; i < u.lessons.length; i++) if (u.lessons[i].id === id) return openLesson(current, i);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXTSND · LEARN · Übersicht</title>
+<link rel="stylesheet" href="css/module.css">
+<style>
+/* Nur für diese Seite: Lern-Übersicht. Lila wie LEARN auf der Startseite. [Claude – KI-Partner, 20.12.2026] */
+body { --learn: #a98bff; }
+body.light { --learn: #5b3fc4; }
+.hero { padding: 24px; border-top: 3px solid var(--learn); }
+.hero .eyebrow { color: var(--learn); }
+.hero h1 { margin: 4px 0 6px; }
+.hero p { color: var(--muted); max-width: 760px; margin: 0; }
+.block > .eyebrow { color: var(--learn); margin-bottom: 4px; }
+.block > p { color: var(--muted); font-size: 14px; margin: 0 0 12px; max-width: 760px; }
+.pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.page { display: flex; flex-direction: column; gap: 8px; padding: 20px; text-decoration: none; border-top: 3px solid var(--learn); }
+.page:hover { border-color: var(--learn); }
+.page .file { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+.page h2 { margin: 0; font-size: 22px; }
+.page .kind { color: var(--learn); font-family: inherit; font-size: 14px; font-weight: 700; text-transform: none; white-space: normal; }
+.page p { color: var(--muted); font-size: 14px; margin: 0; flex: 1; }
+.page ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--text2); }
+.page .facts { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.page .facts b { color: var(--text); }
+.page .go { color: var(--learn); font-weight: 800; font-size: 13px; }
+.ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.idea { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.idea .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.idea h3 { margin: 0; font-size: 16px; }
+.idea p { margin: 0; font-size: 14px; color: var(--text2); }
+.idea .how { color: var(--muted); font-size: 13px; }
+.status { flex-shrink: 0; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; color: var(--muted); }
+.status.konzept { border-color: var(--learn); color: var(--learn); }
+.status.geplant { border-color: var(--accent); color: var(--accent); }
+.notice { border-left: 3px solid var(--learn); padding: 10px 14px; background: var(--subtle); border-radius: 0 10px 10px 0; font-size: 14px; color: var(--text2); margin-top: 14px; }
+@media (max-width: 900px) { .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pages, .ideas { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="js/module.js"></script>
+<script src="data/learn.js"></script>
+<script>
+// LERN-ÜBERSICHT – Einstieg für LEARN (Mireks Wunsch, 20.12.2026):
+// „Klick auf LEARN auf der Hauptseite → lernIndex.html mit learn.html, learn2.html und nächsten Ideen und Konzepten.“
+// Neue Lern-Seite: in PAGES ergänzen. Neue Idee: in IDEAS ergänzen (status: 'idee', 'konzept' oder 'geplant').
+var tr = NXT.tr, el = NXT.el, link = NXT.link;
+
+// Zahlen aus den gemeinsamen Daten (data/learn.js), jede Lektion nur einmal gezählt
+var UNITS = window.NXT_LEARN || [];
+var seen = {}, lessons = 0, steps = 0;
+UNITS.forEach(function (u) {
+  u.lessons.forEach(function (l) {
+    if (seen[l.id]) return;
+    seen[l.id] = 1; lessons++; steps += (l.steps || []).length;
+  });
+});
+var units = UNITS.filter(function (u) { return u.lessons.length; }).length;
+
+var PAGES = [
+  { href: 'learn.html', name: 'LEARN', file: 'learn.html',
+    kindEn: 'Course in levels + first lesson to play', kindDe: 'Lehrgang in Stufen + erste Stunde zum Mitspielen',
+    en: 'Start with an interactive drum lesson right on the page, then read the whole course of the old site, sorted into levels.',
+    de: 'Erst eine Drum-Stunde direkt auf der Seite mitspielen, dann den ganzen Lehrgang der alten Seite lesen, in Stufen sortiert.',
+    pts: [['First lesson: 4 drum steps with sound, no studio needed', 'Erste Stunde: 4 Drum-Schritte mit Ton, ohne Studio'],
+          ['All lessons as a list to open, sorted from basics to the whole workflow', 'Alle Lektionen als Liste zum Aufklappen, von Grundlagen bis zum ganzen Ablauf']] },
+  { href: 'learn2.html', name: 'LEARN 2', file: 'learn2.html',
+    kindEn: 'Lesson path like the old site', kindDe: 'Lernpfad wie auf der alten Seite',
+    en: 'The same lessons, laid out like the old site: pick a unit, follow the path, one step at a time, and collect XP.',
+    de: 'Dieselben Lektionen, aufgebaut wie auf der alten Seite: Einheit wählen, dem Pfad folgen, Schritt für Schritt, und XP sammeln.',
+    pts: [['Each lesson full screen with “Next”, “Back” and “Why?”', 'Jede Lektion im Vollbild mit „Weiter“, „Zurück“ und „Warum?“'],
+          ['Progress stays in the browser: XP, days in a row, ticks', 'Fortschritt bleibt im Browser: XP, Tage am Stück, Haken']] }
+];
+
+// Nächste Ideen und Konzepte – noch nicht gebaut. Mirek entscheidet, was davon kommt.
+var IDEAS = [
+  { status: 'idee', en: 'First lesson for ANALOG', de: 'Erste Stunde für ANALOG',
+    pen: 'Like the drum lesson: play a simple bassline on 16 steps, right on the page.',
+    pde: 'Wie die Drum-Stunde: eine einfache Bassline auf 16 Schritten spielen, direkt auf der Seite.',
+    hen: 'Same building block as the drum lesson, with its own small synth sound.',
+    hde: 'Gleicher Baustein wie die Drum-Stunde, mit eigenem kleinen Synth-Klang.' },
+  { status: 'konzept', en: 'Listening questions with sound', de: 'Hör-Fragen mit Ton',
+    pen: 'The A/B ear games really play A and B, so you can hear the answer.',
+    pde: 'Die A/B-Hör-Spiele spielen A und B wirklich ab, damit man die Antwort hört.',
+    hen: 'Sounds made in the browser, no new files.',
+    hde: 'Klänge im Browser erzeugt, keine neuen Dateien.' },
+  { status: 'idee', en: 'Lessons in German', de: 'Lektionen auf Deutsch',
+    pen: 'The 46 lesson texts are still the English originals. EN/DE would then also switch the lessons.',
+    pde: 'Die 46 Lektionstexte sind noch die englischen Originale. EN/DE würde dann auch die Lektionen umschalten.',
+    hen: 'Add a German text next to each English one in data/learn.js.',
+    hde: 'In data/learn.js zu jedem englischen Text einen deutschen ergänzen.' },
+  { status: 'konzept', en: 'Practise in the studio', de: 'Im Studio üben',
+    pen: 'A button in a lesson opens DRUM or the studio with a matching pattern ready to play.',
+    pde: 'Ein Knopf in der Lektion öffnet DRUM oder das Studio mit passendem Pattern zum Weiterspielen.',
+    hen: 'Touches the studio, so only after agreeing on it together.',
+    hde: 'Berührt das Studio, deshalb nur nach gemeinsamer Absprache.' },
+  { status: 'geplant', en: 'Missing units: Bass, Pads, Sounds', de: 'Fehlende Einheiten: Bass, Pads, Sounds',
+    pen: 'These units were already planned on the old site but had no lessons yet.',
+    pde: 'Diese Einheiten waren auf der alten Seite schon geplant, hatten aber noch keine Lektionen.',
+    hen: 'Write new lessons in the same format as the others.',
+    hde: 'Neue Lektionen im gleichen Format wie die anderen schreiben.' },
+  { status: 'idee', en: 'One progress for everything', de: 'Ein Fortschritt für alles',
+    pen: 'XP and ticks from both learning pages count together.',
+    pde: 'XP und Haken aus beiden Lern-Seiten zählen zusammen.',
+    hen: 'One shared memory in the browser instead of two.',
+    hde: 'Ein gemeinsamer Speicher im Browser statt zwei.' },
+  { status: 'idee', en: 'Learning path with Stories and Workshops', de: 'Lernweg mit Stories und Workshops',
+    pen: 'After each unit: the matching story to read and a workshop to go deeper.',
+    pde: 'Nach jeder Einheit: die passende Story zum Lesen und ein Workshop zum Vertiefen.',
+    hen: 'Links only, the pages already exist.',
+    hde: 'Nur Links, die Seiten gibt es schon.' },
+  { status: 'konzept', en: 'Later: one learning page', de: 'Später: eine Lern-Seite',
+    pen: 'Decide which view stays (list or path), or keep both as two views of one page.',
+    pde: 'Entscheiden, welche Ansicht bleibt (Liste oder Pfad), oder beide als zwei Ansichten einer Seite.',
+    hen: 'First try both, then choose.',
+    hde: 'Erst beide ausprobieren, dann wählen.' }
+];
+var STATUS = { idee: ['Idea', 'Idee'], konzept: ['Concept', 'Konzept'], geplant: ['Planned', 'Geplant'] };
+
+function render() {
+  var app = document.getElementById('app');
+  app.replaceChildren();
+
+  var hero = el('section', 'panel hero', null, app);
+  el('div', 'eyebrow', 'NXTSND · LEARN', hero);
+  el('h1', '', tr('Learning at NXTSND', 'Lernen bei NXTSND'), hero);
+  el('p', '', tr('All learning pages in one place, and what could come next. Pick a page to start.',
+                 'Alle Lern-Seiten an einem Ort, und was als Nächstes kommen könnte. Wähle eine Seite zum Anfangen.'), hero);
+
+  var sec = el('section', 'block', null, app);
+  el('div', 'eyebrow', tr('Learning pages', 'Lern-Seiten'), sec);
+  el('p', '', tr('Both pages use the same ' + lessons + ' lessons from the old NXTSND site, shown in two different ways.',
+                 'Beide Seiten nutzen dieselben ' + lessons + ' Lektionen aus der alten NXTSND-Seite, nur unterschiedlich gezeigt.'), sec);
+  var grid = el('div', 'pages', null, sec);
+  PAGES.forEach(function (p) {
+    var a = link('card page', null, p.href, grid);
+    el('span', 'file', p.file, a);
+    el('h2', '', p.name, a);
+    el('div', 'kind', tr(p.kindEn, p.kindDe), a);
+    el('p', '', tr(p.en, p.de), a);
+    var ul = el('ul', '', null, a);
+    p.pts.forEach(function (t) { el('li', '', tr(t[0], t[1]), ul); });
+    var f = el('div', 'facts', null, a);
+    [[units, tr('units', 'Einheiten')], [lessons, tr('lessons', 'Lektionen')], [steps, tr('steps', 'Schritte')]].forEach(function (x) {
+      var s = el('span', '', null, f); el('b', '', String(x[0]), s); s.append(' ' + x[1]);
+    });
+    el('span', 'go', tr('Open', 'Öffnen') + ' →', a);
+  });
+
+  var sec2 = el('section', 'block', null, app);
+  el('div', 'eyebrow', tr('Next ideas and concepts', 'Nächste Ideen und Konzepte'), sec2);
+  el('p', '', tr('Not built yet. These are suggestions to talk about. You decide what comes next.',
+                 'Noch nicht gebaut. Das sind Vorschläge zum Besprechen. Du entscheidest, was als Nächstes kommt.'), sec2);
+  var ig = el('div', 'ideas', null, sec2);
+  IDEAS.forEach(function (i) {
+    var c = el('article', 'card idea', null, ig);
+    var h = el('div', 'head', null, c);
+    el('h3', '', tr(i.en, i.de), h);
+    el('span', 'status ' + i.status, tr(STATUS[i.status][0], STATUS[i.status][1]), h);
+    el('p', '', tr(i.pen, i.pde), c);
+    el('p', 'how', tr('How: ', 'Wie: ') + tr(i.hen, i.hde), c);
+  });
+  el('p', 'notice', tr('Idea = first thought · Concept = we know roughly how · Planned = already on the old site.',
+                       'Idee = erster Gedanke · Konzept = wir wissen ungefähr wie · Geplant = stand schon auf der alten Seite.'), sec2);
+}
+
+NXT.start('learn', render);
+</script>
+</body>
+</html>

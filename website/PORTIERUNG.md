@@ -74,3 +74,12 @@ Mireks Wunsch: Die Website soll nicht sofort mit allen Funktionen „erschlagen�
 - Sortiert in Stufen: Grundlagen, Erste Tracks, Klänge, Der ganze Ablauf, Geplant. Lektionen, die im „Workflow“ doppelt vorkommen, stehen nur einmal da, mit Verweis.
 - LEARN steht in der Kopfzeile und als Karte auf der Startseite (Farbe lila).
 - **Erste Stunde (interaktiv):** `js/learn-drums.js`, oben auf `learn.html`. Mireks Wahl „B“: läuft selbständig auf der Seite, unabhängig vom Studio. Eigenes Raster 4×16 und eigener Klang (Web Audio, keine Dateien). 4 Lektionen DE/EN: Four on the floor, Backbeat, Hi-Hats dazwischen, Hör-Spiel Swing. Das Feld, das man als Nächstes tippen soll, blinkt lila. Fortschritt im Browser (`nxtsnd_learn_progress_v1`). Am Ende Knopf „Jetzt in DRUM üben“ (`../Drum.html`) und „Studio öffnen“. Neue Lektion: in `LESSONS` ergänzen.
+
+## LERN-ÜBERSICHT `lernIndex.html` und `learn2.html` (20.12.2026, [Claude – KI-Partner])
+
+Mireks Auftrag: „Bitte von der Hauptseite mit Klick auf lern erscheinen eine lernIndex.html mit der Auflistung von learn.html, learn2.html und nächsten Ideen und Konzepten.“
+
+- **`lernIndex.html`** ist jetzt der Einstieg für LEARN: Die LEARN-Karte auf der Startseite und LEARN in Kopf- und Fußzeile (`js/module.js`, PAGES) führen hierhin.
+- Oben die zwei Lern-Seiten als Karten (Zahlen werden aus `data/learn.js` gezählt), darunter „Nächste Ideen und Konzepte“ (8 Vorschläge, noch nicht gebaut, mit Status Idee / Konzept / Geplant). Neue Seite oder Idee: in `PAGES` bzw. `IDEAS` in `lernIndex.html` ergänzen.
+- **`learn2.html`** ist der Lernpfad im Stil der alten Seite aus PR 34 (`lern.html`), umbenannt. Er nutzt dieselben Daten wie `learn.html` (`data/learn.js`), deshalb keine zweite Kopie `data/lern.js`. Fortschritts-Schlüssel bleiben `nxtsnd_lern_v1` und `nxtsnd_lern_unit`.
+- `learn.html` und `learn2.html` haben oben einen kleinen Link „← Lern-Übersicht“.

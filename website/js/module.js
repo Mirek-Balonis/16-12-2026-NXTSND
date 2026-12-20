@@ -12,7 +12,7 @@
     { id: 'stories', href: 'stories.html', label: 'STORIES' },
     { id: 'nextdb', href: 'nextdb.html', label: 'NXTDB' },
     { id: 'studio', href: '../Studio.html', label: 'STUDIO' },
-    { id: 'learn', href: 'learn.html', label: 'LEARN' },
+    { id: 'learn', href: 'lernIndex.html', label: 'LEARN' },
     { id: 'workshops', href: 'workshops.html', label: 'WORKSHOPS' },
     { id: 'visuals', href: 'visuals.html', label: 'VISUALS' }
   ];
