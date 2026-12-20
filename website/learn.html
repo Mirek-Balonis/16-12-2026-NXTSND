@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="css/module.css">
 <style>
 /* Nur für diese Seite */
+.back { display: inline-block; margin-bottom: 12px; font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--text); }
 .hero { padding: 24px; }
 .hero h1 { margin: 0 0 6px; }
 .hero p { color: var(--muted); max-width: 760px; }
@@ -160,6 +162,8 @@ function render() {
     });
   });
 
+  // Zurück zur Lern-Übersicht (lernIndex.html, 20.12.2026)
+  link('back', '← ' + tr('All learning pages', 'Lern-Übersicht'), 'lernIndex.html', app);
   var hero = el('section', 'panel hero', null, app);
   el('div', 'eyebrow', 'NXTSND · LEARN', hero).style.color = 'var(--learn)';
   el('h1', '', tr('Learn to make music', 'Musik machen lernen'), hero);
